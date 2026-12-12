@@ -89,6 +89,25 @@ VOICE_AIDS: dict[str, str] = {
 }
 
 
+# Spelling variants people actually write (chat/social/colloquial) mapped to
+# the standard spelling for the VOICE text only; screen keeps their writing.
+# People write the same word many ways — the model must read them all right.
+SPELLING_VARIANTS: dict[str, str] = {
+    "ကျနော်": "ကျွန်တော်",
+    "ကျမ": "ကျွန်မ",
+    "တခု": "တစ်ခု",
+    "တယောက်": "တစ်ယောက်",
+    "တနေ့": "တစ်နေ့",
+    "တခါ": "တစ်ခါ",
+    "ဘလို": "ဘယ်လို",
+    "ဘာဖစ်လို့": "ဘာဖြစ်လို့",
+    "ဖြစ်လို့": "ဖြစ်လို့",
+    "ခုနှစ်": "ခုနှစ်",
+    "သင်္ချိုင်း": "သင်္ချိုင်း",
+    "ပျော်ရွှင်ပါစေ": "ပျော်ရွှင်ပါစေ",
+}
+
+
 @dataclass(frozen=True)
 class Normalized:
     screen: str
@@ -115,6 +134,9 @@ def _decimal_words(value: str) -> str:
 
 def _voice_text(text: str) -> str:
     text = text.translate(_BURMESE_DIGITS)
+    for variant, standard in sorted(SPELLING_VARIANTS.items(), key=lambda kv: -len(kv[0])):
+        if variant != standard:
+            text = text.replace(variant, standard)
     # ISO date: 2026-12-12 -> နှစ်ထောင့်နှစ်ဆယ့်ခြောက် ခုနှစ် ဒီဇင်ဘာ ဆယ့်နှစ် ရက်
     text = re.sub(
         r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b\s*(?:ရက်နေ့|ရက်)?",

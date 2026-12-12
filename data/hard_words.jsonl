@@ -8,3 +8,11 @@
 {"text": "ဒါကြောင့် လူတွေ အံ့သြခဲ့ကြပါတယ်။", "must_say": "ဒါကြောင့်", "must_not_say": ["ဒါးကြောင့်"], "note": "therefore"}
 {"text": "1985 ခုနှစ်မှာ 25% တိုးလာခဲ့ပါတယ်။", "must_say": "တစ်ထောင့်ကိုးရာရှစ်ဆယ့်ငါး ခုနှစ်", "must_not_say": [], "note": "year + percent as words"}
 {"text": "လက်ဖက်ရည် တစ်ခွက် သောက်ကြရအောင်။", "must_say": "လက်ဖက်ရည်", "must_not_say": [], "note": "everyday word, fresh takes"}
+{"text": "ပုဂံကို တမ္ပဒီပလို့လည်း ခေါ်ပါတယ်။", "must_say": "တမ္ပဒီပ", "must_not_say": [], "note": "Pali stacked name, from Burmese Wikipedia Bagan article"}
+{"text": "အရိမဒ္ဒနပူရဟာ ပုဂံရဲ့ ရှေးအမည်ဖြစ်ပါတယ်။", "must_say": "အရိမဒ္ဒနပူရ", "must_not_say": [], "note": "stacked ဒ္ဒ"}
+{"text": "ပေါက္ကံဟာ ပုဂံရဲ့ မူလအမည်ဖြစ်ပါတယ်။", "must_say": "ပေါက္ကံ", "must_not_say": [], "note": "stacked က္က"}
+{"text": "သဗ္ဗညုဘုရားဟာ ပုဂံမှာ အမြင့်ဆုံးဖြစ်ပါတယ်။", "must_say": "သဗ္ဗညု", "must_not_say": [], "note": "stacked ဗ္ဗ"}
+{"text": "ဓမ္မရံကြီးဘုရားဟာ ပုဂံမှာ အကြီးဆုံးဖြစ်ပါတယ်။", "must_say": "ဓမ္မရံကြီး", "must_not_say": [], "note": "stacked မ္မ"}
+{"text": "အနော်ရထာမင်းဟာ ပိဋကတ်သုံးပုံကို ပင့်ဆောင်ခဲ့ပါတယ်။", "must_say": "ပိဋကတ်", "must_not_say": [], "note": "Pali word"}
+{"text": "သံဃာတော်တွေဟာ ထေရဝါဒ ဗုဒ္ဓဘာသာကို ပြန့်ပွားစေခဲ့ပါတယ်။", "must_say": "သံဃာ", "must_not_say": [], "note": "kinzi-like nasal"}
+{"text": "ဒီစကားလုံးရဲ့ အဓိပ္ပာယ်ကို ရှင်းပြပါ။", "must_say": "အဓိပ္ပာယ်", "must_not_say": [], "note": "stacked ပ္ပ"}

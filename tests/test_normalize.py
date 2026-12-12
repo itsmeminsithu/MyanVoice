@@ -70,3 +70,9 @@ def test_money_fraction_range_negative_units():
     assert normalize("3rd အကြိမ်").voice == "တတိယ အကြိမ်"
     assert normalize("1,500,000 ကျပ်").voice == "တစ်သန်းငါးသိန်း ကျပ်"
     assert normalize("-2.5").voice == "အနုတ် နှစ်ဒသမငါး"
+
+
+def test_spelling_variants_voice_only():
+    n = normalize("ကျနော် တခု လိုချင်တယ်")
+    assert n.screen == "ကျနော် တခု လိုချင်တယ်"
+    assert n.voice == "ကျွန်တော် တစ်ခု လိုချင်တယ်"
