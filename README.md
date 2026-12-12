@@ -2,6 +2,8 @@
 
 **Open-source Burmese-only narration text-to-speech.**
 
+🎙️ **Live panel (TTS + STT): https://itsmeminsithu.github.io/MyanVoice/** — type Burmese, pick a voice, generate, play, and save the audio file. Or speak Burmese and get text back.
+
 MyanVoice is a Burmese language layer and fine-tuning project built on
 [OpenBMB VoxCPM2](https://github.com/OpenBMB/VoxCPM) (Apache-2.0).
 VoxCPM2 already supports Burmese among its 30 languages — MyanVoice makes it
