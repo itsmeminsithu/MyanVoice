@@ -21,7 +21,7 @@ from dataclasses import dataclass
 _BURMESE_DIGITS = str.maketrans("၀၁၂၃၄၅၆၇၈၉", "0123456789")
 
 _ONES = ["", "တစ်", "နှစ်", "သုံး", "လေး", "ငါး", "ခြောက်", "ခုနစ်", "ရှစ်", "ကိုး"]
-_UNITS = [(100_000, "သိန်း"), (10_000, "သောင်း"), (1_000, "ထောင်"), (100, "ရာ"), (10, "ဆယ်")]
+_UNITS = [(10_000_000, "ကုဋေ"), (1_000_000, "သန်း"), (100_000, "သိန်း"), (10_000, "သောင်း"), (1_000, "ထောင်"), (100, "ရာ"), (10, "ဆယ်")]
 
 
 def number_to_burmese(n: int) -> str:
@@ -36,7 +36,7 @@ def number_to_burmese(n: int) -> str:
     """
     if n == 0:
         return "သုည"
-    if not 0 < n < 1_000_000:
+    if not 0 < n < 100_000_000:
         raise ValueError(f"number out of supported range: {n}")
 
     parts: list[tuple[int, str, int]] = []  # (digit, unit, place value)
@@ -133,7 +133,30 @@ def _voice_text(text: str) -> str:
     # Decimal percent, then plain decimal: 3.5% / 38.5 -> ဒသမ form
     text = re.sub(r"(\d+\.\d+)\s*%",
                   lambda m: _decimal_words(m.group(1)) + " ရာခိုင်နှုန်း", text)
+    text = re.sub(r"(?<!\d)-\s*(\d+\.\d+)",
+                  lambda m: "အနုတ် " + _decimal_words(m.group(1)), text)
     text = re.sub(r"\d+\.\d+", lambda m: _decimal_words(m.group(0)), text)
+    # Thousands separators: 1,500 -> 1500 before number conversion.
+    text = re.sub(r"(\d),(\d)", r"\1\2", text)
+    text = re.sub(r"(\d),(\d)", r"\1\2", text)
+    # Currency: $50 -> ဒေါ်လာ ငါးဆယ်
+    text = re.sub(r"\$\s*(\d+)", lambda m: "ဒေါ်လာ " + number_to_burmese(int(m.group(1))), text)
+    # Fraction: 1/2 -> နှစ်ပုံတစ်ပုံ
+    text = re.sub(r"\b(\d+)/(\d+)\b",
+                  lambda m: f"{number_to_burmese(int(m.group(2)))}ပုံ{number_to_burmese(int(m.group(1)))}ပုံ", text)
+    # Range: 100-200 -> တစ်ရာမှ နှစ်ရာ (dates already handled above)
+    text = re.sub(r"\b(\d+)-(\d+)\b",
+                  lambda m: f"{number_to_burmese(int(m.group(1)))}မှ {number_to_burmese(int(m.group(2)))}", text)
+    # Negative: -5 -> အနုတ် ငါး
+    text = re.sub(r"(?<!\d)-\s*(\d+)", lambda m: "အနုတ် " + number_to_burmese(int(m.group(1))), text)
+    # English ordinals: 1st/2nd/3rd/4th
+    _ord = {"1": "ပထမ", "2": "ဒုတိယ", "3": "တတိယ", "4": "စတုတ္ထ"}
+    text = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b",
+                  lambda m: _ord.get(m.group(1), number_to_burmese(int(m.group(1)))), text)
+    # Units
+    for unit, word in [("kg", "ကီလိုဂရမ်"), ("km", "ကီလိုမီတာ"), ("cm", "စင်တီမီတာ"),
+                       ("mm", "မီလီမီတာ"), ("ml", "မီလီလီတာ")]:
+        text = re.sub(rf"\b{unit}\b", word, text)
     # Leading-zero and long digit strings (phone numbers): digit by digit.
     text = re.sub(r"\b0\d+\b",
                   lambda m: " ".join(_DIGIT_WORDS[int(d)] for d in m.group(0)), text)

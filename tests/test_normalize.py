@@ -57,3 +57,16 @@ def test_decimal_time_date_and_long_numbers():
     assert normalize("7:45").voice == "ခုနစ်နာရီ လေးဆယ့်ငါးမိနစ်"
     assert "ဒီဇင်ဘာ ဆယ့်နှစ် ရက်" in normalize("2026-12-12 ရက်နေ့").voice
     assert normalize("ဖုန်း 091234567").voice.startswith("ဖုန်း သုည ကိုး တစ်")
+
+
+def test_money_fraction_range_negative_units():
+    # Day 1 round 2 self-audit (user: keep checking, keep it running).
+    assert normalize("ဈေးနှုန်း 1,500 ကျပ်").voice == "ဈေးနှုန်း တစ်ထောင့်ငါးရာ ကျပ်"
+    assert normalize("-5 ဒီဂရီ").voice == "အနုတ် ငါး ဒီဂရီ"
+    assert normalize("1/2 ခွက်").voice == "နှစ်ပုံတစ်ပုံ ခွက်"
+    assert normalize("100-200 ယောက်").voice == "တစ်ရာမှ နှစ်ရာ ယောက်"
+    assert normalize("$50").voice == "ဒေါ်လာ ငါးဆယ်"
+    assert normalize("10 kg").voice == "ဆယ် ကီလိုဂရမ်"
+    assert normalize("3rd အကြိမ်").voice == "တတိယ အကြိမ်"
+    assert normalize("1,500,000 ကျပ်").voice == "တစ်သန်းငါးသိန်း ကျပ်"
+    assert normalize("-2.5").voice == "အနုတ် နှစ်ဒသမငါး"

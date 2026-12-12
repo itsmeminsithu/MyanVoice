@@ -7,7 +7,7 @@ authors:
     url: "https://github.com/itsmeminsithu"
 repository-code: "https://github.com/itsmeminsithu/MyanVoice"
 license: MIT
-version: 0.2.1
+version: 0.2.2
 abstract: >-
   Burmese-only narration text-to-speech with exact pronunciation:
   Burmese text normalization, a native-ear pronunciation lexicon,
