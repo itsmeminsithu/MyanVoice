@@ -101,13 +101,13 @@
 
 <script>
 const VOICES = {
-  narrator_male: "An energetic young Burmese man, lively documentary narrator, active and engaging, clear Burmese pronunciation, dynamic pitch with strong emphasis, never slow, never dull, never flat",
-  narrator_female: "An energetic young Burmese woman, lively documentary narrator, warm and engaging, clear Burmese pronunciation, dynamic pitch with strong emphasis, never slow, never dull, never flat",
-  elderly_male: "A kind elderly Burmese man in his seventies, wise storyteller, warm deep voice, gentle pace, very clear Burmese pronunciation",
-  elderly_female: "A kind elderly Burmese woman in his seventies, wise storyteller, warm gentle voice, gentle pace, very clear Burmese pronunciation",
-  young_male: "A cheerful Burmese man in his twenties, friendly conversational voice, clear Burmese pronunciation, natural and relaxed",
-  young_female: "A cheerful Burmese woman in her twenties, friendly conversational voice, clear Burmese pronunciation, natural and relaxed",
-  child_story: "A bright, playful, fictional young story-character voice for children's education narration, cheerful and curious, very clear Burmese pronunciation, not imitating any real child"
+  narrator_male: "One consistent voice throughout: an energetic Burmese man in his late twenties, lively documentary narrator, active and engaging, clear Burmese pronunciation, dynamic pitch with strong emphasis, never slow, never dull, never flat",
+  narrator_female: "One consistent voice throughout: an energetic Burmese woman in her late twenties, lively documentary narrator, warm and engaging, clear Burmese pronunciation, dynamic pitch with strong emphasis, never slow, never dull, never flat",
+  elderly_male: "One consistent voice throughout: a kind elderly Burmese man in his seventies, wise storyteller, warm deep voice, gentle pace, very clear Burmese pronunciation",
+  elderly_female: "One consistent voice throughout: a kind elderly Burmese woman in her seventies, wise storyteller, warm gentle voice, gentle pace, very clear Burmese pronunciation",
+  young_male: "One consistent voice throughout: a cheerful Burmese man in his early twenties, friendly conversational voice, clear Burmese pronunciation, natural and relaxed",
+  young_female: "One consistent voice throughout: a cheerful Burmese woman in her early twenties, friendly conversational voice, clear Burmese pronunciation, natural and relaxed",
+  child_story: "One consistent voice throughout: a bright, playful, fictional young story-character voice for children's education narration, cheerful and curious, very clear Burmese pronunciation, not imitating any real child"
 };
 VOICES.elderly_female = VOICES.elderly_female.replace("in his", "in her");
 
@@ -153,11 +153,18 @@ function splitSentences(t){
 
 // ---- TTS via public VoxCPM2 demo API
 const API = "https://openbmb-voxcpm-demo.hf.space/gradio_api";
-async function generateSentence(text, voiceDesc){
+async function uploadReference(blob){
+  const fd = new FormData(); fd.append("files", blob, "reference.wav");
+  const res = await fetch(API + "/upload", {method:"POST", body:fd});
+  if(!res.ok) return null;
+  const paths = await res.json();
+  return paths && paths[0] ? {path:paths[0], meta:{_type:"gradio.FileData"}} : null;
+}
+async function generateSentence(text, voiceDesc, reference){
   const res = await fetch(API + "/call/v2/generate", {
     method:"POST", headers:{"Content-Type":"application/json"},
     body: JSON.stringify({text_input:text, control_instruction:voiceDesc,
-      reference_wav_path_input:null, use_prompt_text:false, prompt_text_input:"",
+      reference_wav_path_input:reference||null, use_prompt_text:false, prompt_text_input:"",
       cfg_value_input:2.0, do_normalize:false, denoise:false})
   });
   if(!res.ok) throw new Error("Demo API error " + res.status + " — busy or rate-limited, try again in a minute.");
@@ -223,20 +230,23 @@ $("generate").onclick = async () => {
       }
       return out;
     };
+    let reference = null; // ONE consistent voice: anchor to first sentence
     for(let i=0;i<sentences.length;i++){
       const vt = voiceText(sentences[i]);
       let best=null;
       for(let k=0;k<takes;k++){
         $("status").textContent = `ထုတ်နေတယ်… စာကြောင်း ${i+1}/${sentences.length}, take ${k+1}/${takes}`;
-        const url = await generateSentence(vt, VOICES[$("voice").value]);
-        const audioBuf = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
+        const url = await generateSentence(vt, VOICES[$("voice").value], reference);
+        const rawBlob = await (await fetch(url)).blob();
+        const audioBuf = await ctx.decodeAudioData(await rawBlob.arrayBuffer());
         const data = clean(audioBuf.getChannelData(0), ctx.sampleRate);
         const dur = data.length/ctx.sampleRate;
         const cps = vt.replace(/\s/g,"").length/dur;
         const score = Math.abs(cps-15.5) + (cps>19?10:0);
-        if(!best || score<best.score) best={data,dur,cps,score};
+        if(!best || score<best.score) best={data,dur,cps,score,blob:rawBlob};
         if(cps>=14 && cps<=17) break; // good pace, stop early
       }
+      if(!reference){ try{ reference = await uploadReference(best.blob); }catch(e){} }
       buffers.push(best.data);
       timings.push([t, t+best.dur, sentences[i]]); t += best.dur + 0.4;
       $("status").textContent = `စာကြောင်း ${i+1} ပြီးပြီ — ${best.cps.toFixed(1)} chars/sec`;

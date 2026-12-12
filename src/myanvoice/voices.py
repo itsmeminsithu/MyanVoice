@@ -13,34 +13,34 @@ impersonate a child or deceive anyone.
 
 VOICES: dict[str, str] = {
     "narrator_male": (
-        "An energetic young Burmese man, lively documentary narrator, "
+        "One consistent voice throughout: an energetic Burmese man in his late twenties, lively documentary narrator, "
         "active and engaging, clear Burmese pronunciation, dynamic pitch "
         "with strong emphasis, never slow, never dull, never flat"
     ),
     "narrator_female": (
-        "An energetic young Burmese woman, lively documentary narrator, "
+        "One consistent voice throughout: an energetic Burmese woman in her late twenties, lively documentary narrator, "
         "warm and engaging, clear Burmese pronunciation, dynamic pitch "
         "with strong emphasis, never slow, never dull, never flat"
     ),
     "elderly_male": (
-        "A kind elderly Burmese man in his seventies, wise storyteller, "
+        "One consistent voice throughout: a kind elderly Burmese man in his seventies, wise storyteller, "
         "warm deep voice, gentle pace, very clear Burmese pronunciation"
     ),
     "elderly_female": (
-        "A kind elderly Burmese woman in her seventies, wise storyteller, "
+        "One consistent voice throughout: a kind elderly Burmese woman in her seventies, wise storyteller, "
         "warm gentle voice, gentle pace, very clear Burmese pronunciation"
     ),
     "child_story": (
-        "A bright, playful, fictional young story-character voice for "
+        "One consistent voice throughout: a bright, playful, fictional young story-character voice for "
         "children's education narration, cheerful and curious, very clear "
         "Burmese pronunciation, not imitating any real child"
     ),
     "young_male": (
-        "A cheerful Burmese man in his twenties, friendly conversational "
+        "One consistent voice throughout: a cheerful Burmese man in his early twenties, friendly conversational "
         "voice, clear Burmese pronunciation, natural and relaxed"
     ),
     "young_female": (
-        "A cheerful Burmese woman in her twenties, friendly conversational "
+        "One consistent voice throughout: a cheerful Burmese woman in her early twenties, friendly conversational "
         "voice, clear Burmese pronunciation, natural and relaxed"
     ),
 }

@@ -129,6 +129,11 @@ def export_narration(
                 local_tts.speak(sentence, str(dest), reference_wav=reference)
             candidates.append((dest, _duration(dest)))
         best, seconds = _pick_take(candidates, norm.voice)
+        # ONE consistent voice for the whole file: anchor every later
+        # sentence to the first picked take as reference audio, so the
+        # voice identity cannot drift between front and back parts.
+        if reference is None and engine == "space":
+            reference = str(best)
         segments.append({
             "index": i, "screen": norm.screen, "voice": norm.voice,
             "file": str(best), "start": round(clock, 3),
