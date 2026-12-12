@@ -1,0 +1,24 @@
+# MyanVoice — Burmese narration LoRA fine-tuning of VoxCPM2.
+# Copy into a VoxCPM checkout (conf/) and run:
+#   python scripts/train_voxcpm_finetune.py --config_path conf/voxcpm2_burmese_lora.yaml
+# Upstream reference: https://voxcpm.readthedocs.io/en/latest/finetuning/finetune.html
+# Hardware: ~20 GB VRAM for VoxCPM2 LoRA.
+pretrained_path: ./pretrained_models/VoxCPM2
+train_manifest: ./data/train.jsonl
+val_manifest: ./data/val.jsonl
+sample_rate: 16000        # AudioVAE encoder input rate (not the 48kHz output)
+out_sample_rate: 48000
+batch_size: 2
+grad_accum_steps: 8
+learning_rate: 0.0001
+max_steps: 3000
+save_interval: 500
+save_path: ./checkpoints/myanvoice_lora
+tensorboard: ./logs/myanvoice_lora
+lora:
+  enable_lm: true
+  enable_dit: true         # critical for audio quality
+  enable_proj: false
+  r: 64                    # language/style adaptation: evaluate r=64 (speaker clone: r=32)
+  alpha: 64
+  dropout: 0.0

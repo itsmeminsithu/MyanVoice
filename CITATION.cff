@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "MyanVoice: Open-source Burmese-only narration TTS"
+message: "If you use MyanVoice, please cite it as below."
+type: software
+authors:
+  - name: "Min SiThu"
+    url: "https://github.com/itsmeminsithu"
+repository-code: "https://github.com/itsmeminsithu/MyanVoice"
+license: MIT
+version: 0.2.0
+abstract: >-
+  Burmese-only narration text-to-speech with exact pronunciation:
+  Burmese text normalization, a native-ear pronunciation lexicon,
+  syllable segmentation, male/female/elderly/youthful voices, and a
+  fine-tuning pipeline on VoxCPM2. Non-commercial open-source project,
+  free for everyone to use.

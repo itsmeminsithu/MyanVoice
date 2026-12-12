@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "myanvoice"
+version = "0.2.0"
+description = "Open-source Burmese-only narration text-to-speech, fine-tuned from VoxCPM2"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Min SiThu" }]
+keywords = ["burmese", "myanmar", "tts", "narration", "voxcpm", "speech-synthesis"]
+
+[project.optional-dependencies]
+tts = ["voxcpm", "soundfile", "numpy"]
+app = ["gradio", "gradio_client"]
+
+[project.scripts]
+myanvoice = "myanvoice.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

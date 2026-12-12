@@ -1,0 +1,17 @@
+# MyanVoice — Burmese narration FULL fine-tuning of VoxCPM2.
+# Only after LoRA proves the dataset. Hardware: ~40 GB VRAM.
+# Copy into a VoxCPM checkout (conf/) and run:
+#   python scripts/train_voxcpm_finetune.py --config_path conf/voxcpm2_burmese_full.yaml
+pretrained_path: ./pretrained_models/VoxCPM2
+train_manifest: ./data/train.jsonl
+val_manifest: ./data/val.jsonl
+sample_rate: 16000
+out_sample_rate: 48000
+batch_size: 2
+grad_accum_steps: 8
+learning_rate: 0.00001     # full fine-tuning: ~1/10 of the LoRA rate
+max_steps: 5000
+save_interval: 500
+save_path: ./checkpoints/myanvoice_full
+tensorboard: ./logs/myanvoice_full
+# No lora section = full-parameter training.

@@ -1,0 +1,16 @@
+# Audio, weights and checkpoints are never committed.
+# Voices are personal: reference clips and recordings stay out of git.
+*.wav
+*.mp3
+*.pt
+*.pth
+*.safetensors
+data/raw/
+data/train.jsonl
+data/val.jsonl
+checkpoints/
+logs/
+eval_out/
+__pycache__/
+*.egg-info/
+.venv/

@@ -1,0 +1,49 @@
+"""Exact-pronunciation (အတိအကျ) rules, locked in as tests.
+
+Every case here was corrected by a native Burmese ear during real
+documentary narration production. If a change breaks one, it is wrong.
+"""
+
+from myanvoice import normalize, number_to_burmese, split_sentences
+
+
+def test_continuous_words_never_split():
+    # ပထမဆုံး is one word: never "ပထမ ဆုံး", never dropping ပ.
+    assert normalize("ပထမ ဆုံး အကြိမ်").voice == "ပထမဆုံး အကြိမ်"
+    assert normalize("ပထမ၊ ဆုံး အကြိမ်").voice == "ပထမဆုံး အကြိမ်"
+    assert normalize("ပထမဆုံး အကြိမ်").voice == "ပထမဆုံး အကြိမ်"
+    # ဆံတော် is continuous.
+    assert normalize("ဆံ တော်").voice == "ဆံတော်"
+    # Names stay joined.
+    assert "ဦးပိန်တံတား" in normalize("ဦးပိန်တံတားပေါ်မှာ").voice
+    assert "ပုဂံ အင်ပါယာ" in normalize("ပုဂံ အင်ပါယာ").voice
+    assert "ပိတောက်" in normalize("ပိတောက်ပန်း").voice
+    assert "ရေစိုရွှဲ" in normalize("ရေစိုရွှဲနေတဲ့").voice
+
+
+def test_voice_aids_only_in_voice_text():
+    result = normalize("ဒါကြောင့် နိုဘယ်ဆု ရခဲ့တယ်။")
+    assert result.screen == "ဒါကြောင့် နိုဘယ်ဆု ရခဲ့တယ်။"
+    assert result.voice == "ဒါ ကြောင့် နိုဘယ်၊ ဆု ရခဲ့တယ်။"
+
+
+def test_numbers_as_continuous_words():
+    assert number_to_burmese(25) == "နှစ်ဆယ့်ငါး"
+    assert number_to_burmese(1086) == "တစ်ထောင့်ရှစ်ဆယ့်ခြောက်"
+    assert number_to_burmese(1985) == "တစ်ထောင့်ကိုးရာရှစ်ဆယ့်ငါး"
+    assert normalize("25% တိုးလာတယ်").voice == "နှစ်ဆယ့်ငါး ရာခိုင်နှုန်း တိုးလာတယ်"
+    # Burmese digits too.
+    assert normalize("၁၀၈၆ တိုင်").voice == "တစ်ထောင့်ရှစ်ဆယ့်ခြောက် တိုင်"
+
+
+def test_year_screen_keeps_digits_separate():
+    result = normalize("1985ခုနှစ်မှာ ဖြစ်ခဲ့တယ်။")
+    assert result.screen == "1985 ခုနှစ်မှာ ဖြစ်ခဲ့တယ်။"
+    assert result.voice.startswith("တစ်ထောင့်ကိုးရာရှစ်ဆယ့်ငါး ခုနှစ်")
+
+
+def test_split_sentences():
+    assert split_sentences("တစ်ကြောင်း။ နောက်တစ်ကြောင်း။") == [
+        "တစ်ကြောင်း။",
+        "နောက်တစ်ကြောင်း။",
+    ]

@@ -1,0 +1,10 @@
+{"text": "ဒါဟာ ပထမဆုံး အကြိမ် ဖြစ်ပါတယ်။", "must_say": "ပထမဆုံး", "must_not_say": ["ပထမ ဆုံး", "အမဆုံး"], "note": "continuous, initial ပ must not drop"}
+{"text": "ကျိုက်ထီးရိုး ဆံတော် ရှင် စေတီ ဖြစ်ပါတယ်။", "must_say": "ဆံတော်", "must_not_say": ["ဆံ တော်", "ဆန်းတော်"], "note": "continuous"}
+{"text": "ပုဂံ အင်ပါယာကို အနော်ရထာမင်း တည်ထောင်ခဲ့ပါတယ်။", "must_say": "ပုဂံ အင်ပါယာ", "must_not_say": ["ပုဂန်း အင့်ပါယာ"], "note": "place + empire"}
+{"text": "သင်္ကြန် ရောက်ရင် ပိတောက်ပန်းတွေ ပွင့်လာပါတယ်။", "must_say": "ပိတောက်", "must_not_say": ["ပီးတောက်", "ပိဒေါက်"], "note": "Thingyan flower"}
+{"text": "လူတွေ ရေစိုရွှဲနေကြပါတယ်။", "must_say": "ရေစိုရွှဲ", "must_not_say": ["ရေစိုရွဲ"], "note": "with ဟထိုး U+103E"}
+{"text": "ဦးပိန်တံတားမှာ တိုင် 1086 တိုင် ရှိပါတယ်။", "must_say": "ဦးပိန်တံတား", "must_not_say": ["ဦးပိန်း"], "note": "name + number as continuous words"}
+{"text": "သူမဟာ နိုဘယ်ဆု နှစ်ကြိမ် ရခဲ့ပါတယ်။", "must_say": "နိုဘယ်ဆု", "must_not_say": ["နိုဘဲစု"], "note": "Nobel Prize"}
+{"text": "ဒါကြောင့် လူတွေ အံ့သြခဲ့ကြပါတယ်။", "must_say": "ဒါကြောင့်", "must_not_say": ["ဒါးကြောင့်"], "note": "therefore"}
+{"text": "1985 ခုနှစ်မှာ 25% တိုးလာခဲ့ပါတယ်။", "must_say": "တစ်ထောင့်ကိုးရာရှစ်ဆယ့်ငါး ခုနှစ်", "must_not_say": [], "note": "year + percent as words"}
+{"text": "လက်ဖက်ရည် တစ်ခွက် သောက်ကြရအောင်။", "must_say": "လက်ဖက်ရည်", "must_not_say": [], "note": "everyday word, fresh takes"}
