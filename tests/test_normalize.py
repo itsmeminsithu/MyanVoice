@@ -76,3 +76,37 @@ def test_spelling_variants_voice_only():
     n = normalize("ကျနော် တခု လိုချင်တယ်")
     assert n.screen == "ကျနော် တခု လိုချင်တယ်"
     assert n.voice == "ကျွန်တော် တစ်ခု လိုချင်တယ်"
+
+
+def test_round5_dates_times_money_symbols():
+    # 2026-12-12 evening self-audit (proverb reading round).
+    assert normalize("2026-13-45").voice  # invalid date must not crash
+    assert "ဒီဇင်ဘာ ဆယ့်နှစ် ရက်" in normalize("12/12/2026").voice
+    assert "ဒီဇင်ဘာ ဆယ့်နှစ် ရက်" in normalize("2026/12/12").voice
+    assert "ဒီဇင်ဘာ ဆယ့်နှစ် ရက်" in normalize("12.12.2026").voice
+    assert normalize("10:30:45").voice == "ဆယ်နာရီ သုံးဆယ်မိနစ် လေးဆယ့်ငါးစက္ကန့်"
+    assert normalize("0:30").voice == "ဆယ့်နှစ်နာရီခွဲ"
+    assert normalize("9:00 AM").voice == "မနက် ကိုးနာရီ"
+    assert normalize("9:00 PM").voice == "ညနေ ကိုးနာရီ"
+    assert normalize("3:2").voice == "သုံး အချိုး နှစ်"
+    assert normalize("1,234.56").voice == "တစ်ထောင့်နှစ်ရာသုံးဆယ့်လေးဒသမငါးခြောက်"
+    assert normalize("$3.50").voice == "ဒေါ်လာ သုံးဒသမငါးသုည"
+    assert normalize("€100").voice == "ယူရို တစ်ရာ"
+    assert normalize("฿1000").voice == "ဘတ် တစ်ထောင်"
+    assert normalize("30°C").voice == "သုံးဆယ် ဒီဂရီ စင်တီဂရိတ်"
+    assert normalize(".5").voice == "သုညဒသမငါး"
+    assert normalize("50% - 60%").voice == "ငါးဆယ် ရာခိုင်နှုန်းမှ ခြောက်ဆယ် ရာခိုင်နှုန်း"
+    assert normalize("5th").voice == "ပဉ္စမ"
+    assert normalize("21st").voice == "နှစ်ဆယ့်တစ်မြောက်"
+    assert "+" not in normalize("ဖုန်း +95 9").voice
+    # Legacy visual-order medial (old blogs): ြမန်မာ -> မြန်မာ in voice.
+    assert normalize("ြမန်မာ").voice == "မြန်မာ"
+    assert normalize("ြမန်မာ").screen == "ြမန်မာ"
+
+
+def test_syllable_ngat_and_great_sa():
+    from myanvoice.syllable import syllables
+    assert syllables("စောင့်") == ["စောင့်"]
+    assert syllables("တင့်") == ["တင့်"]
+    assert syllables("ပိဿာ") == ["ပိ", "ဿာ"]
+    assert syllables("ကဿပ") == ["က", "ဿ", "ပ"]

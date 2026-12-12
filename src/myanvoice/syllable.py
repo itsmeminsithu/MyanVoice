@@ -15,15 +15,18 @@ from __future__ import annotations
 
 import re
 
-_CONSONANT = r"[\u1000-\u1021]"
+_CONSONANT = r"[\u1000-\u1021\u103f]"  # incl. ဿ (U+103F, ပိဿာ)
 # Onset: consonant, optionally stacked (virama + consonant), medials,
 # vowel signs, optional coda (consonant + asat), optional tone mark.
+# Writers often type -င့် as င + ့ + ် (tone before asat), so the coda
+# accepts both orders: စောင့် / တင့် must stay one syllable.
 _SYLLABLE = re.compile(
     rf"""
     (?:{_CONSONANT}(?:\u1039{_CONSONANT})?   # onset (+ stacked)
        [\u103b-\u103e]*                       # medials ျ ြ ွ ှ
        [\u102b-\u1036\u1032-\u1035]*          # vowel signs
-       (?:{_CONSONANT}?\u103a)?               # coda + asat ် (တော် = တ+ော+်)
+       (?:{_CONSONANT}?\u103a                # coda + asat ် (တော် = တ+ော+်)
+          |{_CONSONANT}[\u1037\u1038]\u103a)?  # coda + tone + asat (စောင့်)
        \u1039?[\u1037\u1038]?                  # kinzi virama, tone ့ း
     )
     | [\u1023-\u102a][\u1037\u1038]?          # independent vowel

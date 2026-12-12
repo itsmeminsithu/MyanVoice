@@ -22,3 +22,9 @@
 {"text": "ကပိလဗြဟ္မာကြီးရဲ့ ဒဏ္ဍာရီကို လူတိုင်း သိကြပါတယ်။", "must_say": "ဗြဟ္မာ", "must_not_say": [], "note": "stacked ဟ္မ + ဒဏ္ဍာရီ"}
 {"text": "သင်္ကြန်မှာ စတုဒိသာ ကျွေးမွေးကြပါတယ်။", "must_say": "စတုဒိသာ", "must_not_say": [], "note": "Pali word"}
 {"text": "မဏ္ဍပ်ပေါ်က သံချပ်သံတွေ ကြားနေရပါတယ်။", "must_say": "မဏ္ဍပ်", "must_not_say": [], "note": "stacked ဏ္ဍ"}
+{"text": "ဆန်တစ်ပိဿာ ဝယ်ခဲ့ပါတယ်။", "must_say": "ပိဿာ", "must_not_say": [], "note": "great-sa U+103F, proverb round"}
+{"text": "ဗျိုင်းတစ်ကောင် ရေစပ်မှာ စောင့်နေပါတယ်။", "must_say": "ဗျိုင်း", "must_not_say": [], "note": "proverb ကတွတ်ပေါက် ဗျိုင်းစောင့်"}
+{"text": "သူဟာ ဆိုင်းမဆင့် ဗုံမဆင့် ရောက်လာပါတယ်။", "must_say": "ဆိုင်းမဆင့်", "must_not_say": [], "note": "idiom, -င့် syllable"}
+{"text": "ကျီထဲမှာ စပါးတွေ သိုလှောင်ထားပါတယ်။", "must_say": "ကျီ", "must_not_say": [], "note": "granary, proverb round"}
+{"text": "ကောက်ညှင်းပေါင်းက စေးကပ်ပါတယ်။", "must_say": "ကောက်ညှင်း", "must_not_say": [], "note": "sticky rice, proverb round"}
+{"text": "လမ်းမှာ စောင့်နေရတာ ကြာလှပါပြီ။", "must_say": "စောင့်", "must_not_say": ["စော င့"], "note": "-င့် typed tone-before-asat, one syllable"}

@@ -9,3 +9,8 @@
 - Training audio must be consented recordings only; see docs/DATASET.md.
 - Thingyan sentences/hard words (added 2026-12-12) adapted from Burmese
   Wikipedia "သင်္ကြန်" (https://my.wikipedia.org/wiki/သင်္ကြန်), CC BY-SA.
+- Proverb/idiom sentences (added 2026-12-12 evening) are traditional
+  Myanmar sayings (public domain), read via Myanmar Proverbs Dictionary
+  (https://mm-proverbs.mnote.pp.ua/) and Global New Light of Myanmar
+  idiom column (https://www.gnlm.com.mm/connecting-on-the-universal-dance-of-words-10/).
+  Legacy visual-order spelling (ြမန်မာ) observed on older Burmese blogs.

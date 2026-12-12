@@ -25,7 +25,7 @@ _UNITS = [(10_000_000, "ကုဋေ"), (1_000_000, "သန်း"), (100_000, "
 
 
 def number_to_burmese(n: int) -> str:
-    """Convert an integer (0-999,999) to continuous Burmese words.
+    """Convert an integer (0-99,999,999) to continuous Burmese words.
 
     >>> number_to_burmese(25)
     'နှစ်ဆယ့်ငါး'
@@ -105,6 +105,10 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ခုနှစ်": "ခုနှစ်",
     "သင်္ချိုင်း": "သင်္ချိုင်း",
     "ပျော်ရွှင်ပါစေ": "ပျော်ရွှင်ပါစေ",
+    "မသိဖူး": "မသိဘူး",
+    "မစားဖူး": "မစားဘူး",
+    "မသွားဖူး": "မသွားဘူး",
+    "ခမျာ": "ခင်ဗျာ",
 }
 
 
@@ -132,37 +136,100 @@ def _decimal_words(value: str) -> str:
             + "".join(_DIGIT_WORDS[int(d)] for d in frac))
 
 
+def _date_words(year: int, month: int, day: int) -> str | None:
+    if not (1 <= month <= 12 and 1 <= day <= 31):
+        return None  # not a real date; leave for generic number reading
+    return (f"{number_to_burmese(year)} ခုနှစ် "
+            f"{_MONTHS[month]} {number_to_burmese(day)} ရက်")
+
+
 def _voice_text(text: str) -> str:
     text = text.translate(_BURMESE_DIGITS)
+    # Legacy visual-order writing (old blogs/Zawgyi-era): medial typed
+    # before its consonant, e.g. ြမန်မာ for မြန်မာ. In Unicode the medial
+    # always follows the consonant, so a leading medial is always legacy.
+    # Only word-initially: in ကျပ် the medial legitimately follows က and
+    # precedes the coda ပ, and must never swap.
+    text = re.sub(r"(?<![\u1000-\u109f])([\u103b\u103c])([\u1000-\u1021])",
+                   r"\2\1", text)
     for variant, standard in sorted(SPELLING_VARIANTS.items(), key=lambda kv: -len(kv[0])):
         if variant != standard:
             text = text.replace(variant, standard)
-    # ISO date: 2026-12-12 -> နှစ်ထောင့်နှစ်ဆယ့်ခြောက် ခုနှစ် ဒီဇင်ဘာ ဆယ့်နှစ် ရက်
-    text = re.sub(
-        r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b\s*(?:ရက်နေ့|ရက်)?",
-        lambda m: (f"{number_to_burmese(int(m.group(1)))} ခုနှစ် "
-                   f"{_MONTHS[int(m.group(2))]} {number_to_burmese(int(m.group(3)))} ရက်"),
-        text)
-    # Time: 7:30 -> ခုနစ်နာရီခွဲ, 7:45 -> ခုနစ်နာရီ လေးဆယ့်ငါးမိနစ်
+    # Thousands separators first, so 1,234.56 -> 1234.56 before decimals.
+    text = re.sub(r"(\d),(\d)", r"\1\2", text)
+    text = re.sub(r"(\d),(\d)", r"\1\2", text)
+    # Dates: ISO 2026-12-12, slash 12/12/2026 (day/month/year, Myanmar
+    # order) and 2026/12/12, dotted 12.12.2026. Invalid dates (2026-13-45)
+    # must not crash: they fall through to plain number reading.
+    def _iso(m: re.Match) -> str:
+        return _date_words(int(m.group(1)), int(m.group(2)),
+                           int(m.group(3))) or m.group(0)
+    text = re.sub(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b\s*(?:ရက်နေ့|ရက်)?",
+                  _iso, text)
+    text = re.sub(r"\b(\d{4})/(\d{1,2})/(\d{1,2})\b", _iso, text)
+
+    def _dmy(m: re.Match) -> str:
+        return _date_words(int(m.group(3)), int(m.group(2)),
+                           int(m.group(1))) or m.group(0)
+    text = re.sub(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", _dmy, text)
+    text = re.sub(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b", _dmy, text)
+    # Time: 7:30 -> ခုနစ်နာရီခွဲ, 7:45:10 -> + ဆယ်စက္ကန့်, 9:00 AM/PM.
+    # 0:30 is read ဆယ့်နှစ်နာရီခွဲ. Invalid minutes (7:60) are not a time.
     def _time(m: re.Match) -> str:
         hour, minute = int(m.group(1)), int(m.group(2))
-        if minute == 0:
-            return f"{number_to_burmese(hour)}နာရီ"
-        if minute == 30:
-            return f"{number_to_burmese(hour)}နာရီခွဲ"
-        return f"{number_to_burmese(hour)}နာရီ {number_to_burmese(minute)}မိနစ်"
-    text = re.sub(r"\b(\d{1,2}):(\d{2})\b", _time, text)
-    # Decimal percent, then plain decimal: 3.5% / 38.5 -> ဒသမ form
+        second = int(m.group(3)) if m.group(3) else 0
+        if minute > 59 or second > 59 or hour > 24:
+            return m.group(0)
+        spoken_hour = 12 if hour == 0 else hour
+        if minute == 0 and not second:
+            out = f"{number_to_burmese(spoken_hour)}နာရီ"
+        elif minute == 30 and not second:
+            out = f"{number_to_burmese(spoken_hour)}နာရီခွဲ"
+        else:
+            out = f"{number_to_burmese(spoken_hour)}နာရီ {number_to_burmese(minute)}မိနစ်"
+            if second:
+                out += f" {number_to_burmese(second)}စက္ကန့်"
+        if m.group(4):
+            out = ("မနက် " if m.group(4).upper() == "AM" else "ညနေ ") + out
+        return out
+    text = re.sub(r"\b(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*([AaPp][Mm]))?\b",
+                  _time, text)
+    # Ratio/score left over: 3:2 -> သုံး အချိုး နှစ် (no colon spoken).
+    text = re.sub(r"\b(\d+):(\d+)\b",
+                  lambda m: (f"{number_to_burmese(int(m.group(1)))} အချိုး "
+                             f"{number_to_burmese(int(m.group(2)))}"), text)
+    # Percent range before negatives: 50% - 60% is a range, not minus.
+    text = re.sub(
+        r"(\d+(?:\.\d+)?)\s*%\s*-\s*(\d+(?:\.\d+)?)\s*%",
+        lambda m: ((_decimal_words(m.group(1)) if "." in m.group(1)
+                    else number_to_burmese(int(m.group(1))))
+                   + " ရာခိုင်နှုန်းမှ "
+                   + (_decimal_words(m.group(2)) if "." in m.group(2)
+                      else number_to_burmese(int(m.group(2))))
+                   + " ရာခိုင်နှုန်း"), text)
+    # Currency first (it owns its decimal): $50 / $3.50 / €100 / ฿1000.
+    for symbol, word in [("$", "ဒေါ်လာ"), ("€", "ယူရို"), ("£", "ပေါင်"),
+                         ("¥", "ယန်း"), ("฿", "ဘတ်")]:
+        text = re.sub(
+            re.escape(symbol) + r"\s*(\d+(?:\.\d+)?)",
+            lambda m, w=word: w + " " + (_decimal_words(m.group(1))
+                                         if "." in m.group(1)
+                                         else number_to_burmese(int(m.group(1)))),
+            text)
+    # Decimal percent, then plain decimal: 3.5% / 38.5 / .5 -> ဒသမ form
     text = re.sub(r"(\d+\.\d+)\s*%",
                   lambda m: _decimal_words(m.group(1)) + " ရာခိုင်နှုန်း", text)
     text = re.sub(r"(?<!\d)-\s*(\d+\.\d+)",
                   lambda m: "အနုတ် " + _decimal_words(m.group(1)), text)
+    text = re.sub(r"(?<!\d)\.(\d+)",
+                  lambda m: "သုညဒသမ" + "".join(
+                      _DIGIT_WORDS[int(d)] for d in m.group(1)), text)
     text = re.sub(r"\d+\.\d+", lambda m: _decimal_words(m.group(0)), text)
-    # Thousands separators: 1,500 -> 1500 before number conversion.
-    text = re.sub(r"(\d),(\d)", r"\1\2", text)
-    text = re.sub(r"(\d),(\d)", r"\1\2", text)
-    # Currency: $50 -> ဒေါ်လာ ငါးဆယ်
-    text = re.sub(r"\$\s*(\d+)", lambda m: "ဒေါ်လာ " + number_to_burmese(int(m.group(1))), text)
+    # Temperature: 30°C / 100°F
+    text = re.sub(r"°\s*C\b", " ဒီဂရီ စင်တီဂရိတ်", text)
+    text = re.sub(r"°\s*F\b", " ဒီဂရီ ဖာရင်ဟိုက်", text)
+    # Phone country code: +95 -> ကိုးဆယ့်ငါး (plus sign not spoken).
+    text = re.sub(r"\+\s*(?=\d)", "", text)
     # Fraction: 1/2 -> နှစ်ပုံတစ်ပုံ
     text = re.sub(r"\b(\d+)/(\d+)\b",
                   lambda m: f"{number_to_burmese(int(m.group(2)))}ပုံ{number_to_burmese(int(m.group(1)))}ပုံ", text)
@@ -171,10 +238,15 @@ def _voice_text(text: str) -> str:
                   lambda m: f"{number_to_burmese(int(m.group(1)))}မှ {number_to_burmese(int(m.group(2)))}", text)
     # Negative: -5 -> အနုတ် ငါး
     text = re.sub(r"(?<!\d)-\s*(\d+)", lambda m: "အနုတ် " + number_to_burmese(int(m.group(1))), text)
-    # English ordinals: 1st/2nd/3rd/4th
-    _ord = {"1": "ပထမ", "2": "ဒုတိယ", "3": "တတိယ", "4": "စတုတ္ထ"}
-    text = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b",
-                  lambda m: _ord.get(m.group(1), number_to_burmese(int(m.group(1)))), text)
+    # English ordinals: 1st..10th Pali forms, above that N မြောက်.
+    _ord = {"1": "ပထမ", "2": "ဒုတိယ", "3": "တတိယ", "4": "စတုတ္ထ",
+            "5": "ပဉ္စမ", "6": "ဆဋ္ဌမ", "7": "သတ္တမ", "8": "အဋ္ဌမ",
+            "9": "နဝမ", "10": "ဒသမ"}
+    text = re.sub(
+        r"\b(\d+)(?:st|nd|rd|th)\b",
+        lambda m: _ord.get(m.group(1),
+                           number_to_burmese(int(m.group(1))) + "မြောက်"),
+        text)
     # Units
     for unit, word in [("kg", "ကီလိုဂရမ်"), ("km", "ကီလိုမီတာ"), ("cm", "စင်တီမီတာ"),
                        ("mm", "မီလီမီတာ"), ("ml", "မီလီလီတာ")]:
