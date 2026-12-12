@@ -109,6 +109,11 @@ SPELLING_VARIANTS: dict[str, str] = {
     "မစားဖူး": "မစားဘူး",
     "မသွားဖူး": "မသွားဘူး",
     "ခမျာ": "ခင်ဗျာ",
+    "ခင်ဗျား": "ခင်ဗျာ",
+    "စားပီးပီ": "စားပြီးပြီ",
+    "ပြီးပီ": "ပြီးပြီ",
+    "ဟုတ်ပီ": "ဟုတ်ပြီ",
+    "သိပီ": "သိပြီ",
 }
 
 
@@ -158,6 +163,38 @@ def _voice_text(text: str) -> str:
     # Thousands separators first, so 1,234.56 -> 1234.56 before decimals.
     text = re.sub(r"(\d),(\d)", r"\1\2", text)
     text = re.sub(r"(\d),(\d)", r"\1\2", text)
+    # Version numbers: 2.0.1 -> နှစ် ဒသမ သုည ဒသမ တစ် (before decimals,
+    # which would leave the second dot spoken).
+    def _version(m: re.Match) -> str:
+        parts = m.group(0).split(".")
+        if len(parts[-1]) == 4:  # dotted date 12.12.2026, not a version
+            return m.group(0)
+        return " ဒသမ ".join(_DIGIT_WORDS[int(d)] if len(d) == 1
+                              else number_to_burmese(int(d)) for d in parts)
+    text = re.sub(r"\b\d+(?:\.\d+){2,}\b", _version, text)
+    # English month dates: 12 Jan 2026 / Jan 1, 2026 / 1st January.
+    _en_months = {name: i + 1 for i, names in enumerate([
+        ("january", "jan"), ("february", "feb"), ("march", "mar"),
+        ("april", "apr"), ("may",), ("june", "jun"), ("july", "jul"),
+        ("august", "aug"), ("september", "sep", "sept"),
+        ("october", "oct"), ("november", "nov"), ("december", "dec")])
+        for name in names}
+    _mon = "|".join(sorted(_en_months, key=len, reverse=True))
+
+    def _en_date(day: str, mon: str, year: str | None) -> str:
+        month = _en_months[mon.lower()]
+        if year:
+            return _date_words(int(year), month, int(day)) or day
+        return f"{_MONTHS[month]} {number_to_burmese(int(day))} ရက်"
+    text = re.sub(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_mon})\.?\s+(\d{{4}})\b",
+                  lambda m: _en_date(m.group(1), m.group(2), m.group(3)),
+                  text, flags=re.I)
+    text = re.sub(rf"\b({_mon})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(\d{{4}})\b",
+                  lambda m: _en_date(m.group(2), m.group(1), m.group(3)),
+                  text, flags=re.I)
+    text = re.sub(rf"\b(\d{{1,2}})(?:st|nd|rd|th)\s+({_mon})\b\.?",
+                  lambda m: _en_date(m.group(1), m.group(2), None),
+                  text, flags=re.I)
     # Dates: ISO 2026-12-12, slash 12/12/2026 (day/month/year, Myanmar
     # order) and 2026/12/12, dotted 12.12.2026. Invalid dates (2026-13-45)
     # must not crash: they fall through to plain number reading.
@@ -228,8 +265,10 @@ def _voice_text(text: str) -> str:
     # Temperature: 30°C / 100°F
     text = re.sub(r"°\s*C\b", " ဒီဂရီ စင်တီဂရိတ်", text)
     text = re.sub(r"°\s*F\b", " ဒီဂရီ ဖာရင်ဟိုက်", text)
+    text = re.sub(r"°", " ဒီဂရီ", text)  # bare angle: 45°
     # Phone country code: +95 -> ကိုးဆယ့်ငါး (plus sign not spoken).
     text = re.sub(r"\+\s*(?=\d)", "", text)
+    text = re.sub(r"\b24/7\b", "တစ်နေ့လုံး", text)  # idiom, not a fraction
     # Fraction: 1/2 -> နှစ်ပုံတစ်ပုံ
     text = re.sub(r"\b(\d+)/(\d+)\b",
                   lambda m: f"{number_to_burmese(int(m.group(2)))}ပုံ{number_to_burmese(int(m.group(1)))}ပုံ", text)
@@ -237,7 +276,8 @@ def _voice_text(text: str) -> str:
     text = re.sub(r"\b(\d+)-(\d+)\b",
                   lambda m: f"{number_to_burmese(int(m.group(1)))}မှ {number_to_burmese(int(m.group(2)))}", text)
     # Negative: -5 -> အနုတ် ငါး
-    text = re.sub(r"(?<!\d)-\s*(\d+)", lambda m: "အနုတ် " + number_to_burmese(int(m.group(1))), text)
+    text = re.sub(r"(?<![\dA-Za-z])-\s*(\d+)", lambda m: "အနုတ် " + number_to_burmese(int(m.group(1))), text)
+    text = re.sub(r"(?<=[A-Za-z])-(?=\d)", " ", text)  # COVID-19
     # English ordinals: 1st..10th Pali forms, above that N မြောက်.
     _ord = {"1": "ပထမ", "2": "ဒုတိယ", "3": "တတိယ", "4": "စတုတ္ထ",
             "5": "ပဉ္စမ", "6": "ဆဋ္ဌမ", "7": "သတ္တမ", "8": "အဋ္ဌမ",
@@ -247,10 +287,42 @@ def _voice_text(text: str) -> str:
         lambda m: _ord.get(m.group(1),
                            number_to_burmese(int(m.group(1))) + "မြောက်"),
         text)
+    # Scale words: 1.5 million / 2 billion / 5 thousand.
+    for scale, word in [("million", "သန်း"), ("billion", "ဘီလီယံ"),
+                        ("thousand", "ထောင်")]:
+        text = re.sub(rf"\b{scale}\b", word, text, flags=re.I)
+    # Currency codes and trailing symbol: USD 50 / 50 USD / 50$ / 100 Ks.
+    text = re.sub(r"\bUSD\s*(?=\d)", "ဒေါ်လာ ", text, flags=re.I)
+    text = re.sub(r"(?<=\d)\s*USD\b", " ဒေါ်လာ", text, flags=re.I)
+    text = re.sub(r"(?<=\d)\s*Ks\b", " ကျပ်", text)
+    text = re.sub(r"(\d+(?:\.\d+)?)\s*\$",
+                  lambda m: "ဒေါ်လာ " + (_decimal_words(m.group(1))
+                                         if "." in m.group(1)
+                                         else number_to_burmese(int(m.group(1)))),
+                  text)
+    # Compound units first (km/h, m3/s, km2 as in Burmese Wikipedia
+    # infoboxes), then plain units incl. ft/mi.
+    for unit, word in [("km/h", "ကီလိုမီတာ တစ်နာရီနှုန်း"),
+                       ("m3/s", "ကုဗမီတာ တစ်စက္ကန့်နှုန်း"),
+                       ("m/s", "မီတာ တစ်စက္ကန့်နှုန်း"),
+                       ("km2", "စတုရန်းကီလိုမီတာ"), ("km²", "စတုရန်းကီလိုမီတာ"),
+                       ("m2", "စတုရန်းမီတာ"), ("m²", "စတုရန်းမီတာ"),
+                       ("sq mi", "စတုရန်းမိုင်"), ("sq km", "စတုရန်းကီလိုမီတာ")]:
+        text = text.replace(unit, " " + word)
+    text = re.sub(r"(?<=\d)\s*m\b(?!/)", " မီတာ", text)  # 147 m
+    # Multiplication: 2x3 / 3 x 4 -> မြှောက်; trailing 1.5x -> ဆ.
+    text = re.sub(r"(\d)\s*[x×]\s*(\d)", r"\1 မြှောက် \2", text)
+    text = re.sub(r"(\d)\s*[x×](?![\dA-Za-z])", r"\1ဆ", text)
+    # Decimal already became Burmese words: 1.5x -> တစ်ဒသမငါးဆ.
+    text = re.sub(r"([\u1000-\u109f])x(?![\dA-Za-z])", r"\1ဆ", text)
+    # Number labels: No. 5 / #5 -> နံပါတ် ငါး.
+    text = re.sub(r"\bNo\.\s*(?=\d)", "နံပါတ် ", text)
+    text = re.sub(r"#\s*(?=\d)", "နံပါတ် ", text)
     # Units
     for unit, word in [("kg", "ကီလိုဂရမ်"), ("km", "ကီလိုမီတာ"), ("cm", "စင်တီမီတာ"),
-                       ("mm", "မီလီမီတာ"), ("ml", "မီလီလီတာ")]:
-        text = re.sub(rf"\b{unit}\b", word, text)
+                       ("mm", "မီလီမီတာ"), ("ml", "မီလီလီတာ"), ("ft", "ပေ"),
+                       ("mi", "မိုင်"), ("lb", "ပေါင်"), ("ha", "ဟက်တာ")]:
+        text = re.sub(rf"(?<=\d){unit}\b|\b{unit}\b", " " + word, text)
     # Leading-zero and long digit strings (phone numbers): digit by digit.
     text = re.sub(r"\b0\d+\b",
                   lambda m: " ".join(_DIGIT_WORDS[int(d)] for d in m.group(0)), text)

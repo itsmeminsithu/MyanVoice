@@ -110,3 +110,31 @@ def test_syllable_ngat_and_great_sa():
     assert syllables("တင့်") == ["တင့်"]
     assert syllables("ပိဿာ") == ["ပိ", "ဿာ"]
     assert syllables("ကဿပ") == ["က", "ဿ", "ပ"]
+
+
+def test_round6_units_currency_dates_versions():
+    # 2026-12-13 self-audit (Ayeyarwady Wikipedia reading round):
+    # infobox units km/ft/mi/m3/s/km2 and mixed English left symbols spoken.
+    assert normalize("60 km/h").voice == "ခြောက်ဆယ် ကီလိုမီတာ တစ်နာရီနှုန်း"
+    assert normalize("10km/h").voice == "ဆယ် ကီလိုမီတာ တစ်နာရီနှုန်း"
+    assert normalize("5 ft").voice == "ငါး ပေ"
+    assert normalize("3.5kg").voice == "သုံးဒသမငါး ကီလိုဂရမ်"
+    assert normalize("၁၃,၀၀၀ m3/s").voice == "တစ်သောင်းသုံးထောင် ကုဗမီတာ တစ်စက္ကန့်နှုန်း"
+    assert normalize("50$").voice == "ဒေါ်လာ ငါးဆယ်"
+    assert normalize("USD 50").voice == "ဒေါ်လာ ငါးဆယ်"
+    assert normalize("100 Ks").voice == "တစ်ရာ ကျပ်"
+    assert normalize("1.5 million").voice == "တစ်ဒသမငါး သန်း"
+    assert normalize("COVID-19").voice == "COVID ဆယ့်ကိုး"
+    assert normalize("-5").voice == "အနုတ် ငါး"  # real minus still works
+    assert normalize("Version 2.0.1").voice == "Version နှစ် ဒသမ သုည ဒသမ တစ်"
+    assert normalize("45°").voice == "လေးဆယ့်ငါး ဒီဂရီ"
+    assert normalize("2x3").voice == "နှစ် မြှောက် သုံး"
+    assert normalize("1.5x").voice == "တစ်ဒသမငါးဆ"
+    assert "ဇန်နဝါရီ တစ် ရက်" in normalize("Jan 1, 2026").voice
+    assert "ဇန်နဝါရီ ဆယ့်နှစ် ရက်" in normalize("12 Jan 2026").voice
+    assert normalize("1st January").voice == "ဇန်နဝါရီ တစ် ရက်"
+    assert normalize("No. 5").voice == "နံပါတ် ငါး"
+    assert normalize("စားပီးပီ").voice == "စားပြီးပြီ"
+    assert normalize("စားပီးပီ").screen == "စားပီးပီ"
+    assert normalize("24/7").voice == "တစ်နေ့လုံး"
+    assert normalize("147 m").voice == "တစ်ရာလေးဆယ့်ခုနစ် မီတာ"

@@ -14,3 +14,6 @@
   (https://mm-proverbs.mnote.pp.ua/) and Global New Light of Myanmar
   idiom column (https://www.gnlm.com.mm/connecting-on-the-universal-dance-of-words-10/).
   Legacy visual-order spelling (ြမန်မာ) observed on older Burmese blogs.
+- Ayeyarwady sentences/hard words (added 2026-12-13) adapted from Burmese
+  Wikipedia "ဧရာဝတီမြစ်" (https://my.wikipedia.org/wiki/ဧရာဝတီမြစ်), CC BY-SA.
+  Infobox units observed there (km, ft, mi, m3/s, km2) drove round-6 fixes.

@@ -29,3 +29,9 @@
 {"text": "ကောက်ညှင်းပေါင်းက စေးကပ်ပါတယ်။", "must_say": "ကောက်ညှင်း", "must_not_say": [], "note": "sticky rice, proverb round"}
 {"text": "လမ်းမှာ စောင့်နေရတာ ကြာလှပါပြီ။", "must_say": "စောင့်", "must_not_say": ["စော င့"], "note": "-င့် typed tone-before-asat, one syllable"}
 {"text": "မင်္ဂလာပါ။", "must_say": "မင်ဂလာဘာ", "must_not_say": ["မင်္ဂလာပါ (ပါ as pa)"], "note": "IPA [mɪn gə lɑː bɑː] min-ga-la-baa; final ပါ voiced baa; native ear rejected earlier takes 2026-12-12"}
+{"text": "ဧရာဝတီမြစ်ဟာ အရှည် ၂,၂၁၀ km ရှိပါတယ်။", "must_say": "ဧရာဝတီ", "must_not_say": ["အေရာဝတီ"], "note": "Ayeyarwady article CC BY-SA; unit km spoken as ကီလိုမီတာ"}
+{"text": "ဒုဋ္ဌဝတီမြစ်ဟာ မန္တလေးအနီးမှာ စီးဆင်းပါတယ်။", "must_say": "ဒုဋ္ဌဝတီ", "must_not_say": [], "note": "stacked ဋ္ဌ, Ayeyarwady article"}
+{"text": "ဗိဿနိုးနဲ့ သရေခေတ္တရာဟာ ပျူမြို့ဟောင်းတွေ ဖြစ်ပါတယ်။", "must_say": "သရေခေတ္တရာ", "must_not_say": [], "note": "stacked တ္တ, Ayeyarwady article"}
+{"text": "ကပ္ပလီပင်လယ်ထဲသို့ မြစ်ရေ စီးဝင်သွားပါတယ်။", "must_say": "ကပ္ပလီ", "must_not_say": [], "note": "stacked ပ္ပ, Andaman Sea"}
+{"text": "မလိခနဲ့ မေခ ပေါင်းဆုံရာမှာ မြစ်ကြီး စတင်ပါတယ်။", "must_say": "မလိခ", "must_not_say": [], "note": "river names, Ayeyarwady article"}
+{"text": "ဧရာဝတီလင်းပိုင်တွေကို ကာကွယ်စောင့်ရှောက်ရပါမယ်။", "must_say": "လင်းပိုင်", "must_not_say": [], "note": "Irrawaddy dolphin"}
