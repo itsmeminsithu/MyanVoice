@@ -102,8 +102,43 @@ def _screen_text(text: str) -> str:
     return text
 
 
+_MONTHS = ["", "ဇန်နဝါရီ", "ဖေဖော်ဝါရီ", "မတ်", "ဧပြီ", "မေ", "ဇွန်",
+           "ဇူလိုင်", "ဩဂုတ်", "စက်တင်ဘာ", "အောက်တိုဘာ", "နိုဝင်ဘာ", "ဒီဇင်ဘာ"]
+_DIGIT_WORDS = ["သုည", "တစ်", "နှစ်", "သုံး", "လေး", "ငါး", "ခြောက်", "ခုနစ်", "ရှစ်", "ကိုး"]
+
+
+def _decimal_words(value: str) -> str:
+    whole, _, frac = value.partition(".")
+    return (number_to_burmese(int(whole)) + "ဒသမ"
+            + "".join(_DIGIT_WORDS[int(d)] for d in frac))
+
+
 def _voice_text(text: str) -> str:
     text = text.translate(_BURMESE_DIGITS)
+    # ISO date: 2026-12-12 -> နှစ်ထောင့်နှစ်ဆယ့်ခြောက် ခုနှစ် ဒီဇင်ဘာ ဆယ့်နှစ် ရက်
+    text = re.sub(
+        r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b\s*(?:ရက်နေ့|ရက်)?",
+        lambda m: (f"{number_to_burmese(int(m.group(1)))} ခုနှစ် "
+                   f"{_MONTHS[int(m.group(2))]} {number_to_burmese(int(m.group(3)))} ရက်"),
+        text)
+    # Time: 7:30 -> ခုနစ်နာရီခွဲ, 7:45 -> ခုနစ်နာရီ လေးဆယ့်ငါးမိနစ်
+    def _time(m: re.Match) -> str:
+        hour, minute = int(m.group(1)), int(m.group(2))
+        if minute == 0:
+            return f"{number_to_burmese(hour)}နာရီ"
+        if minute == 30:
+            return f"{number_to_burmese(hour)}နာရီခွဲ"
+        return f"{number_to_burmese(hour)}နာရီ {number_to_burmese(minute)}မိနစ်"
+    text = re.sub(r"\b(\d{1,2}):(\d{2})\b", _time, text)
+    # Decimal percent, then plain decimal: 3.5% / 38.5 -> ဒသမ form
+    text = re.sub(r"(\d+\.\d+)\s*%",
+                  lambda m: _decimal_words(m.group(1)) + " ရာခိုင်နှုန်း", text)
+    text = re.sub(r"\d+\.\d+", lambda m: _decimal_words(m.group(0)), text)
+    # Leading-zero and long digit strings (phone numbers): digit by digit.
+    text = re.sub(r"\b0\d+\b",
+                  lambda m: " ".join(_DIGIT_WORDS[int(d)] for d in m.group(0)), text)
+    text = re.sub(r"\d{7,}",
+                  lambda m: " ".join(_DIGIT_WORDS[int(d)] for d in m.group(0)), text)
     for split, joined in CONTINUOUS.items():
         text = text.replace(split, joined)
     # Percentages first, then plain numbers/years as continuous words.

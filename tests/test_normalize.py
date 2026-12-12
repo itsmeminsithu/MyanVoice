@@ -47,3 +47,13 @@ def test_split_sentences():
         "တစ်ကြောင်း။",
         "နောက်တစ်ကြောင်း။",
     ]
+
+
+def test_decimal_time_date_and_long_numbers():
+    # Found by the 2026-12-12 self-audit: these used to be wrong or crash.
+    assert normalize("3.5 ရာခိုင်နှုန်း").voice == "သုံးဒသမငါး ရာခိုင်နှုန်း"
+    assert normalize("အပူချိန် 38.5 ဒီဂရီ").voice == "အပူချိန် သုံးဆယ့်ရှစ်ဒသမငါး ဒီဂရီ"
+    assert normalize("မနက် 7:30 နာရီ").voice == "မနက် ခုနစ်နာရီခွဲ နာရီ"
+    assert normalize("7:45").voice == "ခုနစ်နာရီ လေးဆယ့်ငါးမိနစ်"
+    assert "ဒီဇင်ဘာ ဆယ့်နှစ် ရက်" in normalize("2026-12-12 ရက်နေ့").voice
+    assert normalize("ဖုန်း 091234567").voice.startswith("ဖုန်း သုည ကိုး တစ်")
