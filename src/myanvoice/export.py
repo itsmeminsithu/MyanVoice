@@ -154,8 +154,10 @@ def export_narration(
     wav = out / f"{basename}.wav"
     mp3 = out / f"{basename}.mp3"
     subprocess.run(
+        # Loudness-normalize for narration (-16 LUFS) + gentle highpass.
         ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
-         "-i", str(concat_list), "-ar", "48000", "-ac", "1", str(wav)], check=True)
+         "-i", str(concat_list), "-af", "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11",
+         "-ar", "48000", "-ac", "1", str(wav)], check=True)
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", "-i", str(wav),
          "-codec:a", "libmp3lame", "-b:a", "192k", str(mp3)], check=True)

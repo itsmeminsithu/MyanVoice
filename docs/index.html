@@ -57,6 +57,11 @@
       <option value="young_female">လူငယ် မိန်းကလေး</option>
       <option value="child_story">ကလေး ပုံပြင်အသံ (fictional story voice)</option>
     </select>
+    <label for="quality" style="margin-top:14px">အရည်အသွေး (Quality)</label>
+    <select id="quality">
+      <option value="3" selected>အကောင်းဆုံး — take ၃ ခု ထုတ်ပြီး အရှိန်အမှန်ဆုံး ရွေးမယ် (ကြာမယ်)</option>
+      <option value="1">အမြန် — take ၁ ခုပဲ</option>
+    </select>
     <div class="row">
       <button id="generate">▶ Generate အသံထုတ်မယ်</button>
       <button id="example" class="secondary">ဥပမာစာ</button>
@@ -200,12 +205,41 @@ $("generate").onclick = async () => {
   try{
     const ctx = new (window.AudioContext||window.webkitAudioContext)();
     const buffers=[], timings=[]; let t=0;
+    const takes = parseInt($("quality").value, 10);
+    const clean = (data, sr) => {
+      // Trim leading/trailing silence, peak-normalize, short fades (no clicks).
+      let a=0, b=data.length-1; const th=0.01;
+      while(a<b && Math.abs(data[a])<th) a++;
+      while(b>a && Math.abs(data[b])<th) b--;
+      a=Math.max(0,a-Math.floor(sr*0.03)); b=Math.min(data.length-1,b+Math.floor(sr*0.05));
+      const out=new Float32Array(data.slice(a,b+1));
+      let peak=0; for(const x of out) peak=Math.max(peak,Math.abs(x));
+      const gain = peak>0 ? Math.min(0.95/peak, 4) : 1;
+      const fade=Math.floor(sr*0.01);
+      for(let i=0;i<out.length;i++){
+        out[i]*=gain;
+        if(i<fade) out[i]*=i/fade;
+        if(i>out.length-fade) out[i]*=(out.length-i)/fade;
+      }
+      return out;
+    };
     for(let i=0;i<sentences.length;i++){
-      $("status").textContent = `ထုတ်နေတယ်… စာကြောင်း ${i+1}/${sentences.length} (30–60 စက္ကန့်လောက် ကြာနိုင်တယ်)`;
-      const url = await generateSentence(voiceText(sentences[i]), VOICES[$("voice").value]);
-      const audioBuf = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
-      buffers.push(audioBuf.getChannelData(0));
-      timings.push([t, t+audioBuf.duration, sentences[i]]); t += audioBuf.duration + 0.4;
+      const vt = voiceText(sentences[i]);
+      let best=null;
+      for(let k=0;k<takes;k++){
+        $("status").textContent = `ထုတ်နေတယ်… စာကြောင်း ${i+1}/${sentences.length}, take ${k+1}/${takes}`;
+        const url = await generateSentence(vt, VOICES[$("voice").value]);
+        const audioBuf = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
+        const data = clean(audioBuf.getChannelData(0), ctx.sampleRate);
+        const dur = data.length/ctx.sampleRate;
+        const cps = vt.replace(/\s/g,"").length/dur;
+        const score = Math.abs(cps-15.5) + (cps>19?10:0);
+        if(!best || score<best.score) best={data,dur,cps,score};
+        if(cps>=14 && cps<=17) break; // good pace, stop early
+      }
+      buffers.push(best.data);
+      timings.push([t, t+best.dur, sentences[i]]); t += best.dur + 0.4;
+      $("status").textContent = `စာကြောင်း ${i+1} ပြီးပြီ — ${best.cps.toFixed(1)} chars/sec`;
     }
     const blob = encodeWav(buffers, ctx.sampleRate);
     const objUrl = URL.createObjectURL(blob);
