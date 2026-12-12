@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyanVoice Studio — Burmese Text to Speech & Speech to Text</title>
+<meta name="description" content="Open-source Burmese-only narration TTS and speech-to-text panel. Type Burmese, pick a voice, generate, play and save audio.">
+<style>
+  :root{--bg:#0b1220;--card:#111a2e;--line:#22304d;--text:#eef2f8;--muted:#9fb0c9;--accent:#3b82f6;--accent2:#60a5fa}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;background:var(--bg);color:var(--text)}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:28px;margin:8px 0 4px}
+  .sub{color:var(--muted);margin:0 0 20px;line-height:1.6}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tab{flex:1;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;cursor:pointer;font-size:16px}
+  .tab.active{color:#fff;border-color:var(--accent);background:#16263f}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  label{display:block;color:var(--muted);font-size:14px;margin:0 0 8px}
+  textarea,select{width:100%;background:#0d1626;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:18px;line-height:1.7;font-family:inherit}
+  textarea{min-height:140px;resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  button{border:0;border-radius:12px;padding:13px 20px;font-size:16px;cursor:pointer;background:var(--accent);color:#fff}
+  button.secondary{background:#1c2b47;color:var(--text);border:1px solid var(--line)}
+  button:disabled{opacity:.5;cursor:wait}
+  audio{width:100%;margin-top:14px}
+  .status{color:var(--muted);margin-top:12px;min-height:24px;line-height:1.6;white-space:pre-wrap}
+  .preview{color:var(--accent2);font-size:15px;line-height:1.7;margin-top:10px;white-space:pre-wrap}
+  a.dl{display:none;margin-top:12px;color:#fff;background:#166534;padding:12px 18px;border-radius:12px;text-decoration:none}
+  .hidden{display:none}
+  footer{color:var(--muted);font-size:14px;line-height:1.7}
+  footer a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🇲🇲 MyanVoice Studio</h1>
+  <p class="sub">မြန်မာစာ ရိုက်ထည့်ပါ → အသံရွေးပါ → Generate နှိပ်ပါ → နားထောင်ပြီး audio file save လုပ်ပါ။<br>
+  Burmese-only text-to-speech &amp; speech-to-text. Open source, free for everyone.</p>
+
+  <div class="tabs">
+    <button class="tab active" id="tabTts">🔊 Text → Speech</button>
+    <button class="tab" id="tabStt">🎙️ Speech → Text</button>
+  </div>
+
+  <section id="panelTts" class="card">
+    <label for="text">မြန်မာစာ (Burmese text)</label>
+    <textarea id="text" placeholder="ဒီမှာ မြန်မာစာ ရိုက်ထည့်ပါ…">ပုဂံ အင်ပါယာဟာ ပထမဆုံး မြန်မာ အင်ပါယာ ဖြစ်ပါတယ်။ သင်္ကြန် ရောက်ရင် ပိတောက်ပန်းတွေ ပွင့်လာပါတယ်။</textarea>
+    <div class="preview" id="preview"></div>
+    <label for="voice" style="margin-top:14px">အသံ (Voice)</label>
+    <select id="voice">
+      <option value="narrator_male">ယောက်ျားလေး — တက်တက်ကြွကြွ ဇာတ်ကြောင်းပြောသူ</option>
+      <option value="narrator_female">မိန်းကလေး — တက်တက်ကြွကြွ ဇာတ်ကြောင်းပြောသူ</option>
+      <option value="elderly_male">အဘိုး — ပုံပြင်ပြောသူ</option>
+      <option value="elderly_female">အဘွား — ပုံပြင်ပြောသူ</option>
+      <option value="young_male">လူငယ် ယောက်ျားလေး</option>
+      <option value="young_female">လူငယ် မိန်းကလေး</option>
+      <option value="child_story">ကလေး ပုံပြင်အသံ (fictional story voice)</option>
+    </select>
+    <div class="row">
+      <button id="generate">▶ Generate အသံထုတ်မယ်</button>
+      <button id="example" class="secondary">ဥပမာစာ</button>
+    </div>
+    <div class="status" id="status"></div>
+    <audio id="player" controls class="hidden"></audio>
+    <div class="row">
+      <a class="dl" id="downloadWav" download="myanvoice.wav">⬇ Save audio (.wav)</a>
+      <a class="dl" id="downloadSrt" download="myanvoice.srt" style="background:#1c2b47">⬇ Save subtitles (.srt)</a>
+    </div>
+  </section>
+
+  <section id="panelStt" class="card hidden">
+    <label>မြန်မာလို ပြောပါ — စာအဖြစ် ပြောင်းပေးမယ် (Burmese speech to text)</label>
+    <div class="row" style="margin-top:0">
+      <button id="mic">🎙️ စပြောမယ် (Start)</button>
+      <button id="micStop" class="secondary" disabled>⏹ ရပ်မယ် (Stop)</button>
+    </div>
+    <div class="status" id="sttStatus"></div>
+    <textarea id="transcript" placeholder="ပြောလိုက်တဲ့ စာတွေ ဒီမှာ ပေါ်လာမယ်…"></textarea>
+    <div class="row">
+      <button id="copyText" class="secondary">📋 Copy</button>
+      <button id="toTts" class="secondary">🔊 ဒီစာကို အသံပြန်ထုတ်မယ်</button>
+      <a class="dl" id="downloadTxt" download="myanvoice-transcript.txt" style="margin-top:0">⬇ Save text (.txt)</a>
+    </div>
+    <p class="sub" style="margin-top:14px">Speech recognition uses your browser's built-in Burmese (my-MM) recognizer — works best in Chrome. Allow microphone access when asked.</p>
+  </section>
+
+  <footer>
+    MyanVoice is open source: <a href="https://github.com/itsmeminsithu/MyanVoice">github.com/itsmeminsithu/MyanVoice</a>.
+    Speech is generated by the public OpenBMB VoxCPM2 demo; MyanVoice adds the Burmese
+    pronunciation layer (numbers, years, spelling variants, continuous words).
+    Generation can take ~30–60 seconds per sentence when the demo is busy.
+    Pronunciation is finally judged by a native ear.
+  </footer>
+</div>
+
+<script>
+const VOICES = {
+  narrator_male: "An energetic young Burmese man, lively documentary narrator, active and engaging, clear Burmese pronunciation, dynamic pitch with strong emphasis, never slow, never dull, never flat",
+  narrator_female: "An energetic young Burmese woman, lively documentary narrator, warm and engaging, clear Burmese pronunciation, dynamic pitch with strong emphasis, never slow, never dull, never flat",
+  elderly_male: "A kind elderly Burmese man in his seventies, wise storyteller, warm deep voice, gentle pace, very clear Burmese pronunciation",
+  elderly_female: "A kind elderly Burmese woman in his seventies, wise storyteller, warm gentle voice, gentle pace, very clear Burmese pronunciation",
+  young_male: "A cheerful Burmese man in his twenties, friendly conversational voice, clear Burmese pronunciation, natural and relaxed",
+  young_female: "A cheerful Burmese woman in her twenties, friendly conversational voice, clear Burmese pronunciation, natural and relaxed",
+  child_story: "A bright, playful, fictional young story-character voice for children's education narration, cheerful and curious, very clear Burmese pronunciation, not imitating any real child"
+};
+VOICES.elderly_female = VOICES.elderly_female.replace("in his", "in her");
+
+// ---- Burmese normalization (browser port of myanvoice/normalize.py, core rules)
+const ONES = ["","တစ်","နှစ်","သုံး","လေး","ငါး","ခြောက်","ခုနစ်","ရှစ်","ကိုး"];
+const UNITS = [[10000000,"ကုဋေ"],[1000000,"သန်း"],[100000,"သိန်း"],[10000,"သောင်း"],[1000,"ထောင်"],[100,"ရာ"],[10,"ဆယ်"]];
+function numWords(n){
+  if(n===0) return "သုည";
+  if(n>=100000000) return String(n).split("").map(d=>ONES[+d]||"သုည").join(" ");
+  let parts=[], rem=n;
+  for(const [v,u] of UNITS){ const d=Math.floor(rem/v); if(d){parts.push([d,u,v]); rem%=v;} }
+  let out="";
+  parts.forEach(([d,u,v],i)=>{
+    let unit=u;
+    const rest = n % v;
+    if(u==="ရာ" && rest>0 && rest<10) unit="ရာ့";
+    if(u==="ထောင်" && rest>0) unit="ထောင့်";
+    if(u==="ဆယ်" && rem>0) unit="ဆယ့်";
+    out += ONES[d]+unit;
+  });
+  if(rem) out += ONES[rem];
+  return out;
+}
+const VARIANTS = {"ကျနော်":"ကျွန်တော်","ကျမ":"ကျွန်မ","တခု":"တစ်ခု","တယောက်":"တစ်ယောက်","တနေ့":"တစ်နေ့","တခါ":"တစ်ခါ","ဘလို":"ဘယ်လို","ဘာဖစ်လို့":"ဘာဖြစ်လို့"};
+const CONTINUOUS = {"ပထမ၊ ဆုံး":"ပထမဆုံး","ပထမ ဆုံး":"ပထမဆုံး","ဆံ တော်":"ဆံတော်","ဦးပိန်း တံတား":"ဦးပိန်တံတား","ခုနစ် ပေ":"ခုနစ်ပေ"};
+const AIDS = {"ဒါကြောင့်":"ဒါ ကြောင့်","နိုဘယ်ဆု":"နိုဘယ်၊ ဆု","ဇာစ်မြစ်":"ဇစ် မြစ်","ပိတောက်ပန်း":"ပိတောက်၊ ပန်း","အနော်ရထာမင်း":"အနော်ရထာ၊ မင်း"};
+function voiceText(t){
+  t = t.replace(/[၀-၉]/g, d => "၀၁၂၃၄၅၆၇၈၉".indexOf(d));
+  for(const [k,v] of Object.entries(VARIANTS)) t=t.split(k).join(v);
+  for(const [k,v] of Object.entries(CONTINUOUS)) t=t.split(k).join(v);
+  t = t.replace(/(\d),(\d)/g,"$1$2").replace(/(\d),(\d)/g,"$1$2");
+  t = t.replace(/(\d+)\.(\d+)\s*%/g,(m,a,b)=>numWords(+a)+"ဒသမ"+b.split("").map(d=>ONES[+d]||"သုည").join("")+" ရာခိုင်နှုန်း");
+  t = t.replace(/(\d+)\.(\d+)/g,(m,a,b)=>numWords(+a)+"ဒသမ"+b.split("").map(d=>ONES[+d]||"သုည").join(""));
+  t = t.replace(/(\d+)\s*%/g,(m,a)=>numWords(+a)+" ရာခိုင်နှုန်း");
+  t = t.replace(/\b0\d+\b/g, m=>m.split("").map(d=>ONES[+d]||"သုည").join(" "));
+  t = t.replace(/\d+/g, m=>numWords(+m));
+  for(const [k,v] of Object.entries(AIDS)) t=t.split(k).join(v);
+  return t.replace(/\s+/g," ").trim();
+}
+function splitSentences(t){
+  return (t.match(/[^။.!?\n]+[။.!?]?/g)||[]).map(s=>s.trim()).filter(Boolean);
+}
+
+// ---- TTS via public VoxCPM2 demo API
+const API = "https://openbmb-voxcpm-demo.hf.space/gradio_api";
+async function generateSentence(text, voiceDesc){
+  const res = await fetch(API + "/call/v2/generate", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({text_input:text, control_instruction:voiceDesc,
+      reference_wav_path_input:null, use_prompt_text:false, prompt_text_input:"",
+      cfg_value_input:2.0, do_normalize:false, denoise:false})
+  });
+  if(!res.ok) throw new Error("Demo API error " + res.status + " — busy or rate-limited, try again in a minute.");
+  const {event_id} = await res.json();
+  const stream = await fetch(API + "/call/generate/" + event_id);
+  const body = await stream.text();
+  const lines = body.split("\n").filter(l=>l.startsWith("data:"));
+  for(const line of lines){
+    try{
+      const data = JSON.parse(line.slice(5).trim());
+      const item = Array.isArray(data) ? data[0] : data;
+      if(item && (item.url || item.path)) return item.url || (API.replace("/gradio_api","") + "/gradio_api/file=" + item.path);
+    }catch(e){}
+  }
+  throw new Error("No audio returned — the demo may be busy. Please try again.");
+}
+function encodeWav(buffers, sampleRate){
+  const gap = Math.floor(sampleRate*0.4);
+  const total = buffers.reduce((a,b)=>a+b.length,0) + gap*(buffers.length-1);
+  const data = new Float32Array(total); let off=0;
+  buffers.forEach((b,i)=>{ data.set(b,off); off+=b.length; if(i<buffers.length-1) off+=gap; });
+  const buf = new ArrayBuffer(44+data.length*2), v = new DataView(buf);
+  const wstr=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  wstr(0,"RIFF"); v.setUint32(4,36+data.length*2,true); wstr(8,"WAVEfmt ");
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,sampleRate,true); v.setUint32(28,sampleRate*2,true);
+  v.setUint16(32,2,true); v.setUint16(34,16,true); wstr(36,"data");
+  v.setUint32(40,data.length*2,true);
+  data.forEach((s,i)=>v.setInt16(44+i*2, Math.max(-1,Math.min(1,s))*32767, true));
+  return new Blob([buf],{type:"audio/wav"});
+}
+const $=id=>document.getElementById(id);
+function updatePreview(){
+  const s=splitSentences($("text").value);
+  $("preview").textContent = s.length ? "အသံထွက်မယ့်စာ: " + s.map(voiceText).join(" ") : "";
+}
+$("text").addEventListener("input", updatePreview); updatePreview();
+$("example").onclick=()=>{ $("text").value="သင်္ကြန်ဟာ မြန်မာနှစ်သစ်ကူး ပွဲတော် ဖြစ်ပါတယ်။ လူတွေဟာ ရေကစားပြီး သက်ကြီးတွေကို ကန်တော့ကြပါတယ်။"; updatePreview(); };
+
+$("generate").onclick = async () => {
+  const sentences = splitSentences($("text").value);
+  if(!sentences.length){ $("status").textContent="မြန်မာစာ အရင် ရိုက်ထည့်ပါ။"; return; }
+  const btn=$("generate"); btn.disabled=true;
+  $("player").classList.add("hidden"); $("downloadWav").style.display="none"; $("downloadSrt").style.display="none";
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const buffers=[], timings=[]; let t=0;
+    for(let i=0;i<sentences.length;i++){
+      $("status").textContent = `ထုတ်နေတယ်… စာကြောင်း ${i+1}/${sentences.length} (30–60 စက္ကန့်လောက် ကြာနိုင်တယ်)`;
+      const url = await generateSentence(voiceText(sentences[i]), VOICES[$("voice").value]);
+      const audioBuf = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
+      buffers.push(audioBuf.getChannelData(0));
+      timings.push([t, t+audioBuf.duration, sentences[i]]); t += audioBuf.duration + 0.4;
+    }
+    const blob = encodeWav(buffers, ctx.sampleRate);
+    const objUrl = URL.createObjectURL(blob);
+    $("player").src=objUrl; $("player").classList.remove("hidden");
+    $("downloadWav").href=objUrl; $("downloadWav").style.display="inline-block";
+    const fmt=s=>{const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),sec=(s%60).toFixed(3).padStart(6,"0").replace(".",",");return `${h}:${m}:${sec}`;};
+    const srt = timings.map(([a,b,txt],i)=>`${i+1}\n${fmt(a)} --> ${fmt(b)}\n${txt}\n`).join("\n");
+    $("downloadSrt").href=URL.createObjectURL(new Blob([srt],{type:"text/plain"}));
+    $("downloadSrt").style.display="inline-block";
+    $("status").textContent="ပြီးပြီ ✅ နားထောင်ပြီး Save လုပ်လို့ရပြီ။";
+    $("player").play().catch(()=>{});
+  }catch(e){ $("status").textContent="⚠ " + e.message; }
+  btn.disabled=false;
+};
+
+// ---- STT via browser speech recognition (Burmese my-MM)
+let recognition=null;
+$("mic").onclick=()=>{
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ $("sttStatus").textContent="⚠ ဒီ browser မှာ speech recognition မရဘူး — Chrome နဲ့ ဖွင့်ကြည့်ပါ။"; return; }
+  recognition = new SR();
+  recognition.lang="my-MM"; recognition.continuous=true; recognition.interimResults=true;
+  let finalText=$("transcript").value;
+  recognition.onresult=e=>{
+    let interim="";
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal) finalText += e.results[i][0].transcript + " ";
+      else interim += e.results[i][0].transcript;
+    }
+    $("transcript").value = finalText + interim;
+    updateTxtDownload();
+  };
+  recognition.onerror=e=>{ $("sttStatus").textContent="⚠ " + e.error + " — microphone permission ပေးထားလား စစ်ပါ။"; };
+  recognition.onend=()=>{ $("mic").disabled=false; $("micStop").disabled=true; $("sttStatus").textContent="ရပ်ပြီ။"; };
+  recognition.start();
+  $("mic").disabled=true; $("micStop").disabled=false;
+  $("sttStatus").textContent="🎙️ နားထောင်နေတယ်… မြန်မာလို ပြောပါ။";
+};
+$("micStop").onclick=()=>{ if(recognition) recognition.stop(); };
+function updateTxtDownload(){
+  const txt=$("transcript").value.trim();
+  if(txt){ $("downloadTxt").href=URL.createObjectURL(new Blob([txt],{type:"text/plain"})); $("downloadTxt").style.display="inline-block"; }
+}
+$("transcript").addEventListener("input", updateTxtDownload);
+$("copyText").onclick=()=>navigator.clipboard.writeText($("transcript").value);
+$("toTts").onclick=()=>{ $("text").value=$("transcript").value; updatePreview(); switchTab(true); };
+
+// ---- tabs
+function switchTab(tts){
+  $("panelTts").classList.toggle("hidden",!tts);
+  $("panelStt").classList.toggle("hidden",tts);
+  $("tabTts").classList.toggle("active",tts);
+  $("tabStt").classList.toggle("active",!tts);
+}
+$("tabTts").onclick=()=>switchTab(true);
+$("tabStt").onclick=()=>switchTab(false);
+</script>
+</body>
+</html>
