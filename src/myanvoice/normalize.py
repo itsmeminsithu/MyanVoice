@@ -160,7 +160,7 @@ def _voice_text(text: str) -> str:
     # Leading-zero and long digit strings (phone numbers): digit by digit.
     text = re.sub(r"\b0\d+\b",
                   lambda m: " ".join(_DIGIT_WORDS[int(d)] for d in m.group(0)), text)
-    text = re.sub(r"\d{7,}",
+    text = re.sub(r"\d{9,}",
                   lambda m: " ".join(_DIGIT_WORDS[int(d)] for d in m.group(0)), text)
     for split, joined in CONTINUOUS.items():
         text = text.replace(split, joined)
