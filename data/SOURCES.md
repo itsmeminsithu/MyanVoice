@@ -7,3 +7,5 @@
   the same article (CC BY-SA).
 - All other sentences are original to this project.
 - Training audio must be consented recordings only; see docs/DATASET.md.
+- Thingyan sentences/hard words (added 2026-12-12) adapted from Burmese
+  Wikipedia "သင်္ကြန်" (https://my.wikipedia.org/wiki/သင်္ကြန်), CC BY-SA.
