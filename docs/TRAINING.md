@@ -56,3 +56,10 @@ This repo's text pipeline and dataset tools run on CPU anywhere.
 - Numbers/years as continuous Burmese words.
 - Continuous words stay continuous: `ပထမဆုံး`, `ဆံတော်`, `ဦးပိန်တံတား`.
 - Screen text (subtitles) and voice text stay separate.
+
+## No-GPU plan (2026-12-13)
+1. Inference: Hugging Face Space with ZeroGPU (free, queue) — code in `space/`.
+2. LoRA training: Kaggle free GPU (~30 h/week) or Colab free T4 (16 GB,
+   tight for 20 GB LoRA — use smaller batch/accumulation) once consented
+   narration data exists; OpenSLR SLR80 (CC BY-SA) as bootstrap data.
+3. Panel keeps working via the public demo meanwhile.
