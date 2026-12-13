@@ -171,3 +171,39 @@ def test_round7_shwedagon_coordinates_urls_phones_big_numbers():
     assert normalize("သူက A အဆင့် ရတယ်").voice == "သူက A အဆင့် ရတယ်"
     assert "လက်မ" not in normalize("စာအုပ် in English").voice
     assert "သုည" not in normalize("100-200-300").voice
+
+def test_round8_inle_units_phones_time_ranges():
+    # 2026-12-13 self-audit (Inle Lake reading round): infobox feet/
+    # hectares/km 2, coordinates without seconds, spaced phones.
+    assert normalize("116 km 2").voice == "တစ်ရာဆယ့်ခြောက် စတုရန်းကီလိုမီတာ"
+    assert normalize("2,900 feet").voice == "နှစ်ထောင့်ကိုးရာ ပေ"
+    assert normalize("12,000 hectares").voice == "တစ်သောင်းနှစ်ထောင် ဟက်တာ"
+    assert normalize("1,000 sq ft").voice == "တစ်ထောင် စတုရန်းပေ"
+    v = normalize("20°33′N 96°55′E").voice
+    assert "မိနစ် မြောက်" in v and "မိနစ် အရှေ့" in v and "′" not in v
+    assert normalize("MMK 5000").voice == "ကျပ် ငါးထောင်"
+    assert normalize("Ks. 1,500").voice == "ကျပ် တစ်ထောင့်ငါးရာ"
+    assert normalize("THB 100").voice == "ဘတ် တစ်ရာ"
+    assert normalize("3 hrs 30 mins").voice == "သုံး နာရီ သုံးဆယ် မိနစ်"
+    assert normalize("2.5 L").voice == "နှစ်ဒသမငါး လီတာ"
+    assert normalize("10:00-11:00").voice == "ဆယ်နာရီမှ ဆယ့်တစ်နာရီ"
+    assert normalize("7:30-8:30 AM").voice == "မနက် ခုနစ်နာရီခွဲမှ ရှစ်နာရီခွဲ"
+    assert normalize("9 AM - 5 PM").voice == "မနက် ကိုးနာရီမှ ညနေ ငါးနာရီ"
+    assert normalize("9am-5pm").voice == "မနက် ကိုးနာရီမှ ညနေ ငါးနာရီ"
+    assert normalize("ဖုန်း 09 123 456 789").voice == \
+        "ဖုန်း သုည ကိုး တစ် နှစ် သုံး လေး ငါး ခြောက် ခုနစ် ရှစ် ကိုး"
+    assert normalize("09-1234567").voice.startswith("သုည ကိုး")
+    assert normalize("+959123456789").voice.startswith("ကိုး ငါး ကိုး")
+    assert "ဒီဇင်ဘာ ဆယ့်သုံး ရက်" in normalize("13/12/26").voice
+    assert "ဒီဇင်ဘာ ဆယ့်သုံး ရက်" in normalize("2026.12.13").voice
+    assert normalize("Python 3.12").voice == "Python သုံး ဒသမ ဆယ့်နှစ်"
+    assert normalize("v2.0").voice == "နှစ် ဒသမ သုည"
+    assert normalize("4G/5G").voice == "လေး ဂျီ နှင့် ငါး ဂျီ"
+    assert normalize("၅၀%–၆၀%").voice == \
+        "ငါးဆယ် ရာခိုင်နှုန်းမှ ခြောက်ဆယ် ရာခိုင်နှုန်း"
+    assert "စလက်ရှ်" in normalize("အိမ်နံပါတ် ၁၂၃/၄၅").voice
+    assert normalize("မသိဝူး ခင်ညား").voice == "မသိဘူး ခင်ဗျာ"
+    assert normalize("မသိဝူး").screen == "မသိဝူး"
+    # Re-check guards: names/prose must not be eaten by unit rules.
+    assert normalize("Min SiThu").voice == "Min SiThu"
+    assert "သုည" not in normalize("100-200-300").voice

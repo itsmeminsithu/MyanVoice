@@ -42,3 +42,9 @@
 {"text": "ဆံတော် ရှစ်ဆူ ကိန်းဝပ်တော်မူပါတယ်။", "must_say": "ကိန်းဝပ်", "must_not_say": [], "note": "continuous ဆံတော် + ကိန်းဝပ်"}
 {"text": "ဓာတ်တော်တွေကို ဌာပနာထားပါတယ်။", "must_say": "ဌာပနာ", "must_not_say": [], "note": "Pali ဌ, Shwedagon article"}
 {"text": "ပိတောက်ပန်းတွေ ပွင့်လာပါတယ်။", "must_say": "ပိတောက်ပန်း တဆက်တည်း", "must_not_say": ["ပိတောက်၊ ပန်း"], "note": "native-ear 2026-12-13: continuous, no pause"}
+{"text": "အင်းလေးကန်ဟာ ရှမ်းပြည်နယ်မှာ ရှိပါတယ်။", "must_say": "အင်းလေးကန်", "must_not_say": ["အင်လေးကန်"], "note": "Inle Lake, Burmese Wikipedia CC BY-SA"}
+{"text": "ညောင်ရွှေမြို့ကို သွားကြမယ်။", "must_say": "ညောင်ရွှေ", "must_not_say": [], "note": "Nyaungshwe, Inle article"}
+{"text": "ဖောင်တော်ဦးဘုရားပွဲ ကျင်းပပါတယ်။", "must_say": "ဖောင်တော်ဦး", "must_not_say": [], "note": "Phaung Daw Oo, Inle article"}
+{"text": "လောပိတ ရေအားလျှပ်စစ်စက်ရုံ ရှိပါတယ်။", "must_say": "လောပိတ", "must_not_say": [], "note": "Lawpita, Inle article"}
+{"text": "အင်းသားတွေ ခြေထောက်နဲ့ လှော်ခတ်ကြပါတယ်။", "must_say": "အင်းသား", "must_not_say": [], "note": "Intha people, Inle article"}
+{"text": "ကြာချည်ထည် ရက်လုပ်ကြပါတယ်။", "must_say": "ကြာချည်ထည်", "must_not_say": [], "note": "lotus fibre cloth, Inle article"}
