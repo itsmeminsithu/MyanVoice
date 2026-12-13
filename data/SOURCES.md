@@ -17,3 +17,6 @@
 - Ayeyarwady sentences/hard words (added 2026-12-13) adapted from Burmese
   Wikipedia "ဧရာဝတီမြစ်" (https://my.wikipedia.org/wiki/ဧရာဝတီမြစ်), CC BY-SA.
   Infobox units observed there (km, ft, mi, m3/s, km2) drove round-6 fixes.
+- Shwedagon sentences/hard words (added 2026-12-13) adapted from Burmese
+  Wikipedia "ရွှေတိဂုံစေတီတော်" (CC BY-SA). Infobox coordinates
+  (16°47′54″N), BC/circa dates and en-dash year ranges drove round-7 fixes.

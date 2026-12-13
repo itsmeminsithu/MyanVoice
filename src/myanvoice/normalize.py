@@ -25,7 +25,10 @@ _UNITS = [(10_000_000, "ကုဋေ"), (1_000_000, "သန်း"), (100_000, "
 
 
 def number_to_burmese(n: int) -> str:
-    """Convert an integer (0-99,999,999) to continuous Burmese words.
+    """Convert a non-negative integer to continuous Burmese words.
+
+    Above ကုဋေ (10,000,000) the count of ကုဋေ is itself spoken:
+    100,000,000 = ဆယ်ကုဋေ, 1,000,000,000 = တစ်ရာကုဋေ.
 
     >>> number_to_burmese(25)
     'နှစ်ဆယ့်ငါး'
@@ -36,8 +39,11 @@ def number_to_burmese(n: int) -> str:
     """
     if n == 0:
         return "သုည"
-    if not 0 < n < 100_000_000:
+    if n < 0:
         raise ValueError(f"number out of supported range: {n}")
+    if n >= 100_000_000:
+        q, r = divmod(n, 10_000_000)
+        return number_to_burmese(q) + "ကုဋေ" + (number_to_burmese(r) if r else "")
 
     parts: list[tuple[int, str, int]] = []  # (digit, unit, place value)
     remainder = n
@@ -114,6 +120,12 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ပြီးပီ": "ပြီးပြီ",
     "ဟုတ်ပီ": "ဟုတ်ပြီ",
     "သိပီ": "သိပြီ",
+    "ဟုကဲ့": "ဟုတ်ကဲ့",
+    "သွားပီ": "သွားပြီ",
+    "လာပီ": "လာပြီ",
+    "ရောက်ပီ": "ရောက်ပြီ",
+    "ပြန်ပီ": "ပြန်ပြီ",
+    "အိပ်ပီ": "အိပ်ပြီ",
 }
 
 
@@ -160,6 +172,36 @@ def _voice_text(text: str) -> str:
     for variant, standard in sorted(SPELLING_VARIANTS.items(), key=lambda kv: -len(kv[0])):
         if variant != standard:
             text = text.replace(variant, standard)
+    # Abbreviations people write in articles/citations.
+    for abbr, word in [(r"\be\.g\.", "ဥပမာ"), (r"\bi\.e\.", "ဆိုလိုတာက"),
+                       (r"\bpp\.(?=\s*\d)", "စာမျက်နှာ"),
+                       (r"\bFig\.(?=\s*\d)", "ပုံ"),
+                       (r"\bChapter(?=\s+\d)", "အခန်း"),
+                       (r"\bpage(?=\s+\d)", "စာမျက်နှာ"),
+                       (r"\bnoon\b", "နေ့လယ်"), (r"\bmidnight\b", "သန်းခေါင်")]:
+        text = re.sub(abbr, word, text, flags=re.I)
+    # Era markers + circa (Shwedagon article: BC ၆ ရာစု, c. 1362).
+    for era, word in [("BCE", "ဘီစီအီး"), ("BC", "ဘီစီ"), ("AD", "အေဒီ"),
+                      ("CE", "စီအီး")]:
+        text = re.sub(rf"\b{era}\b", word, text)
+    text = re.sub(r"\bc\.(?=\s*\d)", "ခန့်မှန်း", text)
+    text = re.sub(r"\bcirca\b", "ခန့်မှန်း", text, flags=re.I)
+    # URLs / emails / hashtags / mentions: speak the separators, never
+    # leave @ . / # for the TTS to guess at. Screen keeps the original.
+    text = re.sub(r"https?://", "", text)
+    text = re.sub(r"([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+)",
+                  lambda m: m.group(1) + " အက် " + m.group(2).replace(".", " ဒေါ့ "),
+                  text)
+    text = re.sub(r"\b[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)+(?:/\S*)?",
+                  lambda m: (m.group(0).replace(".", " ဒေါ့ ")
+                             .replace("/", " စလက်ရှ် ")), text)
+    text = re.sub(r"#(?=[A-Za-z\u1000-\u109f])", "", text)
+    text = re.sub(r"@(?=[A-Za-z])", "အက် ", text)
+    # Unicode vulgar fractions: ½ ¼ ¾ ⅓ ⅔ ⅛.
+    for frac, (num, den) in {"½": (1, 2), "¼": (1, 4), "¾": (3, 4),
+                             "⅓": (1, 3), "⅔": (2, 3), "⅛": (1, 8)}.items():
+        text = text.replace(frac, f"{number_to_burmese(den)}ပုံ"
+                                  f"{number_to_burmese(num)}ပုံ")
     # Thousands separators first, so 1,234.56 -> 1234.56 before decimals.
     text = re.sub(r"(\d),(\d)", r"\1\2", text)
     text = re.sub(r"(\d),(\d)", r"\1\2", text)
@@ -210,6 +252,17 @@ def _voice_text(text: str) -> str:
                            int(m.group(1))) or m.group(0)
     text = re.sub(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", _dmy, text)
     text = re.sub(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b", _dmy, text)
+    text = re.sub(r"\b(\d{1,2})-(\d{1,2})-(\d{4})\b", _dmy, text)
+    # Dashed phone numbers read digit by digit, never as ranges/minus:
+    # 09-123-456-789, +95-9-1234567 (first group short, unlike a year).
+    def _phone(m: re.Match) -> str:
+        digits = re.sub(r"\D", "", m.group(0))
+        if len(digits) < 7:
+            return m.group(0)
+        return " ".join(_DIGIT_WORDS[int(d)] for d in digits)
+    text = re.sub(r"(?<!\d)(?:\+95|0\d{1,2})(?:-\d+){2,}\b", _phone, text)
+    # En/em-dash ranges: 1825–1826, 1362–63.
+    text = re.sub(r"(\d)\s*[–—]\s*(\d)", r"\1မှ \2", text)
     # Time: 7:30 -> ခုနစ်နာရီခွဲ, 7:45:10 -> + ဆယ်စက္ကန့်, 9:00 AM/PM.
     # 0:30 is read ဆယ့်နှစ်နာရီခွဲ. Invalid minutes (7:60) are not a time.
     def _time(m: re.Match) -> str:
@@ -235,6 +288,27 @@ def _voice_text(text: str) -> str:
     text = re.sub(r"\b(\d+):(\d+)\b",
                   lambda m: (f"{number_to_burmese(int(m.group(1)))} အချိုး "
                              f"{number_to_burmese(int(m.group(2)))}"), text)
+    # Dotted time only when AM/PM proves it is not a decimal: 7.30 AM.
+    def _dotted_time(m: re.Match) -> str:
+        hour, minute = int(m.group(1)), int(m.group(2))
+        if minute > 59 or hour > 12:
+            return m.group(0)
+        part = "မနက် " if m.group(3).upper() == "AM" else "ညနေ "
+        if minute == 0:
+            return part + f"{number_to_burmese(hour)}နာရီ"
+        if minute == 30:
+            return part + f"{number_to_burmese(hour)}နာရီခွဲ"
+        return part + (f"{number_to_burmese(hour)}နာရီ "
+                       f"{number_to_burmese(minute)}မိနစ်")
+    text = re.sub(r"\b(\d{1,2})\.(\d{2})\s*([AaPp][Mm])\b",
+                  _dotted_time, text)
+    # Math symbols read as words, in Burmese word order for < and >.
+    text = re.sub(r"(\d+)\s*<\s*(\d+)", r"\1 သည် \2 ထက် ငယ်သည်", text)
+    text = re.sub(r"(\d+)\s*>\s*(\d+)", r"\1 သည် \2 ထက် ကြီးသည်", text)
+    text = re.sub(r"(\d)\s*\+\s*(\d)", r"\1 ပေါင်း \2", text)
+    text = text.replace("=", " ညီမျှ ").replace("&", " နှင့် ")
+    text = re.sub(r"~\s*(?=\d)", "ခန့်မှန်း ", text)
+    text = text.replace("±", " အပေါင်းအနုတ် ")
     # Percent range before negatives: 50% - 60% is a range, not minus.
     text = re.sub(
         r"(\d+(?:\.\d+)?)\s*%\s*-\s*(\d+(?:\.\d+)?)\s*%",
@@ -253,6 +327,11 @@ def _voice_text(text: str) -> str:
                                          if "." in m.group(1)
                                          else number_to_burmese(int(m.group(1)))),
             text)
+    # Single-letter units, digit-anchored and before decimals convert
+    # (112.17 m, 3.5 V): a Burmese word + "A"/"in" is never a unit.
+    for unit, word in [("m", "မီတာ"), ("V", "ဗို့"), ("W", "ဝပ်"),
+                       ("A", "အမ်ပီယာ"), ("in", "လက်မ")]:
+        text = re.sub(rf"(?<=\d)\s*{unit}\b(?!/)", " " + word, text)
     # Decimal percent, then plain decimal: 3.5% / 38.5 / .5 -> ဒသမ form
     text = re.sub(r"(\d+\.\d+)\s*%",
                   lambda m: _decimal_words(m.group(1)) + " ရာခိုင်နှုန်း", text)
@@ -262,18 +341,36 @@ def _voice_text(text: str) -> str:
                   lambda m: "သုညဒသမ" + "".join(
                       _DIGIT_WORDS[int(d)] for d in m.group(1)), text)
     text = re.sub(r"\d+\.\d+", lambda m: _decimal_words(m.group(0)), text)
+    # Coordinates (Shwedagon infobox): 16°47′54″N -> ဒီဂရီ မိနစ် စက္ကန့် မြောက်.
+    for letter, word in [("N", "မြောက်"), ("S", "တောင်"),
+                         ("E", "အရှေ့"), ("W", "အနောက်")]:
+        text = re.sub(rf"″\s*{letter}\b", f" စက္ကန့် {word}", text)
+    for prime, word in [("′", " မိနစ် "), ("″", " စက္ကန့် ")]:
+        text = text.replace(prime, word)
+    for letter, word in [("N", "မြောက်"), ("S", "တောင်"),
+                         ("E", "အရှေ့"), ("W", "အနောက်")]:
+        text = re.sub(rf"°\s*{letter}\b", f" ဒီဂရီ {word}", text)
+    # Height in feet/inches: 5'6" (paired quotes only, not a quotation).
+    text = re.sub(r"(\d)'(\d)\"", r"\1 ပေ \2 လက်မ", text)
     # Temperature: 30°C / 100°F
     text = re.sub(r"°\s*C\b", " ဒီဂရီ စင်တီဂရိတ်", text)
     text = re.sub(r"°\s*F\b", " ဒီဂရီ ဖာရင်ဟိုက်", text)
-    text = re.sub(r"°", " ဒီဂရီ", text)  # bare angle: 45°
+    text = re.sub(r"°", " ဒီဂရီ ", text)  # bare angle: 45°, 16°47′
     # Phone country code: +95 -> ကိုးဆယ့်ငါး (plus sign not spoken).
     text = re.sub(r"\+\s*(?=\d)", "", text)
     text = re.sub(r"\b24/7\b", "တစ်နေ့လုံး", text)  # idiom, not a fraction
     # Fraction: 1/2 -> နှစ်ပုံတစ်ပုံ
     text = re.sub(r"\b(\d+)/(\d+)\b",
                   lambda m: f"{number_to_burmese(int(m.group(2)))}ပုံ{number_to_burmese(int(m.group(1)))}ပုံ", text)
+    # Triple range 100-200-300 (dates/phones already handled above).
+    text = re.sub(r"\b(\d+)-(\d+)-(\d+)\b",
+                  lambda m: (f"{number_to_burmese(int(m.group(1)))}မှ "
+                             f"{number_to_burmese(int(m.group(2)))}မှ "
+                             f"{number_to_burmese(int(m.group(3)))}"), text)
     # Range: 100-200 -> တစ်ရာမှ နှစ်ရာ (dates already handled above)
     text = re.sub(r"\b(\d+)-(\d+)\b",
+                  lambda m: f"{number_to_burmese(int(m.group(1)))}မှ {number_to_burmese(int(m.group(2)))}", text)
+    text = re.sub(r"(\d+)-(\d+)\b",  # triple range 100-200-300
                   lambda m: f"{number_to_burmese(int(m.group(1)))}မှ {number_to_burmese(int(m.group(2)))}", text)
     # Negative: -5 -> အနုတ် ငါး
     text = re.sub(r"(?<![\dA-Za-z])-\s*(\d+)", lambda m: "အနုတ် " + number_to_burmese(int(m.group(1))), text)
@@ -309,7 +406,6 @@ def _voice_text(text: str) -> str:
                        ("m2", "စတုရန်းမီတာ"), ("m²", "စတုရန်းမီတာ"),
                        ("sq mi", "စတုရန်းမိုင်"), ("sq km", "စတုရန်းကီလိုမီတာ")]:
         text = text.replace(unit, " " + word)
-    text = re.sub(r"(?<=\d)\s*m\b(?!/)", " မီတာ", text)  # 147 m
     # Multiplication: 2x3 / 3 x 4 -> မြှောက်; trailing 1.5x -> ဆ.
     text = re.sub(r"(\d)\s*[x×]\s*(\d)", r"\1 မြှောက် \2", text)
     text = re.sub(r"(\d)\s*[x×](?![\dA-Za-z])", r"\1ဆ", text)
@@ -321,13 +417,16 @@ def _voice_text(text: str) -> str:
     # Units
     for unit, word in [("kg", "ကီလိုဂရမ်"), ("km", "ကီလိုမီတာ"), ("cm", "စင်တီမီတာ"),
                        ("mm", "မီလီမီတာ"), ("ml", "မီလီလီတာ"), ("ft", "ပေ"),
-                       ("mi", "မိုင်"), ("lb", "ပေါင်"), ("ha", "ဟက်တာ")]:
+                       ("mi", "မိုင်"), ("lb", "ပေါင်"), ("ha", "ဟက်တာ"),
+                       ("MB", "မဂ္ဂါဘိုက်"), ("GB", "ဂစ်ဂါဘိုက်"),
+                       ("KB", "ကီလိုဘိုက်"), ("TB", "တယ်ရာဘိုက်"),
+                       ("Hz", "ဟတ်ဇ်")]:
         text = re.sub(rf"(?<=\d){unit}\b|\b{unit}\b", " " + word, text)
     # Leading-zero and long digit strings (phone numbers): digit by digit.
     text = re.sub(r"\b0\d+\b",
                   lambda m: " ".join(_DIGIT_WORDS[int(d)] for d in m.group(0)), text)
-    text = re.sub(r"\d{9,}",
-                  lambda m: " ".join(_DIGIT_WORDS[int(d)] for d in m.group(0)), text)
+    # (9+ digit plain numbers are spoken as numbers — 100,000,000 ကျပ် —
+    # digit-by-digit is only for leading-zero / dashed phone strings.)
     for split, joined in CONTINUOUS.items():
         text = text.replace(split, joined)
     # Percentages first, then plain numbers/years as continuous words.

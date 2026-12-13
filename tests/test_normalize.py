@@ -138,3 +138,36 @@ def test_round6_units_currency_dates_versions():
     assert normalize("စားပီးပီ").screen == "စားပီးပီ"
     assert normalize("24/7").voice == "တစ်နေ့လုံး"
     assert normalize("147 m").voice == "တစ်ရာလေးဆယ့်ခုနစ် မီတာ"
+
+def test_round7_shwedagon_coordinates_urls_phones_big_numbers():
+    # 2026-12-13 self-audit (Shwedagon Wikipedia reading round).
+    v = normalize("16°47′54″N 96°08′59″E").voice
+    assert "မိနစ်" in v and "စက္ကန့် မြောက်" in v and "စက္ကန့် အရှေ့" in v
+    assert "′" not in v and "″" not in v and "°" not in v
+    assert normalize("BC ၆ ရာစု").voice == "ဘီစီ ခြောက် ရာစု"
+    assert normalize("c. 1362").voice.startswith("ခန့်မှန်း")
+    assert "မှ" in normalize("1825–1826").voice
+    assert "ဒေါ့" in normalize("www.minsithu.org").voice
+    assert "အက်" in normalize("a@gmail.com").voice
+    assert normalize("#မြန်မာ").voice == "မြန်မာ"
+    assert normalize("ဖုန်း 09-123-456-789").voice == \
+        "ဖုန်း သုည ကိုး တစ် နှစ် သုံး လေး ငါး ခြောက် ခုနစ် ရှစ် ကိုး"
+    assert "ဒီဇင်ဘာ" in normalize("12-12-2026").voice  # date, not phone
+    assert normalize("½ ခွက်").voice == "နှစ်ပုံတစ်ပုံ ခွက်"
+    assert normalize("5 MB").voice == "ငါး မဂ္ဂါဘိုက်"
+    assert normalize("220 V").voice == "နှစ်ရာနှစ်ဆယ် ဗို့"
+    assert normalize("10 in").voice == "ဆယ် လက်မ"
+    assert normalize("5 + 3 = 8").voice == "ငါး ပေါင်း သုံး ညီမျှ ရှစ်"
+    assert normalize("10 < 20").voice == "ဆယ် သည် နှစ်ဆယ် ထက် ငယ်သည်"
+    assert normalize("~100").voice == "ခန့်မှန်း တစ်ရာ"
+    assert normalize("ဟုကဲ့ သွားပီ").voice == "ဟုတ်ကဲ့ သွားပြီ"
+    assert normalize("ဟုကဲ့").screen == "ဟုကဲ့"
+    assert normalize("7.30 AM").voice == "မနက် ခုနစ်နာရီခွဲ"
+    assert normalize("100,000,000 ကျပ်").voice == "ဆယ်ကုဋေ ကျပ်"
+    assert number_to_burmese(1_000_000_000) == "တစ်ရာကုဋေ"
+    assert normalize("112.17 m").voice.endswith("မီတာ")
+
+    # Re-check regressions: loose unit/phone rules ate normal text.
+    assert normalize("သူက A အဆင့် ရတယ်").voice == "သူက A အဆင့် ရတယ်"
+    assert "လက်မ" not in normalize("စာအုပ် in English").voice
+    assert "သုည" not in normalize("100-200-300").voice

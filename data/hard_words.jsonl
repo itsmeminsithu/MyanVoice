@@ -35,3 +35,9 @@
 {"text": "ကပ္ပလီပင်လယ်ထဲသို့ မြစ်ရေ စီးဝင်သွားပါတယ်။", "must_say": "ကပ္ပလီ", "must_not_say": [], "note": "stacked ပ္ပ, Andaman Sea"}
 {"text": "မလိခနဲ့ မေခ ပေါင်းဆုံရာမှာ မြစ်ကြီး စတင်ပါတယ်။", "must_say": "မလိခ", "must_not_say": [], "note": "river names, Ayeyarwady article"}
 {"text": "ဧရာဝတီလင်းပိုင်တွေကို ကာကွယ်စောင့်ရှောက်ရပါမယ်။", "must_say": "လင်းပိုင်", "must_not_say": [], "note": "Irrawaddy dolphin"}
+{"text": "သိင်္ဂုတ္တရကုန်းတော်ပေါ်မှာ စေတီ တည်ရှိပါတယ်။", "must_say": "သိင်္ဂုတ္တရ", "must_not_say": [], "note": "stacked င်္ဂ + တ္တ, Shwedagon article CC BY-SA"}
+{"text": "ဥက္ကလာပမင်းကြီး အုပ်စိုးခဲ့ပါတယ်။", "must_say": "ဥက္ကလာပ", "must_not_say": [], "note": "stacked က္က, Shwedagon article"}
+{"text": "သုဝဏ္ဏသူဌေးကြီး နေထိုင်ခဲ့ပါတယ်။", "must_say": "သုဝဏ္ဏ", "must_not_say": [], "note": "stacked ဏ္ဏ, Shwedagon article"}
+{"text": "ဂေါပကအဖွဲ့က ထိန်းသိမ်းပါတယ်။", "must_say": "ဂေါပက", "must_not_say": [], "note": "Pali word, Shwedagon article"}
+{"text": "ဆံတော် ရှစ်ဆူ ကိန်းဝပ်တော်မူပါတယ်။", "must_say": "ကိန်းဝပ်", "must_not_say": [], "note": "continuous ဆံတော် + ကိန်းဝပ်"}
+{"text": "ဓာတ်တော်တွေကို ဌာပနာထားပါတယ်။", "must_say": "ဌာပနာ", "must_not_say": [], "note": "Pali ဌ, Shwedagon article"}
