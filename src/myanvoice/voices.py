@@ -18,7 +18,7 @@ VOICES: dict[str, str] = {
         "with strong emphasis, never slow, never dull, never flat"
     ),
     "narrator_female": (
-        "One consistent voice throughout: an energetic Burmese woman in her late twenties, lively documentary narrator, "
+        "One consistent voice throughout: an soft, gentle, sweet-voiced Burmese woman in her late twenties, warm documentary narrator, "
         "warm and engaging, clear Burmese pronunciation, dynamic pitch "
         "with strong emphasis, never slow, never dull, never flat"
     ),
@@ -27,7 +27,7 @@ VOICES: dict[str, str] = {
         "warm deep voice, gentle pace, very clear Burmese pronunciation"
     ),
     "elderly_female": (
-        "One consistent voice throughout: a kind elderly Burmese woman in her seventies, wise storyteller, "
+        "One consistent voice throughout: a soft, gentle, kind elderly Burmese woman in her seventies, wise storyteller, "
         "warm gentle voice, gentle pace, very clear Burmese pronunciation"
     ),
     "child_story": (
@@ -40,7 +40,7 @@ VOICES: dict[str, str] = {
         "voice, clear Burmese pronunciation, natural and relaxed"
     ),
     "young_female": (
-        "One consistent voice throughout: a cheerful Burmese woman in her early twenties, friendly conversational "
+        "One consistent voice throughout: a soft, gentle, sweet-voiced Burmese woman in her early twenties, friendly conversational "
         "voice, clear Burmese pronunciation, natural and relaxed"
     ),
 }
