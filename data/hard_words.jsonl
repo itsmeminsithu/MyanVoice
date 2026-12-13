@@ -41,3 +41,4 @@
 {"text": "ဂေါပကအဖွဲ့က ထိန်းသိမ်းပါတယ်။", "must_say": "ဂေါပက", "must_not_say": [], "note": "Pali word, Shwedagon article"}
 {"text": "ဆံတော် ရှစ်ဆူ ကိန်းဝပ်တော်မူပါတယ်။", "must_say": "ကိန်းဝပ်", "must_not_say": [], "note": "continuous ဆံတော် + ကိန်းဝပ်"}
 {"text": "ဓာတ်တော်တွေကို ဌာပနာထားပါတယ်။", "must_say": "ဌာပနာ", "must_not_say": [], "note": "Pali ဌ, Shwedagon article"}
+{"text": "ပိတောက်ပန်းတွေ ပွင့်လာပါတယ်။", "must_say": "ပိတောက်ပန်း တဆက်တည်း", "must_not_say": ["ပိတောက်၊ ပန်း"], "note": "native-ear 2026-12-13: continuous, no pause"}
