@@ -48,3 +48,9 @@
 {"text": "လောပိတ ရေအားလျှပ်စစ်စက်ရုံ ရှိပါတယ်။", "must_say": "လောပိတ", "must_not_say": [], "note": "Lawpita, Inle article"}
 {"text": "အင်းသားတွေ ခြေထောက်နဲ့ လှော်ခတ်ကြပါတယ်။", "must_say": "အင်းသား", "must_not_say": [], "note": "Intha people, Inle article"}
 {"text": "ကြာချည်ထည် ရက်လုပ်ကြပါတယ်။", "must_say": "ကြာချည်ထည်", "must_not_say": [], "note": "lotus fibre cloth, Inle article"}
+{"text": "မန္တလေးမြို့ကို သွားကြမယ်။", "must_say": "မန္တလေး", "must_not_say": ["မန်တလေး"], "note": "Mandalay, Burmese Wikipedia CC BY-SA"}
+{"text": "မဟာမုနိဘုရားကို ဖူးမြော်ကြပါတယ်။", "must_say": "မဟာမုနိ", "must_not_say": [], "note": "Mahamuni, Mandalay article"}
+{"text": "ကုန်းဘောင်မင်းဆက် ဖြစ်ခဲ့ပါတယ်။", "must_say": "ကုန်းဘောင်", "must_not_say": [], "note": "Konbaung dynasty, Mandalay article"}
+{"text": "မင်းတုန်းမင်းက တည်ထောင်ခဲ့ပါတယ်။", "must_say": "မင်းတုန်း", "must_not_say": [], "note": "King Mindon, Mandalay article"}
+{"text": "ဈေးချိုတော်မှာ ဝယ်ကြပါတယ်။", "must_say": "ဈေးချို", "must_not_say": [], "note": "Zay Cho market, Mandalay article"}
+{"text": "ရတနာပုံခေတ် ဖြစ်ခဲ့ပါတယ်။", "must_say": "ရတနာပုံ", "must_not_say": [], "note": "Yadanabon era, Mandalay article"}

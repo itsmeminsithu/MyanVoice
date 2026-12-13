@@ -24,3 +24,7 @@
   Wikipedia "အင်းလေးကန်" / portal summary (CC BY-SA) and English Wikipedia
   "Inle Lake" infobox facts (CC BY-SA). Infobox units (feet, hectares,
   km 2, coordinates 20°33′N, pH 7.8–8) drove round-8 fixes.
+- Mandalay sentences/hard words (added 2026-12-13) adapted from Burmese
+  Wikipedia "မန္တလေးမြို့" (https://my.wikipedia.org/wiki/မန္တလေး),
+  CC BY-SA. Infobox density (7500/km 2), time zone UTC+6:30, space
+  thousands (1 225 553) and domain emandalay.gov.mm drove round-9 fixes.

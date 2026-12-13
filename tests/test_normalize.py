@@ -207,3 +207,49 @@ def test_round8_inle_units_phones_time_ranges():
     # Re-check guards: names/prose must not be eaten by unit rules.
     assert normalize("Min SiThu").voice == "Min SiThu"
     assert "သုည" not in normalize("100-200-300").voice
+
+def test_round9_mandalay_density_timezone_codes():
+    # 2026-12-13 self-audit (Mandalay reading round): infobox density
+    # 7500/km2, UTC+6:30, space thousands, domain .mm eaten as mm.
+    assert normalize("၇၅၀၀/km ၂").voice == \
+        "ခုနစ်ထောင့်ငါးရာ တစ်စတုရန်းကီလိုမီတာလျှင်"
+    assert normalize("19000/sq mi").voice == \
+        "တစ်သောင်းကိုးထောင် တစ်စတုရန်းမိုင်လျှင်"
+    assert normalize("UTC+6:30").voice == "ယူတီစီ အပေါင်း ခြောက်နာရီခွဲ"
+    assert normalize("GMT+7").voice == "ယူတီစီ အပေါင်း ခုနစ်နာရီ"
+    assert normalize("UTC-5").voice == "ယူတီစီ အနုတ် ငါးနာရီ"
+    assert "တစ်သန်း" in normalize("လူဦးရေ ၁ ၂၂၅ ၅၅၃ ယောက်").voice
+    assert normalize("emandalay.gov.mm").voice == \
+        "emandalay ဒေါ့ gov ဒေါ့ mm"
+    assert normalize("ha ha ရယ်တယ်").voice == "ha ha ရယ်တယ်"
+    assert normalize("သွေးပေါင် 120/80 mmHg").voice == \
+        "သွေးပေါင် တစ်ရာနှစ်ဆယ် ရှစ်ဆယ် မီလီမီတာ မာကျူရီ"
+    assert normalize("72 bpm").voice == "ခုနစ်ဆယ့်နှစ် ဘီပီအမ်"
+    assert normalize("2000 kcal").voice == "နှစ်ထောင် ကီလိုကယ်လိုရီ"
+    assert normalize("100 mg").voice == "တစ်ရာ မီလီဂရမ်"
+    assert normalize("Gate 12A").voice == "Gate ဆယ့်နှစ် A"
+    assert normalize("5A current").voice == "ငါး အမ်ပီယာ current"
+    assert normalize("လေယာဉ် 8M333").voice == "လေယာဉ် ရှစ် M သုံး သုံး သုံး"
+    assert normalize("VZ822").voice == "VZ ရှစ် နှစ် နှစ်"
+    assert normalize("FY2026").voice == "ဘဏ္ဍာနှစ် နှစ်ထောင့်နှစ်ဆယ့်ခြောက်"
+    assert normalize("Q1 2026").voice == "ပထမ သုံးလပတ် နှစ်ထောင့်နှစ်ဆယ့်ခြောက်"
+    assert normalize("အချိုး 3:2:1").voice == "အချိုး သုံး အချိုး နှစ် အချိုး တစ်"
+    assert normalize("7:45:10").voice == \
+        "ခုနစ်နာရီ လေးဆယ့်ငါးမိနစ် ဆယ်စက္ကန့်"
+    assert normalize("scale 1:50").voice == "scale တစ် အချိုး ငါးဆယ်"
+    assert normalize("၇း၃၀").voice == "ခုနစ်နာရီခွဲ"
+    assert normalize("Fri 13 Dec").voice == "သောကြာနေ့ ဒီဇင်ဘာ ဆယ့်သုံး ရက်"
+    assert normalize("the sun rises").voice == "the sun rises"
+    assert normalize("may 5 people").voice == "may ငါး people"
+    assert normalize("$50/day").voice == "ဒေါ်လာ ငါးဆယ် တစ်နေ့လျှင်"
+    assert normalize("5000 ကျပ်/နေ့").voice == "ငါးထောင် ကျပ် တစ်နေ့လျှင်"
+    assert normalize("60 mph").voice == "ခြောက်ဆယ် မိုင် တစ်နာရီနှုန်း"
+    assert normalize("35 sqm").voice == "သုံးဆယ့်ငါး စတုရန်းမီတာ"
+    assert normalize("50 percent").voice == "ငါးဆယ် ရာခိုင်နှုန်း"
+    assert normalize("*123#").voice == "ကြယ်ပွင့် တစ် နှစ် သုံး ဟက်ရှ်"
+    assert normalize("ဖုန်း +95 9 425 123 456").voice.startswith("ဖုန်း ကိုး ငါး ကိုး")
+    assert normalize("သင်းချိုင်း").voice == "သင်္ချိုင်း"
+    assert normalize("သင်းချိုင်း").screen == "သင်းချိုင်း"
+    # Re-check guards: lists/phones must not join as space thousands.
+    assert normalize("100 200 300").voice == "တစ်ရာ နှစ်ရာ သုံးရာ"
+    assert "သုည ကိုး" in normalize("ဖုန်း 09 123 456 789").voice

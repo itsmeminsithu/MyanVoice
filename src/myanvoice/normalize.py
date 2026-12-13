@@ -132,6 +132,14 @@ SPELLING_VARIANTS: dict[str, str] = {
     "မသွားဝူး": "မသွားဘူး",
     "ခင်ညား": "ခင်ဗျာ",
     "ဟုလား": "ဟုတ်လား",
+    # Misspellings of stacked/kinzi words (Mandalay reading round):
+    # cemetery and university are written without the stack in chat.
+    "သင်းချိုင်း": "သင်္ချိုင်း",
+    "သင်ချိုင်း": "သင်္ချိုင်း",
+    "တက်ကသိုလ်": "တက္ကသိုလ်",
+    "မဟုဘူး": "မဟုတ်ဘူး",
+    "မဟုလား": "မဟုတ်လား",
+    "ဟုတယ်": "ဟုတ်တယ်",
 }
 
 
@@ -178,6 +186,114 @@ def _voice_text(text: str) -> str:
     for variant, standard in sorted(SPELLING_VARIANTS.items(), key=lambda kv: -len(kv[0])):
         if variant != standard:
             text = text.replace(variant, standard)
+    # Zero-width joiners/spaces (ဒဿမ​မြောက်) are layout, not speech.
+    text = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", text)
+    # Space-separated thousands (Mandalay infobox: လူဦးရေ ၁ ၂၂၅ ၅၅၃).
+    # First group 1-2 digits and not leading-zero, so a spaced phone
+    # (09 123 456 789) and a list (100 200 300) are never joined.
+    text = re.sub(r"(?<!\d)(?<![0-9] )([1-9]\d?)((?: \d{3}){2,})\b",
+                  lambda m: m.group(1) + m.group(2).replace(" ", ""), text)
+    # Time-zone offsets (Mandalay infobox: MST (UTC+6:30), GMT+7, UTC-5):
+    # the offset is a duration, never a clock time or a minus.
+    def _tz(m: re.Match) -> str:
+        sign = "အပေါင်း" if m.group(2) == "+" else "အနုတ်"
+        hour = int(m.group(3))
+        minute = int(m.group(4)) if m.group(4) else 0
+        out = f"ယူတီစီ {sign} {number_to_burmese(hour)}နာရီ"
+        if minute == 30:
+            out += "ခွဲ"
+        elif minute:
+            out += f" {number_to_burmese(minute)}မိနစ်"
+        return out
+    text = re.sub(r"\b(UTC|GMT)\s*([+-])\s*(\d{1,2})(?::(\d{2}))?\b", _tz, text)
+    # Fiscal periods: FY2026, 2026/27 ဘဏ္ဍာနှစ်, Q1, H1.
+    text = re.sub(r"\bFY\s*(\d{4})\b",
+                  lambda m: f"ဘဏ္ဍာနှစ် {number_to_burmese(int(m.group(1)))}",
+                  text)
+    text = re.sub(r"\b(20\d\d)/(\d{2})\b(?=\s*ဘဏ္ဍာနှစ်)",
+                  lambda m: (f"{number_to_burmese(int(m.group(1)))} "
+                             f"{number_to_burmese(int(m.group(2)))}"), text)
+    _quarter = {"1": "ပထမ", "2": "ဒုတိယ", "3": "တတိယ", "4": "စတုတ္ထ"}
+    text = re.sub(r"\bQ([1-4])\b",
+                  lambda m: _quarter[m.group(1)] + " သုံးလပတ်", text)
+    text = re.sub(r"\bH([12])\b(?=\s*\d{4})",
+                  lambda m: ("ပထမ" if m.group(1) == "1" else "ဒုတိယ")
+                  + " နှစ်ဝက်", text)
+    # Blood pressure is two numbers, never a fraction: 120/80 mmHg.
+    text = re.sub(r"\b(\d{2,3})/(\d{2,3})\s*mmHg\b",
+                  lambda m: (f"{number_to_burmese(int(m.group(1)))} "
+                             f"{number_to_burmese(int(m.group(2)))} "
+                             "မီလီမီတာ မာကျူရီ"), text)
+    text = re.sub(r"(သွေးပေါင်[^0-9]{0,12})(\d{2,3})/(\d{2,3})\b",
+                  lambda m: (m.group(1)
+                             + f"{number_to_burmese(int(m.group(2)))} "
+                             + number_to_burmese(int(m.group(3)))), text)
+    text = re.sub(r"\bSpO2\b", "အက်စ်ပီအိုတူး", text)
+    # Per-unit rates/density (Mandalay infobox: ၇၅၀၀/km ၂, 19000/sq mi;
+    # also $50/day, 100 km/day, 5000 ကျပ်/နေ့). Before fraction/currency
+    # rules can eat the slash or the number.
+    _per = {"km2": "တစ်စတုရန်းကီလိုမီတာလျှင်", "km 2": "တစ်စတုရန်းကီလိုမီတာလျှင်",
+            "sq mi": "တစ်စတုရန်းမိုင်လျှင်", "sq km": "တစ်စတုရန်းကီလိုမီတာလျှင်",
+            "m2": "တစ်စတုရန်းမီတာလျှင်", "sq ft": "တစ်စတုရန်းပေလျှင်",
+            "day": "တစ်နေ့လျှင်", "hour": "တစ်နာရီလျှင်",
+            "month": "တစ်လလျှင်", "year": "တစ်နှစ်လျှင်",
+            "week": "တစ်ပတ်လျှင်", "person": "တစ်ယောက်လျှင်"}
+    _per_re = "|".join(sorted(_per, key=len, reverse=True))
+    _sym = {"$": "ဒေါ်လာ ", "€": "ယူရို ", "£": "ပေါင် ", "฿": "ဘတ် "}
+    text = re.sub(rf"([$€£฿])?\s*(\d+(?:\.\d+)?)\s*/\s*({_per_re})\b",
+                  lambda m: (_sym.get(m.group(1), "")
+                             + (_decimal_words(m.group(2)) if "." in m.group(2)
+                                else number_to_burmese(int(m.group(2))))
+                             + " " + _per[m.group(3)]), text)
+    _unit_word = {"km": "ကီလိုမီတာ", "m": "မီတာ", "mi": "မိုင်",
+                  "ft": "ပေ", "kg": "ကီလိုဂရမ်", "L": "လီတာ"}
+    text = re.sub(rf"(\d+(?:\.\d+)?)\s*(km|mi|ft|kg|m|L)\s*/\s*({_per_re})\b",
+                  lambda m: ((_decimal_words(m.group(1)) if "." in m.group(1)
+                              else number_to_burmese(int(m.group(1))))
+                             + " " + _unit_word[m.group(2)]
+                             + " " + _per[m.group(3)]), text)
+    text = re.sub(r"([\u1000-\u109f])\s*/\s*(နေ့|လ|နှစ်|နာရီ|ယောက်)"
+                  r"(?=$|[\s.,;:!?)\]])",
+                  r"\1 တစ်\g<2>လျှင်", text)
+    # Currency-code rate: 50 USD/month.
+    _code_word = {"USD": "ဒေါ်လာ", "MMK": "ကျပ်", "THB": "ဘတ်",
+                  "SGD": "စင်ကာပူဒေါ်လာ", "EUR": "ယူရို", "JPY": "ယန်း"}
+    text = re.sub(rf"(\d+(?:\.\d+)?)\s*(USD|MMK|THB|SGD|EUR|JPY)\s*/\s*({_per_re})\b",
+                  lambda m: ((_decimal_words(m.group(1)) if "." in m.group(1)
+                              else number_to_burmese(int(m.group(1))))
+                             + " " + _code_word[m.group(2)]
+                             + " " + _per[m.group(3)]), text)
+    # Seat/gate labels keep their letter: Gate 12A is not 12 ampere.
+    text = re.sub(r"\b(Gate|Seat)\s*(\d+)([A-Z])\b", r"\1 \2" + "\ue001" + r"\3", text)
+    text = re.sub(r"(ခုံ|အခန်း)\s*(\d+)([A-Z])\b", r"\1 \2" + "\ue001" + r"\3", text)
+    # Flight/plate codes read digit by digit: 8M333, VZ822, 5G-1234.
+    def _code_digits(digits: str) -> str:
+        return " ".join(_DIGIT_WORDS[int(d)] for d in digits)
+    text = re.sub(r"\b(\d)([A-Z])(\d{3})\b",
+                  lambda m: (_DIGIT_WORDS[int(m.group(1))] + " " + m.group(2)
+                             + " " + _code_digits(m.group(3))), text)
+    text = re.sub(r"\b([A-Z]{2})(\d{3,4})\b",
+                  lambda m: m.group(1) + " " + _code_digits(m.group(2)), text)
+    text = re.sub(r"\b(\d[A-Z]|[A-Z]{1,3})-(\d{3,5})\b",
+                  lambda m: m.group(1) + " " + _code_digits(m.group(2)), text)
+    # USSD codes: *123# digit by digit, symbols spoken.
+    text = re.sub(r"\*(\d+)#",
+                  lambda m: "ကြယ်ပွင့် " + _code_digits(m.group(1)) + " ဟက်ရှ်",
+                  text)
+    # Exact-price suffix and neighbouring currencies: 1,500/- Rs. 500 Tk 500.
+    text = re.sub(r"(\d)/-", r"\1", text)
+    text = re.sub(r"\bRs\.?\s*(?=\d)", "ရူပီး ", text)
+    text = re.sub(r"\bTk\.?\s*(?=\d)", "တာကာ ", text)
+    # Superscripts and math glyphs: 10², 2³, √2, π, ∞.
+    text = re.sub(r"(\d)²", r"\1 နှစ်ထပ်", text)
+    text = re.sub(r"(\d)³", r"\1 သုံးထပ်", text)
+    text = re.sub(r"([A-Za-z])²", r"\1 နှစ်ထပ်", text)
+    text = re.sub(r"√\s*(\d+)",
+                  lambda m: number_to_burmese(int(m.group(1)))
+                  + " ရဲ့ နှစ်ထပ်ကိန်းရင်း", text)
+    text = text.replace("π", "ပိုင်").replace("∞", "အဆုံးမရှိ")
+    # Area shorthand before the domain rule can read sq.m. as a website.
+    text = re.sub(r"\bsq\.?\s*m\.?(?!\w)|\bsqm\b", "စတုရန်းမီတာ", text)
     # Abbreviations people write in articles/citations.
     for abbr, word in [(r"\be\.g\.", "ဥပမာ"), (r"\bi\.e\.", "ဆိုလိုတာက"),
                        (r"\bpp\.(?=\s*\d)", "စာမျက်နှာ"),
@@ -220,6 +336,10 @@ def _voice_text(text: str) -> str:
                              .replace("/", " စလက်ရှ် ")), text)
     text = re.sub(r"#(?=[A-Za-z\u1000-\u109f])", "", text)
     text = re.sub(r"@(?=[A-Za-z])", "အက် ", text)
+    # Protect the word after ဒေါ့ from unit rules (emandalay.gov.mm is
+    # not millimetres) and drop URL query strings before "=" is spoken.
+    text = text.replace(" ဒေါ့ ", " ဒေါ့\ue000")
+    text = re.sub(r"\?[A-Za-z0-9_=&%+-]+", "", text)
     # Unicode vulgar fractions: ½ ¼ ¾ ⅓ ⅔ ⅛.
     for frac, (num, den) in {"½": (1, 2), "¼": (1, 4), "¾": (3, 4),
                              "⅓": (1, 3), "⅔": (2, 3), "⅛": (1, 8)}.items():
@@ -264,6 +384,27 @@ def _voice_text(text: str) -> str:
     text = re.sub(rf"\b(\d{{1,2}})(?:st|nd|rd|th)\s+({_mon})\b\.?",
                   lambda m: _en_date(m.group(1), m.group(2), None),
                   text, flags=re.I)
+    # Day + month with no year: 13 Dec / Dec 13 (never "May" the verb:
+    # month names here must be capitalised, as dates are written).
+    text = re.sub(rf"\b(\d{{1,2}})\s+({_mon})\b\.?(?!\s*\d{{4}})",
+                  lambda m: _en_date(m.group(1), m.group(2), None)
+                  if m.group(2)[0].isupper() else m.group(0),
+                  text, flags=re.I)
+    text = re.sub(rf"\b({_mon})\.?\s+(\d{{1,2}})\b(?!\s*,?\s*\d{{4}})",
+                  lambda m: _en_date(m.group(2), m.group(1), None)
+                  if m.group(1)[0].isupper() else m.group(0),
+                  text, flags=re.I)
+    # Weekday names/abbreviations: Fri 13 Dec, Sunday.
+    # Capitalised only, so English prose ("the sun rises") is never eaten.
+    for day, word in [("Monday", "တနင်္လာ"), ("Tuesday", "အင်္ဂါ"),
+                      ("Wednesday", "ဗုဒ္ဓဟူး"), ("Thursday", "ကြာသပတေး"),
+                      ("Friday", "သောကြာ"), ("Saturday", "စနေ"),
+                      ("Sunday", "တနင်္ဂနွေ"), ("Mon", "တနင်္လာ"),
+                      ("Tue", "အင်္ဂါ"), ("Tues", "အင်္ဂါ"),
+                      ("Wed", "ဗုဒ္ဓဟူး"), ("Thu", "ကြာသပတေး"),
+                      ("Thur", "ကြာသပတေး"), ("Fri", "သောကြာ"),
+                      ("Sat", "စနေ"), ("Sun", "တနင်္ဂနွေ")]:
+        text = re.sub(rf"\b{day}\b\.?(?!\s*နေ့)", word + "နေ့", text)
     # Dates: ISO 2026-12-12, slash 12/12/2026 (day/month/year, Myanmar
     # order) and 2026/12/12, dotted 12.12.2026. Invalid dates (2026-13-45)
     # must not crash: they fall through to plain number reading.
@@ -293,11 +434,46 @@ def _voice_text(text: str) -> str:
             return m.group(0)
         return " ".join(_DIGIT_WORDS[int(d)] for d in digits)
     text = re.sub(r"(?<!\d)(?:\+95|0\d{1,2})(?:-\d+){1,}\b", _phone, text)
-    # Spaced phone 09 123 456 789 and contiguous +959123456789.
-    text = re.sub(r"(?<!\d)(?:\+95|09)(?: \d{2,4}){2,}\b", _phone, text)
+    # Spaced phone 09 123 456 789 / +95 9 425 123 456 (the +95 form has
+    # a single-digit second group) and contiguous +959123456789.
+    text = re.sub(r"(?<!\d)\+95(?: \d{1,4}){2,}\b", _phone, text)
+    text = re.sub(r"(?<!\d)09(?: \d{2,4}){2,}\b", _phone, text)
     text = re.sub(r"\+95\d{7,11}\b", _phone, text)
     # En/em-dash ranges: 1825–1826, 1362–63.
     text = re.sub(r"(\d)\s*[–—]\s*(\d)", r"\1မှ \2", text)
+    # Ratios before clock time can eat them: triple 3:2:1, and a map
+    # scale 1:50 after မြေပုံ/scale/အချိုး is a ratio, not 1:50 AM.
+    text = re.sub(r"\b(\d+):(\d+):(\d+)\b(?!\s*(?:AM|PM))",
+                  lambda m: " အချိုး ".join(
+                      number_to_burmese(int(g)) for g in m.groups())
+                  # 7:45:10 (two-digit minute+second) is a clock time.
+                  if not (len(m.group(2)) == 2 and len(m.group(3)) == 2
+                          and int(m.group(2)) <= 59
+                          and int(m.group(3)) <= 59)
+                  else m.group(0), text)
+    text = re.sub(r"(မြေပုံ|အချိုး|scale)\s*(\d+):(\d+)\b",
+                  lambda m: (m.group(1) + " "
+                             + number_to_burmese(int(m.group(2)))
+                             + " အချိုး "
+                             + number_to_burmese(int(m.group(3)))),
+                  text, flags=re.I)
+    # Burmese-typed clock time uses visarga as the colon: ၇း၃၀.
+    def _burmese_colon_time(m: re.Match) -> str:
+        hour, minute = int(m.group(1)), int(m.group(2))
+        if hour > 24 or minute > 59:
+            return m.group(0)
+        if minute == 0:
+            return f"{number_to_burmese(hour)}နာရီ"
+        if minute == 30:
+            return f"{number_to_burmese(hour)}နာရီခွဲ"
+        return (f"{number_to_burmese(hour)}နာရီ "
+                f"{number_to_burmese(minute)}မိနစ်")
+    text = re.sub(r"\b(\d{1,2})း(\d{2})\b", _burmese_colon_time, text)
+    # Dotted time proved by a following နာရီ: 7.30 နာရီ (not a decimal).
+    text = re.sub(r"\b(\d{1,2})\.(\d{2})(?=\s*နာရီ)",
+                  lambda m: _burmese_colon_time(
+                      re.match(r"(\d{1,2})း(\d{2})",
+                               m.group(1) + "း" + m.group(2))), text)
     # Time: 7:30 -> ခုနစ်နာရီခွဲ, 7:45:10 -> + ဆယ်စက္ကန့်, 9:00 AM/PM.
     # 0:30 is read ဆယ့်နှစ်နာရီခွဲ. Invalid minutes (7:60) are not a time.
     def _time(m: re.Match) -> str:
@@ -490,14 +666,40 @@ def _voice_text(text: str) -> str:
     # Number labels: No. 5 / #5 -> နံပါတ် ငါး.
     text = re.sub(r"\bNo\.\s*(?=\d)", "နံပါတ် ", text)
     text = re.sub(r"#\s*(?=\d)", "နံပါတ် ", text)
-    # Units
+    # Units, anchored to a digit or Burmese number word (decimals have
+    # already become Burmese words). Standalone only for unambiguous
+    # labels: "ha ha" laughter and a domain's ".mm" (emandalay.gov.mm)
+    # must never become hectares/millimetres.
     for unit, word in [("kg", "ကီလိုဂရမ်"), ("km", "ကီလိုမီတာ"), ("cm", "စင်တီမီတာ"),
                        ("mm", "မီလီမီတာ"), ("ml", "မီလီလီတာ"), ("ft", "ပေ"),
                        ("mi", "မိုင်"), ("lb", "ပေါင်"), ("ha", "ဟက်တာ"),
                        ("MB", "မဂ္ဂါဘိုက်"), ("GB", "ဂစ်ဂါဘိုက်"),
                        ("KB", "ကီလိုဘိုက်"), ("TB", "တယ်ရာဘိုက်"),
-                       ("Hz", "ဟတ်ဇ်")]:
-        text = re.sub(rf"(?<=\d){unit}\b|\b{unit}\b", " " + word, text)
+                       ("Hz", "ဟတ်ဇ်"), ("mph", "မိုင် တစ်နာရီနှုန်း"),
+                       ("kph", "ကီလိုမီတာ တစ်နာရီနှုန်း"),
+                       ("kmh", "ကီလိုမီတာ တစ်နာရီနှုန်း"),
+                       ("mg", "မီလီဂရမ်"), ("mcg", "မိုက်ခရိုဂရမ်"),
+                       ("µg", "မိုက်ခရိုဂရမ်"), ("bpm", "ဘီပီအမ်"),
+                       ("kcal", "ကီလိုကယ်လိုရီ"), ("cal", "ကယ်လိုရီ"),
+                       ("IU", "အိုင်ယူ"), ("tablets", "လုံး"),
+                       ("tablet", "လုံး"), ("g", "ဂရမ်")]:
+        text = re.sub(rf"(?<=\d|[\u1000-\u109f])\s*{unit}\b",
+                      " " + word, text)
+    for unit, word in [("km", "ကီလိုမီတာ"), ("cm", "စင်တီမီတာ"),
+                       ("kg", "ကီလိုဂရမ်"), ("ml", "မီလီလီတာ"),
+                       ("ft", "ပေ"), ("MB", "မဂ္ဂါဘိုက်"),
+                       ("GB", "ဂစ်ဂါဘိုက်"), ("KB", "ကီလိုဘိုက်"),
+                       ("TB", "တယ်ရာဘိုက်"), ("Hz", "ဟတ်ဇ်")]:
+        text = re.sub(rf"(?<!ဒေါ့ )\b{unit}\b", " " + word, text)
+    # Percent written out, bedroom/floor shorthand in listings.
+    text = re.sub(r"(?<=\d|[\u1000-\u109f])\s*per\s*cent\b",
+                  " ရာခိုင်နှုန်း", text, flags=re.I)
+    text = re.sub(r"(?<=\d|[\u1000-\u109f])\s*percent\b",
+                  " ရာခိုင်နှုန်း", text, flags=re.I)
+    text = re.sub(r"(\d)\s*BR\b", r"\1 အိပ်ခန်း", text)
+    text = re.sub(r"(အလွှာ|floor)\s*(\d{1,2})F\b",
+                  lambda m: m.group(1) + " " + m.group(2) + " လွှာ",
+                  text, flags=re.I)
     # English unit words (Inle infobox: 2,900 feet, 12,000 hectares).
     # Anchored to a digit/Burmese word so prose "foot" is never eaten.
     for unit, word in [("feet", "ပေ"), ("foot", "ပေ"), ("inches", "လက်မ"),
@@ -522,6 +724,11 @@ def _voice_text(text: str) -> str:
     text = re.sub(r"([\u1000-\u109f])\s*-\s*([\u1000-\u109f])",
                   r"\1၊ \2", text)
     text = re.sub(r'["“”]', "", text)
+    # Brackets are layout, not speech: (၁၁) ဆက်, [၁] citation marks.
+    text = re.sub(r"[()\[\]{}]", " ", text)
+    # A URL query string (?q=1) is not read aloud.
+    text = re.sub(r"\?[A-Za-z0-9_=&%+-]+", "", text)
+    text = text.replace("\ue000", " ").replace("\ue001", " ")
     # Leading-zero and long digit strings (phone numbers): digit by digit.
     text = re.sub(r"\b0\d+\b",
                   lambda m: " ".join(_DIGIT_WORDS[int(d)] for d in m.group(0)), text)
