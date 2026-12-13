@@ -100,7 +100,12 @@ def export_narration(
     work = out / "_takes"
     work.mkdir(parents=True, exist_ok=True)
 
-    sentences = split_sentences(text)
+    # Short text: ONE generation call = one guaranteed-consistent voice.
+    # Sentence-by-sentence (with reference anchoring) only for long text.
+    if engine == "space" and reference is None and len(text) <= 300:
+        sentences = [text]
+    else:
+        sentences = split_sentences(text)
     if not sentences:
         raise ValueError("empty text")
 
