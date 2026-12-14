@@ -63,3 +63,6 @@ This repo's text pipeline and dataset tools run on CPU anywhere.
    tight for 20 GB LoRA — use smaller batch/accumulation) once consented
    narration data exists; OpenSLR SLR80 (CC BY-SA) as bootstrap data.
 3. Panel keeps working via the public demo meanwhile.
+- HF account itsmeminsithu created 2026-12-14; Gradio/Docker Spaces now
+  require paid PRO, so live Space is Static (Studio panel):
+  https://huggingface.co/spaces/itsmeminsithu/MyanVoice
