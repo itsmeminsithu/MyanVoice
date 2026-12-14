@@ -3,5 +3,5 @@
 from .normalize import Normalized, normalize, number_to_burmese, split_sentences
 from .voices import VOICES
 
-__version__ = "0.2.10"
+__version__ = "0.2.11"
 __all__ = ["Normalized", "normalize", "number_to_burmese", "split_sentences", "VOICES", "__version__"]

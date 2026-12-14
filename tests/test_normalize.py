@@ -197,7 +197,7 @@ def test_round8_inle_units_phones_time_ranges():
     assert "ဒီဇင်ဘာ ဆယ့်သုံး ရက်" in normalize("13/12/26").voice
     assert "ဒီဇင်ဘာ ဆယ့်သုံး ရက်" in normalize("2026.12.13").voice
     assert normalize("Python 3.12").voice == "Python သုံး ဒသမ ဆယ့်နှစ်"
-    assert normalize("v2.0").voice == "နှစ် ဒသမ သုည"
+    assert normalize("v2.0").voice == "ဗားရှင်း နှစ်ဒသမသုည"
     assert normalize("4G/5G").voice == "လေး ဂျီ နှင့် ငါး ဂျီ"
     assert normalize("၅၀%–၆၀%").voice == \
         "ငါးဆယ် ရာခိုင်နှုန်းမှ ခြောက်ဆယ် ရာခိုင်နှုန်း"
@@ -289,7 +289,7 @@ def test_round10_yangon_datetime_scores_tech_slang():
     assert normalize("တိုက်ခန်း 4B").voice == "တိုက်ခန်း လေး B"
     assert normalize("အဆင့် A+").voice == "အဆင့် A အပေါင်း"
     assert normalize("USB-C").voice == "USB C"
-    assert normalize("Wi-Fi 6E").voice == "Wi Fi ခြောက် E"
+    assert normalize("Wi-Fi 6E").voice == "ဝိုင်ဖိုင် ခြောက် E"
     assert normalize("Grade 10").voice == "အတန်း ဆယ်"
     # Tech/social units and counts.
     assert normalize("CPU 3.2GHz").voice == "CPU သုံးဒသမနှစ် ဂစ်ဂါဟတ်ဇ်"
@@ -427,3 +427,65 @@ def test_round12_bagan_scores_phones_symbols_slang():
     assert normalize("မိုးရေချိန် ၅၀ဝ မှ ၁,ဝဝဝ မီလီမီတာ").voice == \
         "မိုးရေချိန် ငါးရာ မှ တစ်ထောင် မီလီမီတာ"
     assert normalize("၅ ဝန်ထမ်း").voice == "ငါး ဝန်ထမ်း"
+
+
+def test_round13_asean_roman_ip_emoji_slang():
+    # Percent range with % only on the second number; score guard.
+    assert normalize("50-60%").voice == "ငါးဆယ်မှ ခြောက်ဆယ် ရာခိုင်နှုန်း"
+    assert normalize("ဘောလုံးပွဲ ၂-၀").voice == "ဘောလုံးပွဲ နှစ် သုည"
+    # Roman numerals after a label word; pronoun I stays Latin.
+    assert normalize("အခန်း IV").voice == "အခန်း လေး"
+    assert normalize("Chapter IV").voice == "အခန်း လေး"
+    assert normalize("World War II").voice == "World War နှစ်"
+    assert normalize("I am here").voice == "I am here"
+    # Loanwords in Burmese sounds; addresses keep အက်/ဒေါ့.
+    assert normalize("e-mail ပို့ပါ").voice == "အီးမေးလ် ပို့ပါ"
+    assert normalize("Wi-Fi မရဘူး").voice == "ဝိုင်ဖိုင် မရဘူး"
+    assert normalize("itsmeminsithu@gmail.com").voice == \
+        "itsmeminsithu အက် gmail ဒေါ့ com"
+    assert normalize("OK လား").voice == "အိုကေ လား"
+    assert normalize("e-ASEAN").voice == "အီး အာဆီယံ"
+    # Version label, negative currency, spaced duration, IP address.
+    assert normalize("v1.2.3").voice == "ဗားရှင်း တစ် ဒသမ နှစ် ဒသမ သုံး"
+    assert normalize("-$50").voice == "အနုတ် ဒေါ်လာ ငါးဆယ်"
+    assert normalize("1h 30m").voice == "တစ် နာရီ သုံးဆယ် မိနစ်"
+    assert normalize("192.168.1.1").voice == \
+        "တစ်ရာကိုးဆယ့်နှစ် ဒေါ့ တစ်ရာခြောက်ဆယ့်ရှစ် ဒေါ့ တစ် ဒေါ့ တစ်"
+    # Abbreviations; the name Min is never a minimum.
+    assert normalize("approx. 50").voice == "ခန့်မှန်း ငါးဆယ်"
+    assert normalize("min 5 max 10").voice == "အနည်းဆုံး ငါး အများဆုံး ဆယ်"
+    assert normalize("Min SiThu").voice == "Min SiThu"
+    # Emoji are decoration; list markers keep no space before ။.
+    assert normalize("ကောင်းတယ် 😀").voice == "ကောင်းတယ်"
+    assert normalize("၁။ ပထမ ၂။ ဒုတိယ").voice == "တစ်။ ပထမ နှစ်။ ဒုတိယ"
+    # ASEAN article formats: trillion, offset range, ASEAN+3, GDP/ICT.
+    assert normalize("$9.731 trillion").voice == \
+        "ဒေါ်လာ ကိုးဒသမခုနစ်သုံးတစ် ထရီလီယံ"
+    assert normalize("UTC +06:30 to +09:00").voice == \
+        "ယူတီစီ အပေါင်း ခြောက်နာရီခွဲမှ အပေါင်း ကိုးနာရီ"
+    assert normalize("အာဆီယံ+၃").voice == "အာဆီယံ အပေါင်း သုံး"
+    assert normalize("GDP နဲ့ ICT").voice == "ဂျီဒီပီ နဲ့ အိုင်စီတီ"
+    assert normalize("9 to 5").voice == "ကိုး မှ ငါး"
+    # Chat slang: မယ် shortened to မေ, လား to လာ; real words safe.
+    n = normalize("သွားမေ နေကောင်းလာ")
+    assert n.screen == "သွားမေ နေကောင်းလာ"
+    assert n.voice == "သွားမယ် နေကောင်းလား"
+    assert normalize("သူလာတယ်").voice == "သူလာတယ်"
+    assert normalize("မေလမှာ").voice == "မေလမှာ"
+    # Spelling variants incl. the ASEAN article's own Bangkok forms.
+    assert normalize("သဌေး ဘာလည်း").voice == "သူဌေး ဘာလဲ"
+    assert normalize("ဗန်ကောက်မြို့").voice == "ဘန်ကောက်မြို့"
+    assert normalize("တိုးတတ်မှု").voice == "တိုးတက်မှု"
+
+
+if __name__ == "__main__":
+    # No pytest on the box: run every test group directly so a bare
+    # `python3 tests/test_normalize.py` can never silently pass.
+    import sys
+    _fns = [v for k, v in sorted(globals().items())
+            if k.startswith("test_") and callable(v)]
+    for _fn in _fns:
+        _fn()
+        print("PASS", _fn.__name__)
+    print(f"{len(_fns)} test groups pass")
+    sys.exit(0)

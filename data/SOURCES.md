@@ -44,3 +44,12 @@
   rainfall typo (၅၀ဝ မှ ၁,ဝဝဝ) drove round-12 fixes. Note: that
   article's figures differ by section (>3,000 surviving, >10,000
   built); the sentence bank uses the surviving count only.
+- ASEAN sentences/hard words (added 2026-12-14) adapted from Burmese
+  Wikipedia "အရှေ့တောင်အာရှနိုင်ငံများအသင်း"
+  (https://my.wikipedia.org/wiki/ASEAN), CC BY-SA. Infobox GDP
+  $9.731 trillion, timezone range UTC +06:30 to +09:00, ASEAN+3,
+  e-ASEAN, list markers ၁။ ၂။ and the article's own Bangkok
+  spellings (ဘန်ကောတ် / ဗန်ကောက်) and တိုးတတ် typo drove round-13
+  fixes. Note: the article lists 10 members in older sections and
+  Timor-Leste as the 11th (Oct 2025) in the lead; the sentence bank
+  avoids a total member count.
