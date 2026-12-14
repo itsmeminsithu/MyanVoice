@@ -358,3 +358,72 @@ def test_round11_aung_san_stacked_duration_codes_slang():
     assert normalize("ဒါ မာ လား").voice == "ဒါ မာ လား"
     assert normalize("သိဘူး").voice == "မသိဘူး"
     assert normalize("မသိဘူး").voice == "မသိဘူး"
+
+
+def test_round12_bagan_scores_phones_symbols_slang():
+    # Sports score is two numbers side by side, never a range; a plain
+    # ascending range with a counter stays မှ.
+    assert normalize("ဘောလုံးပွဲ ၂-၀ နဲ့ ပြီးခဲ့တယ်။").voice == \
+        "ဘောလုံးပွဲ နှစ် သုည နဲ့ ပြီးခဲ့တယ်။"
+    assert normalize("အနိုင်အရှုံး 3-1 နဲ့ နိုင်ခဲ့တယ်။").voice == \
+        "အနိုင်အရှုံး သုံး တစ် နဲ့ နိုင်ခဲ့တယ်။"
+    assert normalize("တင်းနစ် 6-4, 6-3 နဲ့ နိုင်တယ်။").voice == \
+        "တင်းနစ် ခြောက် လေး၊ ခြောက် သုံး နဲ့ နိုင်တယ်။"
+    assert normalize("ကလေး ၅-၁၀ ယောက်").voice == "ကလေး ငါးမှ ဆယ် ယောက်"
+    assert normalize("100-200 ယောက်").voice == "တစ်ရာမှ နှစ်ရာ ယောက်"
+    # Bare Burmese weekday range, no နေ့.
+    assert normalize("တနင်္လာ-သောကြာ ဖွင့်ပါတယ်။").voice == \
+        "တနင်္လာမှ သောကြာ ဖွင့်ပါတယ်။"
+    assert normalize("စနေ-တနင်္ဂနွေ ပိတ်တယ်").voice == \
+        "စနေမှ တနင်္ဂနွေ ပိတ်တယ်"
+    # International phones digit by digit, any country code; the
+    # space-thousands rule must never join +1 415 555 0132.
+    assert normalize("+66 62 663 9579").voice == \
+        "ခြောက် ခြောက် ခြောက် နှစ် ခြောက် ခြောက် သုံး ကိုး ငါး ခုနစ် ကိုး"
+    assert normalize("+1 415 555 0132").voice == \
+        "တစ် လေး တစ် ငါး ငါး ငါး ငါး သုည တစ် သုံး နှစ်"
+    assert normalize("extension 123").voice == "လိုင်းခွဲ တစ်ရာနှစ်ဆယ့်သုံး"
+    # ISBN/DOI labels digit by digit.
+    assert normalize("ISBN 978-0-13-468599-1").voice == \
+        "ISBN ကိုး ခုနစ် ရှစ်၊ သုည၊ တစ် သုံး၊ လေး ခြောက် ရှစ် ငါး ကိုး ကိုး၊ တစ်"
+    assert normalize("DOI: 10.1000/xyz123").voice == \
+        "ဒီအိုအိုင် တစ် သုည ဒေါ့ တစ် သုည သုည သုည စလက်ရှ် xyz တစ် နှစ် သုံး"
+    # Abbreviations, acronyms, spoon units, phase, IP.
+    assert normalize("A vs. B").voice == "A နှင့် B"
+    assert normalize("ပန်းသီး etc.").voice == "ပန်းသီး စသည်ဖြင့်"
+    assert "ယူနက်စကို" in normalize("UNESCO ကမ္ဘာ့အမွေအနှစ်").voice
+    assert normalize("who is it").voice == "who is it"  # pronoun guard
+    assert normalize("2 tbsp").voice == "နှစ် ထမင်းစားဇွန်း"
+    assert normalize("1 tsp").voice == "တစ် လက်ဖက်ရည်ဇွန်း"
+    assert normalize("3-phase").voice == "သုံး ဖေ့စ်"
+    assert normalize("IP68").voice == "IP ခြောက်ဆယ့်ရှစ်"
+    assert normalize("IPv4 နဲ့ IPv6").voice == "IP ဗွီ လေး နဲ့ IP ဗွီ ခြောက်"
+    # Chat variants: ဝူး negatives, ပီ for ပြီ (voice only).
+    n = normalize("မရှိဝူး ရပီ ကောင်းပီ")
+    assert n.screen == "မရှိဝူး ရပီ ကောင်းပီ"
+    assert n.voice == "မရှိဘူး ရပြီ ကောင်းပြီ"
+    # Approximate range, math relations, formulae glyphs.
+    assert normalize("50%~60%").voice == \
+        "ခန့်မှန်း ငါးဆယ် ရာခိုင်နှုန်းမှ ခြောက်ဆယ် ရာခိုင်နှုန်း"
+    assert normalize("5~10 ယောက်").voice == "ခန့်မှန်း ငါးမှ ဆယ် ယောက်"
+    assert normalize("~100 ယောက်").voice == "ခန့်မှန်း တစ်ရာ ယောက်"
+    assert normalize("π ≈ 3.14").voice == "ပိုင် ခန့်မှန်း သုံးဒသမတစ်လေး"
+    assert normalize("x ≤ 5").voice == "x သည် ငါး ထက် မကြီးသည်"
+    assert normalize("5 ≠ 6").voice == "ငါး သည် ခြောက် နှင့် မတူသည်"
+    assert normalize("H₂O").voice == "H နှစ် O"
+    assert normalize("① ② ③").voice == "တစ် နှစ် သုံး"
+    assert normalize("5★ အဆင့်").voice == "ငါး ကြယ် အဆင့်"
+    assert normalize("ရန်ကုန် → မန္တလေး").voice == "ရန်ကုန် သို့ မန္တလေး"
+    # Decimal amount + currency code (decimal already Burmese words).
+    assert normalize("35.5 THB ပါ").voice == "သုံးဆယ့်ငါးဒသမငါး ဘတ် ပါ"
+    assert normalize("50.5 USD").voice == "ငါးဆယ်ဒသမငါး ဒေါ်လာ"
+    # Latin list comma is a ၊ pause in voice text.
+    assert normalize("စာရင်း: ၁, ၂, ၃").voice == "စာရင်း၊ တစ်၊ နှစ်၊ သုံး"
+    # Bagan article formats: roman criteria, spelled-out UTC offset,
+    # letter ဝ typed for zero ၀ (real ဝ words untouched).
+    assert normalize("စံနှုန်း (iii)(iv)(vi)").voice == "စံနှုန်း သုံး လေး ခြောက်"
+    assert normalize("UTC+ ၆ နာရီ ၃၀ မိနစ်").voice == \
+        "ယူတီစီ အပေါင်း ခြောက်နာရီခွဲ"
+    assert normalize("မိုးရေချိန် ၅၀ဝ မှ ၁,ဝဝဝ မီလီမီတာ").voice == \
+        "မိုးရေချိန် ငါးရာ မှ တစ်ထောင် မီလီမီတာ"
+    assert normalize("၅ ဝန်ထမ်း").voice == "ငါး ဝန်ထမ်း"

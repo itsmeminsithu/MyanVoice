@@ -38,3 +38,9 @@
   words (ဥက္ကဋ္ဌ, သက္ကရာဇ်) drove round-11 fixes. Note: that infobox
   gives age at death as ၃၁; 13 Feb 1915 to 19 Jul 1947 is 32, so the
   sentence bank avoids the age.
+- Bagan sentences/hard words (added 2026-12-14) adapted from Burmese
+  Wikipedia "ပုဂံ" (https://my.wikipedia.org/wiki/ပုဂံ), CC BY-SA.
+  UNESCO criteria (iii)(iv)(vi), spelled-out UTC offset and a ဝ-for-၀
+  rainfall typo (၅၀ဝ မှ ၁,ဝဝဝ) drove round-12 fixes. Note: that
+  article's figures differ by section (>3,000 surviving, >10,000
+  built); the sentence bank uses the surviving count only.
