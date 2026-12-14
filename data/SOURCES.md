@@ -28,3 +28,13 @@
   Wikipedia "မန္တလေးမြို့" (https://my.wikipedia.org/wiki/မန္တလေး),
   CC BY-SA. Infobox density (7500/km 2), time zone UTC+6:30, space
   thousands (1 225 553) and domain emandalay.gov.mm drove round-9 fixes.
+- Yangon sentences/hard words (added 2026-12-14) adapted from Burmese
+  Wikipedia "ရန်ကုန်မြို့" (https://my.wikipedia.org/wiki/ရန်ကုန်),
+  CC BY-SA. Infobox timezone အာရှ/ရန်ကုန်, bullet list, ၂၁-မိုင် and
+  decimal coordinates drove round-10 fixes.
+- Aung San sentences/hard words (added 2026-12-14) adapted from Burmese
+  Wikipedia "အောင်ဆန်း" (https://my.wikipedia.org/wiki/အောင်ဆန်း),
+  CC BY-SA. Infobox tenure ranges, ၁၉၃၅ - ၃၆ academic year and stacked
+  words (ဥက္ကဋ္ဌ, သက္ကရာဇ်) drove round-11 fixes. Note: that infobox
+  gives age at death as ၃၁; 13 Feb 1915 to 19 Jul 1947 is 32, so the
+  sentence bank avoids the age.

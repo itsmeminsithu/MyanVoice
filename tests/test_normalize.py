@@ -253,3 +253,108 @@ def test_round9_mandalay_density_timezone_codes():
     # Re-check guards: lists/phones must not join as space thousands.
     assert normalize("100 200 300").voice == "တစ်ရာ နှစ်ရာ သုံးရာ"
     assert "သုည ကိုး" in normalize("ဖုန်း 09 123 456 789").voice
+
+
+def test_round10_yangon_datetime_scores_tech_slang():
+    # Yangon infobox/article patterns.
+    assert normalize("အချိန်ဇုန် အာရှ/ရန်ကုန်").voice == "အချိန်ဇုန် အာရှ ရန်ကုန်"
+    assert normalize("ပင်လယ်ဝမှ ၂၁-မိုင် ဝေးသည်").voice == \
+        "ပင်လယ်ဝမှ နှစ်ဆယ့်တစ် မိုင် ဝေးသည်"
+    assert normalize("• မြို့ပေါ် ၅,၁၆၀,၅၁၂").voice == \
+        "မြို့ပေါ် ငါးသန်းတစ်သိန်းခြောက်သောင်းငါးရာဆယ့်နှစ်"
+    # ISO datetime is date + clock, never a minus chain.
+    assert normalize("2026-12-14T07:30:00").voice == \
+        "နှစ်ထောင့်နှစ်ဆယ့်ခြောက် ခုနှစ် ဒီဇင်ဘာ ဆယ့်လေး ရက် ခုနစ်နာရီခွဲ"
+    # 12 AM = midnight, 12 PM = noon.
+    assert normalize("12:00 AM").voice == "သန်းခေါင် ဆယ့်နှစ်နာရီ"
+    assert normalize("12:00 PM").voice == "နေ့လယ် ဆယ့်နှစ်နာရီ"
+    assert normalize("7 p.m.").voice == "ညနေ ခုနစ်နာရီ"
+    # Score/rating slash is "out of"; a true fraction keeps ပုံ.
+    assert normalize("ရမှတ် 85/100").voice == "ရမှတ် တစ်ရာ မှာ ရှစ်ဆယ့်ငါး"
+    assert normalize("rating 4.5/5").voice == "rating ငါး မှာ လေးဒသမငါး"
+    assert normalize("1/2").voice == "နှစ်ပုံတစ်ပုံ"
+    # US date only when Myanmar order is impossible.
+    assert normalize("12/14/2026").voice == \
+        normalize("14/12/2026").voice
+    # Titles, labels, masked tails, ID digit-by-digit.
+    assert normalize("Dr. Aung").voice == "ဒေါက်တာ Aung"
+    assert normalize("ဖုန်း ext. 123").voice == "ဖုန်း လိုင်းခွဲ တစ်ရာနှစ်ဆယ့်သုံး"
+    assert normalize("အကောင့် ****1234").voice == \
+        "အကောင့် နောက်ဆုံးဂဏန်း တစ် နှစ် သုံး လေး"
+    assert normalize("passport AB1234567").voice == \
+        "passport AB တစ် နှစ် သုံး လေး ငါး ခြောက် ခုနစ်"
+    assert normalize("အတိုးနှုန်း 10% p.a.").voice == \
+        "အတိုးနှုန်း ဆယ် ရာခိုင်နှုန်း တစ်နှစ်လျှင်"
+    # Rooms/grades/connectors keep their letter.
+    assert normalize("တိုက်ခန်း 4B").voice == "တိုက်ခန်း လေး B"
+    assert normalize("အဆင့် A+").voice == "အဆင့် A အပေါင်း"
+    assert normalize("USB-C").voice == "USB C"
+    assert normalize("Wi-Fi 6E").voice == "Wi Fi ခြောက် E"
+    assert normalize("Grade 10").voice == "အတန်း ဆယ်"
+    # Tech/social units and counts.
+    assert normalize("CPU 3.2GHz").voice == "CPU သုံးဒသမနှစ် ဂစ်ဂါဟတ်ဇ်"
+    assert normalize("battery 5000mAh").voice == \
+        "battery ငါးထောင် မီလီအမ်ပီယာနာရီ"
+    assert normalize("60 fps").voice == "ခြောက်ဆယ် ဖရိမ် တစ်စက္ကန့်နှုန်း"
+    assert normalize("4K").voice == "လေး ကေ"
+    assert normalize("1080p").voice == "တစ်ထောင့်ရှစ်ဆယ် ပီ"
+    assert normalize("like 1.2K").voice == "like တစ်ဒသမနှစ် ထောင်"
+    assert normalize("followers 10K").voice == "followers ဆယ် ထောင်"
+    assert normalize("S02E03").voice == "အတွဲ နှစ် အပိုင်း သုံး"
+    assert normalize("အရေအတွက် x5").voice == "အရေအတွက် ငါး ခု"
+    assert normalize("စိုထိုင်းဆ 80% RH").voice == \
+        "စိုထိုင်းဆ ရှစ်ဆယ် ရာခိုင်နှုန်း"
+    assert normalize("50% off").voice == "ငါးဆယ် ရာခိုင်နှုန်း လျှော့ဈေး"
+    assert normalize("15 knots").voice == "ဆယ့်ငါး နော့"
+    # Fiscal year, halves, decade, century.
+    assert normalize("2026/27").voice == \
+        "ဘဏ္ဍာနှစ် နှစ်ထောင့်နှစ်ဆယ့်ခြောက် နှစ်ဆယ့်ခုနစ်"
+    assert normalize("H1/H2").voice == "ပထမ နှစ်ဝက် နှင့် ဒုတိယ နှစ်ဝက်"
+    assert normalize("1990s").voice == \
+        "တစ်ထောင့်ကိုးရာကိုးဆယ် ပြည့်နှစ်များ"
+    assert normalize("21st century").voice == "နှစ်ဆယ့်တစ်မြောက် ရာစု"
+    # Chat spelling/elongation: voice standard, screen keeps writer's.
+    assert normalize("မဂ်လာပါ").voice == "မင်္ဂလာပါ"
+    assert normalize("မဂ်လာပါ").screen == "မဂ်လာပါ"
+    assert normalize("စျေးနှုန်း").voice == "ဈေးနှုန်း"
+    assert normalize("ဘလောက်လဲ").voice == "ဘယ်လောက်လဲ"
+    assert normalize("ကောင်းးးတယ်!!!").voice == "ကောင်းတယ်!"
+
+
+def test_round11_aung_san_stacked_duration_codes_slang():
+    # Stacked (virama) consonant is the coda of the previous syllable.
+    from myanvoice.syllable import syllables
+    assert syllables("ပစ္စည်း") == ["ပစ္", "စည်း"]
+    assert syllables("မေတ္တာ") == ["မေတ္", "တာ"]
+    assert syllables("ဥက္ကဋ္ဌ") == ["ဥက္", "ကဋ္", "ဌ"]
+    assert syllables("သက္ကရာဇ်") == ["သက္", "က", "ရာဇ်"]
+    assert syllables("အင်္ဂလိပ်") == ["အင်္", "ဂ", "လိပ်"]  # kinzi unchanged
+    # Aung San article: spaced academic-year range is မှ, never အနုတ်;
+    # small-number spaced minus stays math.
+    assert normalize("၁၉၃၅ - ၃၆ ပညာသင်နှစ်").voice == \
+        "တစ်ထောင့်ကိုးရာသုံးဆယ့်ငါး မှ သုံးဆယ့်ခြောက် ပညာသင်နှစ်"
+    assert normalize("5 - 3").voice == "ငါး အနုတ် သုံး"
+    assert normalize("(အင်္ဂလိပ်: General Aung San)").voice == \
+        "အင်္ဂလိပ်၊ General Aung San"
+    # Duration shorthand; decade guard still wins over 90s-style s.
+    assert normalize("1h30m").voice == "တစ် နာရီ သုံးဆယ် မိနစ်"
+    assert normalize("90s").voice == "ကိုးဆယ် စက္ကန့်"
+    assert "ပြည့်နှစ်များ" in normalize("1990s").voice
+    # Codes digit by digit; No. before a letter label.
+    assert normalize("OTP 482913").voice == "OTP လေး ရှစ် နှစ် ကိုး တစ် သုံး"
+    assert normalize("PIN 1234").voice == "PIN တစ် နှစ် သုံး လေး"
+    assert normalize("လက်မှတ် No. A-123").voice == \
+        "လက်မှတ် နံပါတ် A တစ် နှစ် သုံး"
+    # Weekday range, division, neighbouring scale, lowercase ks.
+    assert normalize("Mon-Fri").voice == "တနင်္လာနေ့မှ သောကြာနေ့"
+    assert normalize("10 ÷ 2").voice == "ဆယ် ကို နှစ် နဲ့ စား"
+    assert normalize("1 lakh").voice == "တစ် သိန်း"
+    assert normalize("50000ks").voice == "ငါးသောင်း ကျပ်"
+    assert normalize("2.5 percentage points").voice == \
+        "နှစ်ဒသမငါး ရာခိုင်နှုန်းပွိုင့်"
+    # Chat future မာလား glued to verb; spaced မာ လား (hard?) untouched.
+    assert normalize("စားမာလား").voice == "စားမှာလား"
+    assert normalize("ဘယ်သွားမာလဲ").voice == "ဘယ်သွားမှာလဲ"
+    assert normalize("ဒါ မာ လား").voice == "ဒါ မာ လား"
+    assert normalize("သိဘူး").voice == "မသိဘူး"
+    assert normalize("မသိဘူး").voice == "မသိဘူး"

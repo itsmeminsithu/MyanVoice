@@ -26,10 +26,13 @@ _SYLLABLE = re.compile(
        [\u103b-\u103e]*                       # medials ျ ြ ွ ှ
        [\u102b-\u1036\u1032-\u1035]*          # vowel signs
        (?:{_CONSONANT}?\u103a                # coda + asat ် (တော် = တ+ော+်)
-          |{_CONSONANT}[\u1037\u1038]\u103a)?  # coda + tone + asat (စောင့်)
+          |{_CONSONANT}[\u1037\u1038]\u103a   # coda + tone + asat (စောင့်)
+          |{_CONSONANT}\u1039(?={_CONSONANT}))?  # stacked coda (ပစ္စည်း = ပစ်+စည်း)
        \u1039?[\u1037\u1038]?                  # kinzi virama, tone ့ း
     )
-    | [\u1023-\u102a][\u1037\u1038]?          # independent vowel
+    | [\u1023-\u102a]                        # independent vowel (+ coda:
+       (?:{_CONSONANT}\u1039(?={_CONSONANT})   #   ဥက္ကဋ္ဌ = ဥက္+ကဋ္+ဌ
+          |{_CONSONANT}\u103a)?[\u1037\u1038]?
     | [^\u1000-\u109f\s]                      # punctuation / latin / digit
     """,
     re.VERBOSE,
