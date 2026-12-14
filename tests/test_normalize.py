@@ -124,7 +124,7 @@ def test_round6_units_currency_dates_versions():
     assert normalize("USD 50").voice == "ဒေါ်လာ ငါးဆယ်"
     assert normalize("100 Ks").voice == "တစ်ရာ ကျပ်"
     assert normalize("1.5 million").voice == "တစ်ဒသမငါး သန်း"
-    assert normalize("COVID-19").voice == "COVID ဆယ့်ကိုး"
+    assert normalize("COVID-19").voice == "ကိုဗစ် ဆယ့်ကိုး"  # round 14
     assert normalize("-5").voice == "အနုတ် ငါး"  # real minus still works
     assert normalize("Version 2.0.1").voice == "Version နှစ် ဒသမ သုည ဒသမ တစ်"
     assert normalize("45°").voice == "လေးဆယ့်ငါး ဒီဂရီ"
@@ -288,7 +288,7 @@ def test_round10_yangon_datetime_scores_tech_slang():
     # Rooms/grades/connectors keep their letter.
     assert normalize("တိုက်ခန်း 4B").voice == "တိုက်ခန်း လေး B"
     assert normalize("အဆင့် A+").voice == "အဆင့် A အပေါင်း"
-    assert normalize("USB-C").voice == "USB C"
+    assert normalize("USB-C").voice == "ယူအက်စ်ဘီ စီ"  # round 14
     assert normalize("Wi-Fi 6E").voice == "ဝိုင်ဖိုင် ခြောက် E"
     assert normalize("Grade 10").voice == "အတန်း ဆယ်"
     # Tech/social units and counts.
@@ -396,8 +396,8 @@ def test_round12_bagan_scores_phones_symbols_slang():
     assert normalize("2 tbsp").voice == "နှစ် ထမင်းစားဇွန်း"
     assert normalize("1 tsp").voice == "တစ် လက်ဖက်ရည်ဇွန်း"
     assert normalize("3-phase").voice == "သုံး ဖေ့စ်"
-    assert normalize("IP68").voice == "IP ခြောက်ဆယ့်ရှစ်"
-    assert normalize("IPv4 နဲ့ IPv6").voice == "IP ဗွီ လေး နဲ့ IP ဗွီ ခြောက်"
+    assert normalize("IP68").voice == "အိုင်ပီ ခြောက်ဆယ့်ရှစ်"  # round 14
+    assert normalize("IPv4 နဲ့ IPv6").voice == "အိုင်ပီ ဗွီ လေး နဲ့ အိုင်ပီ ဗွီ ခြောက်"
     # Chat variants: ဝူး negatives, ပီ for ပြီ (voice only).
     n = normalize("မရှိဝူး ရပီ ကောင်းပီ")
     assert n.screen == "မရှိဝူး ရပီ ကောင်းပီ"
@@ -476,6 +476,49 @@ def test_round13_asean_roman_ip_emoji_slang():
     assert normalize("သဌေး ဘာလည်း").voice == "သူဌေး ဘာလဲ"
     assert normalize("ဗန်ကောက်မြို့").voice == "ဘန်ကောက်မြို့"
     assert normalize("တိုးတတ်မှု").voice == "တိုးတက်မှု"
+
+
+def test_round14_thingyan_foreign_brands_codes():
+    # Foreign scripts dropped in voice only; baht sign kept.
+    n = normalize("ထိုင်း (ဆုန်ကရန် - ထိုင်း: สงกรานต์) မှာ ကျင်းပပါတယ်။")
+    assert "สงกรานต์" in n.screen and "สงกรานต์" not in n.voice
+    assert normalize("တရုတ်: 中文 ဖြစ်ပါတယ်။").voice == "တရုတ်၊ ဖြစ်ပါတယ်။"
+    assert normalize("฿1000").voice == "ဘတ် တစ်ထောင်"
+    # Spaced century/unit ranges are မှ; bare minus stays math.
+    assert "အနုတ်" not in normalize("၁၁ - ၁၃ ရာစု အတွင်း").voice
+    assert "အနုတ်" not in normalize("၁၉ ရာစု - ၂၀ ရာစု").voice
+    assert "အနုတ်" not in normalize("ကလေး ၅ - ၁၀ ယောက်").voice
+    assert normalize("5 - 3 = 2").voice == "ငါး အနုတ် သုံး ညီမျှ နှစ်"
+    # Product codes: letter by name, number as number.
+    assert normalize("A4 စာရွက်").voice == "အေ လေး စာရွက်"
+    assert normalize("Samsung Galaxy S24").voice == \
+        "ဆမ်ဆောင်း ဂလက်ဆီ အက်စ် နှစ်ဆယ့်လေး"
+    assert normalize("PS5").voice == "ပီအက်စ် ငါး"
+    assert normalize("H1N1 ရောဂါ").voice == "အိတ်ချ် တစ် အင် တစ် ရောဂါ"
+    # Brands/acronyms in Burmese sounds, voice only.
+    n = normalize("Facebook မှာ YouTube နဲ့ TikTok ကြည့်ပါ။")
+    assert n.screen.startswith("Facebook")
+    assert n.voice == "ဖေ့စ်ဘွတ် မှာ ယူကျူ့ နဲ့ တိက်တော့ ကြည့်ပါ။"
+    assert normalize("iPhone 15 Pro Max").voice == \
+        "အိုင်ဖုန်း ဆယ့်ငါး ပရို မက်စ်"
+    assert normalize("HDMI ကြိုး").voice == "အိတ်ချ်ဒီအမ်အိုင် ကြိုး"
+    assert normalize("COVID-19").voice == "ကိုဗစ် ဆယ့်ကိုး"
+    # Typed dash, markdown emphasis, @mention; masking stars kept.
+    assert normalize("အော်--- ဒီလိုလား။").voice == "အော်၊ ဒီလိုလား။"
+    assert normalize("စာသား **အထူ** ဖြစ်ပါတယ်။").voice == \
+        "စာသား အထူ ဖြစ်ပါတယ်။"
+    assert "နောက်ဆုံးဂဏန်း" in normalize("အကောင့် ****1234").voice
+    assert normalize("@minsithu ကို ပြောပါ။").voice == "minsithu ကို ပြောပါ။"
+    assert "အက်" in normalize("a@gmail.com ကို ပို့ပါ။").voice
+    # Currency symbol keeps the space before it.
+    assert normalize("ဈေးနှုန်း $5 မှ $10 အထိ").voice == \
+        "ဈေးနှုန်း ဒေါ်လာ ငါး မှ ဒေါ်လာ ဆယ် အထိ"
+    # Thingyan spelling variants, voice only.
+    n = normalize("သင်းကြန် ပွဲတော်")
+    assert n.screen == "သင်းကြန် ပွဲတော်" and n.voice == "သင်္ကြန် ပွဲတော်"
+    # Guards.
+    assert normalize("Gate 12A").voice == "Gate ဆယ့်နှစ် A"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
 if __name__ == "__main__":

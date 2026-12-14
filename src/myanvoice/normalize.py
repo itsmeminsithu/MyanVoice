@@ -163,6 +163,9 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ဘန်ကောတ်": "ဘန်ကောက်",
     "ဗန်ကောက်": "ဘန်ကောက်",
     "တိုးတတ်": "တိုးတက်",
+    # Thingyan kinzi dropped / wrong nasal in fast typing (round 14).
+    "သင်းကြန်": "သင်္ကြန်",
+    "သင်ကြန်": "သင်္ကြန်",
 }
 
 
@@ -217,6 +220,20 @@ def _voice_text(text: str) -> str:
     for variant, standard in sorted(SPELLING_VARIANTS.items(), key=lambda kv: -len(kv[0])):
         if variant != standard:
             text = text.replace(variant, standard)
+    # Foreign scripts in parentheses (Thingyan article: Thai สงกรานต์,
+    # Lao ປີໃໝ່, Khmer, CJK, Hangul, Devanagari) cannot be spoken by a
+    # Burmese-only voice; the Burmese transliteration beside them is
+    # the spoken form, so the foreign glyphs are dropped in voice only.
+    text = re.sub(
+        r"[\u0400-\u04ff\u0590-\u05ff\u0600-\u06ff\u0900-\u097f"
+        r"\u0e00-\u0e3e\u0e40-\u0eff\u1780-\u17ff\u3040-\u30ff\u4e00-\u9fff"
+        r"\uac00-\ud7af]+", " ", text)
+    # Markdown emphasis asterisks around Burmese are layout, never
+    # speech; a USSD *123# keeps its stars for the rule below.
+    text = re.sub(r"(?<=[\u1000-\u109f])\*+|\*+(?=[\u1000-\u109f])",
+                  "", text)
+    # Double/triple hyphen is a typed dash pause (အော်--- ဒီလိုလား).
+    text = re.sub(r"\s*--+\s*", "၊ ", text)
     # Zero-width joiners/spaces (ဒဿမ​မြောက်) are layout, not speech.
     text = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", text)
     # Chat elongation (ကောင်းးး, အရမ်းး, အေးးဆေး): a doubled visarga is
@@ -310,8 +327,31 @@ def _voice_text(text: str) -> str:
                        ("ASEAN", "အာဆီယံ"), ("FIFA", "ဖီဖာ"),
                        ("WHO", "ဒဗလျူအိပ်ချ်အို"), ("UN", "ကုလသမဂ္ဂ"),
                        ("GDP", "ဂျီဒီပီ"), ("ICT", "အိုင်စီတီ"),
-                       ("HDI", "အိပ်ချ်ဒီအိုင်")]:
+                       ("HDI", "အိပ်ချ်ဒီအိုင်"), ("USB", "ယူအက်စ်ဘီ"),
+                       ("HDMI", "အိတ်ချ်ဒီအမ်အိုင်"), ("LTE", "အယ်လ်တီအီး"),
+                       ("COVID", "ကိုဗစ်"), ("IP", "အိုင်ပီ")]:
         text = re.sub(rf"\b{acro}\b", word, text)
+    # Everyday brand names Burmese narration says in Burmese sounds
+    # (voice only; screen keeps the brand spelling). Whole words only.
+    for brand, word in [("Facebook", "ဖေ့စ်ဘွတ်"), ("YouTube", "ယူကျူ့"),
+                        ("TikTok", "တိက်တော့"), ("Google", "ဂူဂဲလ်"),
+                        ("ChatGPT", "ချက်ဂျီပီတီ"), ("iPhone", "အိုင်ဖုန်း"),
+                        ("Samsung", "ဆမ်ဆောင်း"), ("Galaxy", "ဂလက်ဆီ"),
+                        ("Windows", "ဝင်းဒိုး"), ("Android", "အန်းဒရွိုက်"),
+                        ("Telegram", "တယ်လီဂရမ်"), ("Viber", "ဗိုက်ဘာ"),
+                        ("Messenger", "မက်ဆင်ဂျာ"),
+                        ("Instagram", "အင်စတာဂရမ်"),
+                        ("WhatsApp", "ဝပ်စ်အက်ပ်"), ("Netflix", "နက်ဖလစ်"),
+                        ("Spotify", "စပေါ့တီဖိုင်း"), ("Xbox", "အိတ်စ်ဘောက်စ်"),
+                        ("PlayStation", "ပလေးစတေရှင်"),
+                        ("Microsoft", "မိုက်ခရိုဆော့ဖ်"),
+                        ("Huawei", "ဟွာဝေး"), ("Xiaomi", "ရှောင်မီ")]:
+        text = re.sub(rf"\b{brand}\b", word, text, flags=re.I)
+    text = re.sub(r"\bPro Max\b", "ပရို မက်စ်", text, flags=re.I)
+    # A social @mention is spoken as the name; the @ is layout.
+    # (An email @ is preceded by a word character and stays for the
+    # အက် rule below.)
+    text = re.sub(r"(?<![\w.])@([A-Za-z][\w.]*)", r"\1", text)
     # ISBN / DOI are labels, digit by digit, never quantities or ranges:
     # ISBN 978-0-13-468599-1, DOI: 10.1000/xyz123.
     def _isbn(m: re.Match) -> str:
@@ -495,9 +535,9 @@ def _voice_text(text: str) -> str:
     text = re.sub(r"\b6E\b", "ခြောက် E", text)
     # IP rating / protocol version and electrical phase: IP68, IPv4,
     # 3-phase — the number is a label, spoken after its name.
-    text = re.sub(r"\bIP(\d+)\b", r"IP \1", text)
+    text = re.sub(r"\bIP(\d+)\b", r"အိုင်ပီ \1", text)
     text = re.sub(r"\bIPv(\d)\b",
-                  lambda m: "IP ဗွီ " + _DIGIT_WORDS[int(m.group(1))], text)
+                  lambda m: "အိုင်ပီ ဗွီ " + _DIGIT_WORDS[int(m.group(1))], text)
     text = re.sub(r"(\d)-phase\b", r"\1 ဖေ့စ်", text, flags=re.I)
     # Class label: Grade 10 is အတန်း, not a spoken English word.
     text = re.sub(r"\bGrade(?=\s+\d)", "အတန်း", text, flags=re.I)
@@ -511,6 +551,28 @@ def _voice_text(text: str) -> str:
                   lambda m: m.group(1) + " " + _code_digits(m.group(2)), text)
     text = re.sub(r"\b(\d[A-Z]|[A-Z]{1,3})-(\d{3,5})\b",
                   lambda m: m.group(1) + " " + _code_digits(m.group(2)), text)
+    # Product/model codes: A4, B12, S24, PS5, H1N1 — the letter is
+    # spoken by name, the number as a number. Flight codes (VZ822)
+    # and IP68 were already consumed above; Gate 12A is digit-first.
+    _letter = {"A": "အေ", "B": "ဘီ", "C": "စီ", "D": "ဒီ", "E": "အီး",
+               "F": "အက်ဖ်", "G": "ဂျီ", "H": "အိတ်ချ်", "I": "အိုင်",
+               "J": "ဂျေ", "K": "ကေ", "L": "အယ်လ်", "M": "အမ်",
+               "N": "အင်", "O": "အို", "P": "ပီ", "Q": "ကျူ", "R": "အာ",
+               "S": "အက်စ်", "T": "တီ", "U": "ယူ", "V": "ဗွီ",
+               "W": "ဒဗလျူ", "X": "အိတ်စ်", "Y": "ဝိုင်", "Z": "ဇက်ဒ်"}
+    text = re.sub(
+        r"\b([A-Z])(\d)([A-Z])(\d)\b",
+        lambda m: (_letter[m.group(1)] + " " + m.group(2) + " "
+                   + _letter[m.group(3)] + " " + m.group(4)), text)
+    text = re.sub(
+        r"\b([A-Z]{1,2})(\d{1,2})\b",
+        lambda m: "".join(_letter[c] for c in m.group(1)) + " "
+        + m.group(2), text)
+    # Burmese word hyphen digit (ကိုဗစ်-19) is a label join, not minus.
+    text = re.sub(r"([\u1000-\u109f])-(?=\d)", r"\1 ", text)
+    # Spoken acronym hyphen letter (USB-C -> ယူအက်စ်ဘီ စီ).
+    text = re.sub(r"([\u1000-\u109f])-([A-Z])\b",
+                  lambda m: m.group(1) + " " + _letter[m.group(2)], text)
     # USSD codes: *123# digit by digit, symbols spoken.
     text = re.sub(r"\*(\d+)#",
                   lambda m: "ကြယ်ပွင့် " + _code_digits(m.group(1)) + " ဟက်ရှ်",
@@ -688,6 +750,17 @@ def _voice_text(text: str) -> str:
     # Spaced year range (Aung San article: ၁၉၃၅ - ၃၆ ပညာသင်နှစ်) is
     # မှ, never အနုတ်. Small-number spaced minus stays math.
     text = re.sub(r"\b(\d{4})\s*-\s*(\d{2,4})\b", r"\1မှ \2", text)
+    # Spaced century range (Thingyan article: အေဒီ ၁၁ - ၁၃ ရာစု,
+    # ၁၉ ရာစု - ၂၀ ရာစု) and spaced unit range (၅ - ၁၀ ယောက်) are
+    # မှ, never အနုတ်. Bare small-number minus (5 - 3) stays math.
+    text = re.sub(r"\b(\d{1,2})\s+(ရာစု)\s*-\s*(\d{1,2})\s+(ရာစု)",
+                  r"\1 \2မှ \3 \4", text)
+    text = re.sub(r"\b(\d{1,2})\s*-\s*(\d{1,2})\s+(ရာစု)",
+                  r"\1မှ \2 \3", text)
+    text = re.sub(
+        r"\b(\d+)\s+-\s+(\d+)\s+"
+        r"(ယောက်|ကောင်|ခု|ရက်|နှစ်|လ|နာရီ|မိနစ်|ကျပ်|ဒေါ်လာ|မိုင်|ကီလိုမီတာ)",
+        r"\1မှ \2 \3", text)
     # Weekday range Mon-Fri (already converted above) is မှ, not a pause.
     text = re.sub(r"(နေ့)\s*[-–—]\s*(?=(?:တနင်္လာ|အင်္ဂါ|ဗုဒ္ဓဟူး|ကြာသပတေး|သောကြာ|စနေ|တနင်္ဂနွေ)နေ့)",
                   r"\1မှ ", text)
@@ -852,7 +925,7 @@ def _voice_text(text: str) -> str:
     for symbol, word in [("$", "ဒေါ်လာ"), ("€", "ယူရို"), ("£", "ပေါင်"),
                          ("¥", "ယန်း"), ("฿", "ဘတ်")]:
         text = re.sub(
-            r"(?<!\d)(-)?\s*" + re.escape(symbol) + r"\s*(\d+(?:\.\d+)?)",
+            r"(?<!\d)(-)?" + re.escape(symbol) + r"\s*(\d+(?:\.\d+)?)",
             lambda m, w=word: ("အနုတ် " if m.group(1) else "") + w + " "
             + (_decimal_words(m.group(2)) if "." in m.group(2)
                else number_to_burmese(int(m.group(2)))),
@@ -1140,6 +1213,10 @@ def _voice_text(text: str) -> str:
         text = text.replace(word, aid)
     # No space before a pause mark (list marker ၁။ ပထမ, not တစ် ။).
     text = re.sub(r"\s+([၊။])", r"\1", text)
+    # Dropped foreign text can leave doubled/leading pauses behind.
+    text = re.sub(r"၊\s*၊", "၊", text)
+    text = re.sub(r"၊\s*။", "။", text)
+    text = re.sub(r"^၊\s*", "", text)
     return re.sub(r"\s+", " ", text).strip()
 
 

@@ -78,3 +78,9 @@
 {"text": "ကမ္ဘောဒီးယားနိုင်ငံရဲ့ မြို့တော်ဟာ ဖနွမ်းပင် ဖြစ်ပါတယ်။", "must_say": "ကမ္ဘောဒီးယား", "must_not_say": [], "note": "Cambodia, stacked kinzi, ASEAN article"}
 {"text": "ဗီယက်နမ်နိုင်ငံဟာ အရှေ့တောင်အာရှမှာ ရှိပါတယ်။", "must_say": "ဗီယက်နမ်", "must_not_say": [], "note": "Vietnam, ASEAN article"}
 {"text": "တီမောလက်စ်တေဟာ အာဆီယံ အဖွဲ့ဝင်နိုင်ငံ ဖြစ်ပါတယ်။", "must_say": "တီမောလက်စ်တေ", "must_not_say": [], "note": "Timor-Leste, ASEAN article"}
+{"text": "သင်္ကြန်ပွဲတော်ကို ကျင်းပကြပါတယ်။", "must_say": "သင်္ကြန်", "must_not_say": [], "note": "Thingyan, kinzi, Thingyan article"}
+{"text": "ပိတောက်ပန်းတွေ ပွင့်နေပါတယ်။", "must_say": "ပိတောက်", "must_not_say": [], "note": "padauk, native-ear correction word"}
+{"text": "အတာအိုးထဲမှာ သပြေညွန့် ထိုးထားပါတယ်။", "must_say": "သပြေညွန့်", "must_not_say": [], "note": "thabyay sprig, Thingyan article"}
+{"text": "မုန့်လုံးရေပေါ်ကို စတုဒိသာ ကျွေးပါတယ်။", "must_say": "စတုဒိသာ", "must_not_say": [], "note": "satuditha charity food, Thingyan article"}
+{"text": "မဏ္ဍပ်ပေါ်က သံချပ်သံတွေ ကြားရပါတယ်။", "must_say": "မဏ္ဍပ်", "must_not_say": [], "note": "pandal, stacked, Thingyan article"}
+{"text": "ဒဏ္ဍာရီမှာ ကပိလဗြဟ္မာကြီး ပါပါတယ်။", "must_say": "ဗြဟ္မာ", "must_not_say": [], "note": "Kapila Brahma legend, stacked, Thingyan article"}

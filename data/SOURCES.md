@@ -53,3 +53,10 @@
   fixes. Note: the article lists 10 members in older sections and
   Timor-Leste as the 11th (Oct 2025) in the lead; the sentence bank
   avoids a total member count.
+- Thingyan sentences/hard words (added 2026-12-15) adapted from Burmese
+  Wikipedia "သင်္ကြန်" (https://my.wikipedia.org/wiki/သင်္ကြန်), CC BY-SA.
+  UNESCO inscription 2024-12-05, AD 638 / 11th-13th century ranges,
+  365d 15h 31m 31.4s year, Thai/Lao/Khmer names in parentheses and
+  stacked words (ဗြဟ္မာ, ဒဏ္ဍာရီ, မဏ္ဍပ်) drove round-14 fixes. Note:
+  the article's "earliest water festival" claims are its own framing;
+  the sentence bank keeps only the uncontested festival facts.
