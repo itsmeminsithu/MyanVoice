@@ -521,6 +521,58 @@ def test_round14_thingyan_foreign_brands_codes():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_round15_food_units_labels_variants():
+    # "3 in 1" is a product name, never inches; real inches stay.
+    assert normalize("ကော်ဖီ 3 in 1 တစ်ထုပ်").voice == \
+        "ကော်ဖီ သရီး အင် ဝမ်း တစ်ထုပ်"
+    assert normalize("ခေါင်းလျှော်ရည် 3-in-1").voice == \
+        "ခေါင်းလျှော်ရည် သရီး အင် ဝမ်း"
+    assert normalize("ခါး 32 in").voice == "ခါး သုံးဆယ့်နှစ် လက်မ"
+    assert normalize("အရပ် 5 ft 4 in").voice == "အရပ် ငါး ပေ လေး လက်မ"
+    # Kitchen/lab units, digit-anchored; World Cup is never a cup.
+    assert normalize("1 cup ရေ").voice == "တစ် ခွက် ရေ"
+    assert normalize("8 oz နို့").voice == "ရှစ် အောင်စ နို့"
+    assert normalize("12 fl oz နို့").voice == "ဆယ့်နှစ် အရည်အောင်စ နို့"
+    assert normalize("World Cup ကြည့်တယ်").voice == "World Cup ကြည့်တယ်"
+    assert normalize("ဆီ 1 l ဝယ်တယ်").voice == "ဆီ တစ် လီတာ ဝယ်တယ်"
+    assert normalize("သွေးတွင်းသကြား 110 mg/dL").voice == \
+        "သွေးတွင်းသကြား တစ်ရာဆယ် မီလီဂရမ် တစ်ဒက်ဆီလီတာလျှင်"
+    assert normalize("BMI 25.5 ရှိတယ်").voice == \
+        "ဘီအမ်အိုင် နှစ်ဆယ့်ငါးဒသမငါး ရှိတယ်"
+    assert normalize("MSG ထည့်ပါ").voice == "အမ်အက်စ်ဂျီ ထည့်ပါ"
+    # Labels and promo phrase.
+    assert normalize("Step 1 ဆန်ဆေးပါ").voice == "အဆင့် တစ် ဆန်ဆေးပါ"
+    assert normalize("step by step လုပ်ပါ").voice == "တစ်ဆင့်ချင်း လုပ်ပါ"
+    assert normalize("Part 1 ကြည့်ပါ").voice == "အပိုင်း တစ် ကြည့်ပါ"
+    assert normalize("Level 5 ရောက်ပြီ").voice == "လယ်ဗယ် ငါး ရောက်ပြီ"
+    assert normalize("buy 1 get 1 free").voice == \
+        "တစ် ခု ဝယ်၊ တစ် ခု အခမဲ့"
+    # Kitchen loanwords, voice only.
+    n = normalize("rice cooker နဲ့ ချက်တယ်")
+    assert n.screen == "rice cooker နဲ့ ချက်တယ်"
+    assert n.voice == "ထမင်းပေါင်းအိုး နဲ့ ချက်တယ်"
+    assert normalize("air fryer ထဲ ထည့်ပါ").voice == \
+        "အဲယားဖရိုင်ယာ ထဲ ထည့်ပါ"
+    assert normalize("microwave မှာ နွှေးပါ").voice == \
+        "မိုက်ခရိုဝေ့ဖ် မှာ နွှေးပါ"
+    assert normalize("instant noodles စားတယ်").voice == \
+        "အင်စတန့် ခေါက်ဆွဲ စားတယ်"
+    # Food spelling variants, voice only (screen keeps the writing).
+    for written, spoken in [("မြန့်မာ့ မုန့်မျိုးစုံ", "မြန်မာ့ မုန့်မျိုးစုံ"),
+                            ("စတုဒီသာ ကျွေးတယ်", "စတုဒိသာ ကျွေးတယ်"),
+                            ("မြီးရှေ စားမယ်", "မြီးရှည် စားမယ်"),
+                            ("ဆနွင်း ထည့်ပါ", "နနွင်း ထည့်ပါ"),
+                            ("လဘက်သုပ် စားတယ်", "လက်ဖက်သုပ် စားတယ်"),
+                            ("တိုဟူးသုပ်", "တို့ဖူးသုပ်"),
+                            ("တို့ဟူး ကြော်", "တို့ဖူး ကြော်"),
+                            ("မုန့်ဟင်းခါး စားတယ်", "မုန့်ဟင်းခါး စားတယ်")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards.
+    assert normalize("Gate 12A").voice == "Gate ဆယ့်နှစ် A"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

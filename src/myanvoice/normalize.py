@@ -166,6 +166,17 @@ SPELLING_VARIANTS: dict[str, str] = {
     # Thingyan kinzi dropped / wrong nasal in fast typing (round 14).
     "သင်းကြန်": "သင်္ကြန်",
     "သင်ကြန်": "သင်္ကြန်",
+    # Food article's own spellings (round 15): မြန့်မာ့ heading,
+    # စတုဒီသာ nav, မြီးရှေ list item, ဆနွင်း for နနွင်း; chat
+    # လဘက် / တိုဟူး / တို့ဟူး and the misplaced dot in မုန့်.
+    "မြန့်မာ": "မြန်မာ",
+    "စတုဒီသာ": "စတုဒိသာ",
+    "မြီးရှေ": "မြီးရှည်",
+    "ဆနွင်း": "နနွင်း",
+    "လဘက်": "လက်ဖက်",
+    "တိုဟူး": "တို့ဖူး",
+    "တို့ဟူး": "တို့ဖူး",
+    "မုန့်": "မုန့်",
 }
 
 
@@ -329,7 +340,8 @@ def _voice_text(text: str) -> str:
                        ("GDP", "ဂျီဒီပီ"), ("ICT", "အိုင်စီတီ"),
                        ("HDI", "အိပ်ချ်ဒီအိုင်"), ("USB", "ယူအက်စ်ဘီ"),
                        ("HDMI", "အိတ်ချ်ဒီအမ်အိုင်"), ("LTE", "အယ်လ်တီအီး"),
-                       ("COVID", "ကိုဗစ်"), ("IP", "အိုင်ပီ")]:
+                       ("COVID", "ကိုဗစ်"), ("IP", "အိုင်ပီ"), ("BMI", "ဘီအမ်အိုင်"),
+                       ("MSG", "အမ်အက်စ်ဂျီ")]:
         text = re.sub(rf"\b{acro}\b", word, text)
     # Everyday brand names Burmese narration says in Burmese sounds
     # (voice only; screen keeps the brand spelling). Whole words only.
@@ -348,6 +360,23 @@ def _voice_text(text: str) -> str:
                         ("Huawei", "ဟွာဝေး"), ("Xiaomi", "ရှောင်မီ")]:
         text = re.sub(rf"\b{brand}\b", word, text, flags=re.I)
     text = re.sub(r"\bPro Max\b", "ပရို မက်စ်", text, flags=re.I)
+    # Kitchen loanwords (food round): spoken Burmese, voice only.
+    for loan, word in [("rice cooker", "ထမင်းပေါင်းအိုး"),
+                       ("air fryer", "အဲယားဖရိုင်ယာ"),
+                       ("microwave", "မိုက်ခရိုဝေ့ဖ်"),
+                       ("instant noodles", "အင်စတန့် ခေါက်ဆွဲ")]:
+        text = re.sub(rf"\b{loan}\b", word, text, flags=re.I)
+    # Promo phrase is a deal, not arithmetic: buy 1 get 1 free.
+    text = re.sub(r"\bbuy\s+(\d+)\s+get\s+(\d+)(?:\s+free)?\b",
+                  lambda m: (number_to_burmese(int(m.group(1)))
+                             + " ခု ဝယ်၊ "
+                             + number_to_burmese(int(m.group(2)))
+                             + " ခု အခမဲ့"), text, flags=re.I)
+    # Recipe/game labels: Step 1, Part 1, Level 5, step by step.
+    text = re.sub(r"\bstep by step\b", "တစ်ဆင့်ချင်း", text, flags=re.I)
+    text = re.sub(r"\bStep(?=\s+\d)", "အဆင့်", text)
+    text = re.sub(r"\bPart(?=\s+\d)", "အပိုင်း", text)
+    text = re.sub(r"\bLevel(?=\s+\d)", "လယ်ဗယ်", text)
     # A social @mention is spoken as the name; the @ is layout.
     # (An email @ is preceded by a word character and stays for the
     # အက် rule below.)
@@ -944,8 +973,15 @@ def _voice_text(text: str) -> str:
     text = re.sub(r"(?<=\d)\s*G\b", " ဂျီ", text)
     for unit, word in [("hrs", "နာရီ"), ("hr", "နာရီ"), ("mins", "မိနစ်"),
                        ("min", "မိနစ်"), ("secs", "စက္ကန့်"), ("sec", "စက္ကန့်"),
-                       ("L", "လီတာ")]:
+                       ("L", "လီတာ"), ("l", "လီတာ")]:
         text = re.sub(rf"(?<=\d)\s*{unit}\b", " " + word, text)
+    # "3 in 1" coffee/shampoo is a product name, never inches:
+    # spoken သရီး အင် ဝမ်း. Must run before the inch rule below.
+    _en_digit = {"2": "တူး", "3": "သရီး", "4": "ဖိုး", "5": "ဖိုက်",
+                 "6": "ဆစ်စ်", "7": "ဆဲဗင်း", "8": "အိတ်", "9": "နိုင်း"}
+    text = re.sub(r"\b([2-9])[ -]in[ -]1\b",
+                  lambda m: _en_digit[m.group(1)] + " အင် ဝမ်း", text,
+                  flags=re.I)
     for unit, word in [("m", "မီတာ"), ("V", "ဗို့"), ("W", "ဝပ်"),
                        ("A", "အမ်ပီယာ"), ("in", "လက်မ")]:
         text = re.sub(rf"(?<=\d)\s*{unit}\b(?!/)", " " + word, text)
@@ -1057,7 +1093,9 @@ def _voice_text(text: str) -> str:
                   " ရာခိုင်နှုန်းပွိုင့်", text, flags=re.I)
     # Compound units first (km/h, m3/s, km2 as in Burmese Wikipedia
     # infoboxes), then plain units incl. ft/mi.
-    for unit, word in [("km/h", "ကီလိုမီတာ တစ်နာရီနှုန်း"),
+    for unit, word in [("mg/dL", "မီလီဂရမ် တစ်ဒက်ဆီလီတာလျှင်"),
+                       ("mmol/L", "မီလီမိုလ် တစ်လီတာလျှင်"),
+                       ("km/h", "ကီလိုမီတာ တစ်နာရီနှုန်း"),
                        ("m3/s", "ကုဗမီတာ တစ်စက္ကန့်နှုန်း"),
                        ("m/s", "မီတာ တစ်စက္ကန့်နှုန်း"),
                        ("km2", "စတုရန်းကီလိုမီတာ"), ("km²", "စတုရန်းကီလိုမီတာ"),
@@ -1093,7 +1131,9 @@ def _voice_text(text: str) -> str:
                        ("kcal", "ကီလိုကယ်လိုရီ"), ("cal", "ကယ်လိုရီ"),
                        ("IU", "အိုင်ယူ"), ("tablets", "လုံး"),
                        ("tablet", "လုံး"), ("tbsp", "ထမင်းစားဇွန်း"),
-                       ("tsp", "လက်ဖက်ရည်ဇွန်း"), ("g", "ဂရမ်")]:
+                       ("tsp", "လက်ဖက်ရည်ဇွန်း"), ("fl oz", "အရည်အောင်စ"),
+                       ("cups", "ခွက်"), ("cup", "ခွက်"),
+                       ("oz", "အောင်စ"), ("g", "ဂရမ်")]:
         text = re.sub(rf"(?<=\d|[\u1000-\u109f])\s*{unit}\b",
                       " " + word, text)
     for unit, word in [("km", "ကီလိုမီတာ"), ("cm", "စင်တီမီတာ"),

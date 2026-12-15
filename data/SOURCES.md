@@ -60,3 +60,11 @@
   stacked words (ဗြဟ္မာ, ဒဏ္ဍာရီ, မဏ္ဍပ်) drove round-14 fixes. Note:
   the article's "earliest water festival" claims are its own framing;
   the sentence bank keeps only the uncontested festival facts.
+- Myanmar food sentences/hard words (added 2026-12-15) adapted from
+  Burmese Wikipedia "မြန်မာ့ အစားအစာ"
+  (https://my.wikipedia.org/wiki/မြန်မာ့_အစားအစာ), CC BY-SA. The
+  article's own spellings (မြန့်မာ့ heading, စတုဒီသာ, မြီးရှေ,
+  ဆနွင်း beside နနွင်း) and its English "Herbs and spices" heading
+  drove round-15 fixes. Note: the article is mostly a dish list;
+  the sentence bank keeps only the uncontested regional-variation
+  facts from its lead.
