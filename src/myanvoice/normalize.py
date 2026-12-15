@@ -188,6 +188,17 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ဧရာဝဒီ": "ဧရာဝတီ",
     "ပခုကူ": "ပခုက္ကူ",
     "ဟင်သတ": "ဟင်္သာတ",
+    # Kyaiktiyo article's own spellings (round 17): မျူနယ်စီပယ်
+    # infobox label, အာနရောဂါ typo, အဓိဌာန် without the stack,
+    # ဖူးမျှော် / ဖူးမြှော် for ဖူးမြော်; chat ကျိုက်ထီးယိုး and
+    # ကင်ပွန်းစခန်း for the article's ကင်မွန်းစခန်း.
+    "မျူနယ်စီပယ်": "မြူနီစီပယ်",
+    "အာနရောဂါ": "အနာရောဂါ",
+    "အဓိဌာန်": "အဓိဋ္ဌာန်",
+    "ဖူးမျှော်": "ဖူးမြော်",
+    "ဖူးမြှော်": "ဖူးမြော်",
+    "ကျိုက်ထီးယိုး": "ကျိုက်ထီးရိုး",
+    "ကင်ပွန်းစခန်း": "ကင်မွန်းစခန်း",
 }
 
 
@@ -395,6 +406,38 @@ def _voice_text(text: str) -> str:
         text = re.sub(rf"\b{loan}\b", word, text, flags=re.I)
     text = re.sub(r"\bdelta(?=\s*ဒေသ)", "မြစ်ဝကျွန်းပေါ်", text,
                   flags=re.I)
+    # Pilgrimage/travel labels (Kyaiktiyo article infobox + trip
+    # writing): spoken Burmese, voice only. "live" converts only
+    # before လွှင့်, where it is the broadcast loanword, not the verb.
+    for loan, word in [("Kyaiktiyo", "ကျိုက်ထီးရိုး"),
+                       ("Golden Rock", "ရွှေကျောက်တုံး"),
+                       ("pagoda", "စေတီတော်"),
+                       ("Myanmar", "မြန်မာ"),
+                       ("sect", "ဂိုဏ်း"),
+                       ("entrance fee", "ဝင်ကြေး"),
+                       ("camera fee", "ကင်မရာကြေး"),
+                       ("per person", "တစ်ယောက်လျှင်"),
+                       ("round trip", "အသွားအပြန်"),
+                       ("one way", "အသွား"),
+                       ("foreigner", "နိုင်ငံခြားသား"),
+                       ("local", "ဒေသခံ"),
+                       ("gold leaf", "ရွှေလွှာ"),
+                       ("donation box", "အလှူခံပုံး"),
+                       ("cable car", "ကေဘယ်ကား"),
+                       ("pickup truck", "ပစ်ကပ်ကား"),
+                       ("sunrise", "နေထွက်"),
+                       ("sunset", "နေဝင်"),
+                       ("view point", "ရှုမျှော်ခင်းနေရာ"),
+                       ("viewpoint", "ရှုမျှော်ခင်းနေရာ"),
+                       ("check-in", "ချက်အင်"),
+                       ("check in", "ချက်အင်"),
+                       ("booking", "ဘွတ်ကင်"),
+                       ("hotel", "ဟိုတယ်"),
+                       ("season", "ရာသီ"),
+                       ("weekend", "ဝီကန့်"),
+                       ("selfie", "ဆယ်ဖီ")]:
+        text = re.sub(rf"\b{loan}\b", word, text, flags=re.I)
+    text = re.sub(r"\blive(?=\s*လွှင့်)", "လိုက်ဖ်", text, flags=re.I)
     # Promo phrase is a deal, not arithmetic: buy 1 get 1 free.
     text = re.sub(r"\bbuy\s+(\d+)\s+get\s+(\d+)(?:\s+free)?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))

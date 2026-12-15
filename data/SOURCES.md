@@ -77,3 +77,14 @@
   တပိန်မြစ်, ပျှမ်းမျှ, အက်ဒမန်) drove round-16 fixes. Note: the
   article's basin area differs by section (infobox 404,200 km2,
   lead 413,000 km2); the sentence bank keeps only the length.
+- Kyaiktiyo Pagoda sentences/hard words (added 2026-12-15) adapted
+  from Burmese Wikipedia "ကျိုက်ထီးရိုးဘုရား"
+  (https://my.wikipedia.org/wiki/ကျိုက်ထီးရိုးဘုရား), CC BY-SA.
+  Infobox labels (Sect, Myanmar, Kyaiktiyo Pagoda, Golden Rock),
+  elevation ၁,၁၀၀ m (၃,၆၀၉ ft), spire ၁၅ m (၄၉ ft) and the
+  article's own spellings (မျူနယ်စီပယ်, အာနရောဂါ, အဓိဌာန်,
+  ဖူးမျှော်) drove round-17 fixes. Note: the article gives the camp
+  count as both ၂၇ and ၃၇ and the summit height as both ၃,၆၀၉ ft
+  and ၃၆၁၅ ပေ; the sentence bank keeps only the infobox height and
+  no camp count. Legend/history claims are the article's own; the
+  bank keeps only uncontested place/festival facts.

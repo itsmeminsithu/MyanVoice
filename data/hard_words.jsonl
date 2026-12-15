@@ -96,3 +96,9 @@
 {"text": "ချင်းတွင်းမြစ်ဟာ မြစ်လက်တက် ဖြစ်ပါတယ်။", "must_say": "ချင်းတွင်း", "must_not_say": [], "note": "Chindwin tributary, river article"}
 {"text": "ဒုဋ္ဌဝတီမြစ်ဟာ မြစ်ငယ်မြစ်ရဲ့ နာမည်တစ်ခု ဖြစ်ပါတယ်။", "must_say": "ဒုဋ္ဌဝတီ", "must_not_say": [], "note": "Dutthawadi, stacked, river article"}
 {"text": "ဧရာဝတီလင်းပိုင်တွေကို ကာကွယ်ရပါမယ်။", "must_say": "ဧရာဝတီလင်းပိုင်", "must_not_say": [], "note": "Irrawaddy dolphin, river article"}
+{"text": "ဆံတော်ရှင် ကျိုက်ထီးရိုးစေတီတော်ကို ဖူးမြော်ကြပါတယ်။", "must_say": "ဆံတော်ရှင်", "must_not_say": ["ဆံ တော်"], "note": "Santawshin, continuous, Kyaiktiyo article"}
+{"text": "ထေရဝါဒဗုဒ္ဓဘာသာဝင်များ ဖြစ်ပါတယ်။", "must_say": "ထေရဝါဒဗုဒ္ဓဘာသာ", "must_not_say": [], "note": "Theravada Buddhism, stacked, Kyaiktiyo article"}
+{"text": "အဓိဋ္ဌာန်ပြု၍ ဆုတောင်းကြပါတယ်။", "must_say": "အဓိဋ္ဌာန်", "must_not_say": [], "note": "aditthan vow, stacked, Kyaiktiyo article"}
+{"text": "ရွှေသင်္ကန်း ကပ်လှူကြပါတယ်။", "must_say": "ရွှေသင်္ကန်း", "must_not_say": [], "note": "gold leaf offering, kinzi, Kyaiktiyo round"}
+{"text": "ရင်ပြင်တော်ပေါ်က ရှုမျှော်ခင်းဟာ သာယာပါတယ်။", "must_say": "ရှုမျှော်ခင်း", "must_not_say": [], "note": "view/scenery, Kyaiktiyo article"}
+{"text": "ကင်မွန်းစခန်းကနေ တောင်တက်ကား စီးနိုင်ပါတယ်။", "must_say": "ကင်မွန်းစခန်း", "must_not_say": [], "note": "Kinpun base camp, Kyaiktiyo article"}

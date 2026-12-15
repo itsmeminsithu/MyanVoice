@@ -617,6 +617,49 @@ def test_round16_ayeyarwady_units_labels_variants():
     assert normalize("World Cup ကြည့်တယ်").voice == "World Cup ကြည့်တယ်"
 
 
+def test_round17_kyaiktiyo_travel_labels_variants():
+    # Pilgrimage/travel labels spoken in Burmese, voice only.
+    assert normalize("Sect ထေရဝါဒဗုဒ္ဓဘာသာ").voice == \
+        "ဂိုဏ်း ထေရဝါဒဗုဒ္ဓဘာသာ"
+    assert normalize("နိုင်ငံ Myanmar").voice == "နိုင်ငံ မြန်မာ"
+    assert normalize("Kyaiktiyo Pagoda").voice == "ကျိုက်ထီးရိုး စေတီတော်"
+    assert normalize("Golden Rock").voice == "ရွှေကျောက်တုံး"
+    assert normalize("cable car စီးသည်").voice == "ကေဘယ်ကား စီးသည်"
+    assert normalize("sunrise ကြည့်သည်").voice == "နေထွက် ကြည့်သည်"
+    assert normalize("sunset အလှ").voice == "နေဝင် အလှ"
+    assert normalize("view point မှ").voice == "ရှုမျှော်ခင်းနေရာ မှ"
+    assert normalize("one way ၆,၀၀၀ ကျပ်").voice == \
+        "အသွား ခြောက်ထောင် ကျပ်"
+    assert normalize("round trip ၁၂,၀၀၀ ကျပ်").voice == \
+        "အသွားအပြန် တစ်သောင်းနှစ်ထောင် ကျပ်"
+    assert normalize("per person ၅,၀၀၀ ကျပ်").voice == \
+        "တစ်ယောက်လျှင် ငါးထောင် ကျပ်"
+    assert normalize("foreigner ဝင်ကြေး local အခမဲ့").voice == \
+        "နိုင်ငံခြားသား ဝင်ကြေး ဒေသခံ အခမဲ့"
+    assert normalize("entrance fee 10,000 ကျပ်").voice == \
+        "ဝင်ကြေး တစ်သောင်း ကျပ်"
+    assert normalize("ဟိုတယ် check-in နေ့လယ် ၂ နာရီ").voice == \
+        "ဟိုတယ် ချက်အင် နေ့လယ် နှစ် နာရီ"
+    assert normalize("live လွှင့်သည်").voice == "လိုက်ဖ် လွှင့်သည်"
+    # Article/chat spelling variants, voice only.
+    for written, spoken in [("မျူနယ်စီပယ် ကျိုက်ထိုမြို့",
+                             "မြူနီစီပယ် ကျိုက်ထိုမြို့"),
+                            ("အာနရောဂါစွဲကပ်လာသည်",
+                             "အနာရောဂါစွဲကပ်လာသည်"),
+                            ("အဓိဌာန်ပြု၍ ဆုတောင်းသည်",
+                             "အဓိဋ္ဌာန်ပြု၍ ဆုတောင်းသည်"),
+                            ("ဖူးမျှော်ရပုံ", "ဖူးမြော်ရပုံ"),
+                            ("ကင်ပွန်းစခန်း", "ကင်မွန်းစခန်း"),
+                            ("ကျိုက်ထီးယိုး ဘုရား", "ကျိုက်ထီးရိုး ဘုရား")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: bare "live" the verb and the native-ear rules stay.
+    assert normalize("live in Yangon").voice == "live in Yangon"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("ဆံတော်").voice == "ဆံတော်"
+    assert normalize("Gate 12A").voice == "Gate ဆယ့်နှစ် A"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
