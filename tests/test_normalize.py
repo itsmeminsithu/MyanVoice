@@ -573,6 +573,50 @@ def test_round15_food_units_labels_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_round16_ayeyarwady_units_labels_variants():
+    # Discharge/volume units from the Ayeyarwady infobox.
+    assert normalize("၄၅၉,၀၉၁ cu ft/s").voice == \
+        "လေးသိန်းငါးသောင်းကိုးထောင့်ကိုးဆယ့်တစ် ကုဗပေ တစ်စက္ကန့်နှုန်း"
+    assert normalize("10 cu m").voice == "ဆယ် ကုဗမီတာ"
+    assert normalize("5 cu yd").voice == "ငါး ကုဗကိုက်"
+    assert normalize("10 ft/s").voice == "ဆယ် ပေ တစ်စက္ကန့်နှုန်း"
+    assert normalize("9.8 m/s2").voice == \
+        "ကိုးဒသမရှစ် မီတာ စက္ကန့်နှစ်ထပ်နှုန်း"
+    assert normalize("13,000 cubic metres per second").voice == \
+        "တစ်သောင်းသုံးထောင် ကုဗမီတာ တစ်စက္ကန့်နှုန်း"
+    assert normalize("404,200 square kilometres").voice == \
+        "လေးသိန်းလေးထောင့်နှစ်ရာ စတုရန်းကီလိုမီတာ"
+    # Dam/power units.
+    assert normalize("3600 MW ဆည်").voice == \
+        "သုံးထောင့်ခြောက်ရာ မဂ္ဂါဝပ် ဆည်"
+    assert normalize("50 kW").voice == "ငါးဆယ် ကီလိုဝပ်"
+    assert normalize("2 GW").voice == "နှစ် ဂစ်ဂါဝပ်"
+    # Geography labels/names, voice only; Delta the airline is safe.
+    n = normalize("Secondary source မေခမြစ်")
+    assert n.screen == "Secondary source မေခမြစ်"
+    assert n.voice == "ဒုတိယရင်းမြစ် မေခမြစ်"
+    assert normalize("အင်္ဂလိပ်: Ayeyarwady သို့မဟုတ် Irrawaddy").voice == \
+        "အင်္ဂလိပ်၊ ဧရာဝတီ သို့မဟုတ် အီရာဝဒီ"
+    assert normalize("delta ဒေသ").voice == "မြစ်ဝကျွန်းပေါ် ဒေသ"
+    assert normalize("Delta လေကြောင်း").voice == "Delta လေကြောင်း"
+    assert normalize("upstream မှာ နေတယ်").voice == \
+        "မြစ်အထက်ပိုင်း မှာ နေတယ်"
+    # River spelling variants, voice only (screen keeps the writing).
+    for written, spoken in [("မေခနှင့် မေလိခ", "မေခနှင့် မလိခ"),
+                            ("တာပိန်မြစ် စီးဝင်တယ်", "တပိန်မြစ် စီးဝင်တယ်"),
+                            ("ပျှမ်းမျှ ကိုက်", "ပျမ်းမျှ ကိုက်"),
+                            ("အက်ဒမန်ပင်လယ်", "အန်ဒမန်ပင်လယ်"),
+                            ("ပခုကူ မြို့", "ပခုက္ကူ မြို့"),
+                            ("ဟင်သတ မြို့", "ဟင်္သာတ မြို့"),
+                            ("ဧရာဝဒီ မြစ်", "ဧရာဝတီ မြစ်")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards.
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Gate 12A").voice == "Gate ဆယ့်နှစ် A"
+    assert normalize("World Cup ကြည့်တယ်").voice == "World Cup ကြည့်တယ်"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

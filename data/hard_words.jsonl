@@ -90,3 +90,9 @@
 {"text": "ဟင်္သာတမြို့မှာ မုန့်ဟင်းခါး နာမည်ကြီးပါတယ်။", "must_say": "ဟင်္သာတ", "must_not_say": [], "note": "Hinthada, kinzi, food article"}
 {"text": "ကတ်ကြေးကိုက်ဟာ မြိတ်မြို့ရဲ့ အစားအစာ ဖြစ်ပါတယ်။", "must_say": "ကတ်ကြေးကိုက်", "must_not_say": [], "note": "Myeik kat kyi kaik, food article"}
 {"text": "သင်္ဘောသီးသုပ် စားရတာ ကြိုက်ပါတယ်။", "must_say": "သင်္ဘောသီး", "must_not_say": [], "note": "papaya salad, kinzi, food article"}
+{"text": "ဧရာဝတီမြစ်ဟာ အရှည်ဆုံးမြစ် ဖြစ်ပါတယ်။", "must_say": "ဧရာဝတီ", "must_not_say": ["ဧရာဝဒီ"], "note": "Ayeyarwady river, river article"}
+{"text": "မြစ်ဆုံမှာ မြစ်နှစ်သွယ် ပေါင်းဆုံပါတယ်။", "must_say": "မြစ်ဆုံ", "must_not_say": [], "note": "confluence, river article"}
+{"text": "မလိခမြစ်နဲ့ မေခမြစ် ပေါင်းဆုံပါတယ်။", "must_say": "မလိခ", "must_not_say": ["မေလိခ"], "note": "Malikha, river article"}
+{"text": "ချင်းတွင်းမြစ်ဟာ မြစ်လက်တက် ဖြစ်ပါတယ်။", "must_say": "ချင်းတွင်း", "must_not_say": [], "note": "Chindwin tributary, river article"}
+{"text": "ဒုဋ္ဌဝတီမြစ်ဟာ မြစ်ငယ်မြစ်ရဲ့ နာမည်တစ်ခု ဖြစ်ပါတယ်။", "must_say": "ဒုဋ္ဌဝတီ", "must_not_say": [], "note": "Dutthawadi, stacked, river article"}
+{"text": "ဧရာဝတီလင်းပိုင်တွေကို ကာကွယ်ရပါမယ်။", "must_say": "ဧရာဝတီလင်းပိုင်", "must_not_say": [], "note": "Irrawaddy dolphin, river article"}

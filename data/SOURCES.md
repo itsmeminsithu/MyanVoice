@@ -68,3 +68,12 @@
   drove round-15 fixes. Note: the article is mostly a dish list;
   the sentence bank keeps only the uncontested regional-variation
   facts from its lead.
+- Ayeyarwady River sentences/hard words (added 2026-12-15) adapted
+  from Burmese Wikipedia "ဧရာဝတီမြစ်"
+  (https://my.wikipedia.org/wiki/ဧရာဝတီမြစ်), CC BY-SA. Infobox
+  discharge units (m3/s, cu ft/s), English labels (Secondary
+  source, River basin), Ayeyarwady/Irrawaddy names and the
+  article's own spellings (မေလိခ beside မလိခ, တာပိန်မြစ် beside
+  တပိန်မြစ်, ပျှမ်းမျှ, အက်ဒမန်) drove round-16 fixes. Note: the
+  article's basin area differs by section (infobox 404,200 km2,
+  lead 413,000 km2); the sentence bank keeps only the length.

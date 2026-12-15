@@ -177,6 +177,17 @@ SPELLING_VARIANTS: dict[str, str] = {
     "တိုဟူး": "တို့ဖူး",
     "တို့ဟူး": "တို့ဖူး",
     "မုန့်": "မုန့်",
+    # Ayeyarwady article's own spellings (round 16): မေလိခ beside
+    # မလိခ, တာပိန်မြစ် beside infobox တပိန်မြစ်, ပျှမ်းမျှ typo,
+    # အက်ဒမန် for အန်ဒမန်; chat drops the stack in ပခုက္ကူ and the
+    # kinzi in ဟင်္သာတ, and writes ဧရာဝဒီ for ဧရာဝတီ.
+    "မေလိခ": "မလိခ",
+    "တာပိန်": "တပိန်",
+    "ပျှမ်းမျှ": "ပျမ်းမျှ",
+    "အက်ဒမန်": "အန်ဒမန်",
+    "ဧရာဝဒီ": "ဧရာဝတီ",
+    "ပခုကူ": "ပခုက္ကူ",
+    "ဟင်သတ": "ဟင်္သာတ",
 }
 
 
@@ -366,6 +377,24 @@ def _voice_text(text: str) -> str:
                        ("microwave", "မိုက်ခရိုဝေ့ဖ်"),
                        ("instant noodles", "အင်စတန့် ခေါက်ဆွဲ")]:
         text = re.sub(rf"\b{loan}\b", word, text, flags=re.I)
+    # Geography labels/names (Ayeyarwady article infobox + lead):
+    # spoken Burmese, voice only. "delta" alone can be a brand or a
+    # Greek letter, so it converts only as river delta / delta ဒေသ.
+    for loan, word in [("Ayeyarwady", "ဧရာဝတီ"),
+                       ("Irrawaddy", "အီရာဝဒီ"),
+                       ("river basin", "မြစ်ဝှမ်း"),
+                       ("secondary source", "ဒုတိယရင်းမြစ်"),
+                       ("tributaries", "မြစ်လက်တက်များ"),
+                       ("tributary", "မြစ်လက်တက်"),
+                       ("confluence", "မြစ်ဆုံ"),
+                       ("upstream", "မြစ်အထက်ပိုင်း"),
+                       ("downstream", "မြစ်အောက်ပိုင်း"),
+                       ("river delta", "မြစ်ဝကျွန်းပေါ်"),
+                       ("latitude", "လတ္တီတွဒ်"),
+                       ("longitude", "လောင်ဂျီတွဒ်")]:
+        text = re.sub(rf"\b{loan}\b", word, text, flags=re.I)
+    text = re.sub(r"\bdelta(?=\s*ဒေသ)", "မြစ်ဝကျွန်းပေါ်", text,
+                  flags=re.I)
     # Promo phrase is a deal, not arithmetic: buy 1 get 1 free.
     text = re.sub(r"\bbuy\s+(\d+)\s+get\s+(\d+)(?:\s+free)?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
@@ -1096,8 +1125,16 @@ def _voice_text(text: str) -> str:
     for unit, word in [("mg/dL", "မီလီဂရမ် တစ်ဒက်ဆီလီတာလျှင်"),
                        ("mmol/L", "မီလီမိုလ် တစ်လီတာလျှင်"),
                        ("km/h", "ကီလိုမီတာ တစ်နာရီနှုန်း"),
+                       ("cu ft/s", "ကုဗပေ တစ်စက္ကန့်နှုန်း"),
+                       ("ft3/s", "ကုဗပေ တစ်စက္ကန့်နှုန်း"),
                        ("m3/s", "ကုဗမီတာ တစ်စက္ကန့်နှုန်း"),
+                       ("m/s2", "မီတာ စက္ကန့်နှစ်ထပ်နှုန်း"),
+                       ("m/s²", "မီတာ စက္ကန့်နှစ်ထပ်နှုန်း"),
+                       ("ft/s", "ပေ တစ်စက္ကန့်နှုန်း"),
                        ("m/s", "မီတာ တစ်စက္ကန့်နှုန်း"),
+                       ("cu ft", "ကုဗပေ"), ("cu m", "ကုဗမီတာ"),
+                       ("cu yd", "ကုဗကိုက်"), ("m3", "ကုဗမီတာ"),
+                       ("m³", "ကုဗမီတာ"), ("ft3", "ကုဗပေ"),
                        ("km2", "စတုရန်းကီလိုမီတာ"), ("km²", "စတုရန်းကီလိုမီတာ"),
                        ("m2", "စတုရန်းမီတာ"), ("m²", "စတုရန်းမီတာ"),
                        ("sq mi", "စတုရန်းမိုင်"), ("sq km", "စတုရန်းကီလိုမီတာ"),
@@ -1145,7 +1182,9 @@ def _voice_text(text: str) -> str:
     # Tech/social units anchored to a digit or Burmese number word:
     # 3.2GHz, 5000mAh, 60 fps, 15 knots, 5 nautical miles, 80% RH,
     # 5 stars, 5 pcs, 50% off, 4K, 1080p, 1.2K / 3.4M counts.
-    for unit, word in [("GHz", "ဂစ်ဂါဟတ်ဇ်"), ("MHz", "မဂ္ဂါဟတ်ဇ်"),
+    for unit, word in [("GW", "ဂစ်ဂါဝပ်"), ("MW", "မဂ္ဂါဝပ်"),
+                       ("kW", "ကီလိုဝပ်"),
+                       ("GHz", "ဂစ်ဂါဟတ်ဇ်"), ("MHz", "မဂ္ဂါဟတ်ဇ်"),
                        ("kHz", "ကီလိုဟတ်ဇ်"), ("mAh", "မီလီအမ်ပီယာနာရီ"),
                        ("fps", "ဖရိမ် တစ်စက္ကန့်နှုန်း"),
                        ("knots", "နော့"), ("knot", "နော့"),
@@ -1174,7 +1213,20 @@ def _voice_text(text: str) -> str:
                   text, flags=re.I)
     # English unit words (Inle infobox: 2,900 feet, 12,000 hectares).
     # Anchored to a digit/Burmese word so prose "foot" is never eaten.
-    for unit, word in [("feet", "ပေ"), ("foot", "ပေ"), ("inches", "လက်မ"),
+    for unit, word in [("cubic metres per second",
+                        "ကုဗမီတာ တစ်စက္ကန့်နှုန်း"),
+                       ("cubic meters per second",
+                        "ကုဗမီတာ တစ်စက္ကန့်နှုန်း"),
+                       ("cubic metres", "ကုဗမီတာ"),
+                       ("cubic meters", "ကုဗမီတာ"),
+                       ("cubic feet", "ကုဗပေ"),
+                       ("square kilometres", "စတုရန်းကီလိုမီတာ"),
+                       ("square kilometers", "စတုရန်းကီလိုမီတာ"),
+                       ("square metres", "စတုရန်းမီတာ"),
+                       ("square meters", "စတုရန်းမီတာ"),
+                       ("square miles", "စတုရန်းမိုင်"),
+                       ("square feet", "စတုရန်းပေ"),
+                       ("feet", "ပေ"), ("foot", "ပေ"), ("inches", "လက်မ"),
                        ("inch", "လက်မ"), ("hectares", "ဟက်တာ"),
                        ("hectare", "ဟက်တာ"), ("acres", "ဧက"), ("acre", "ဧက"),
                        ("litres", "လီတာ"), ("liters", "လီတာ"),
