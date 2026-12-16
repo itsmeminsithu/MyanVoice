@@ -88,3 +88,24 @@
   and ၃၆၁၅ ပေ; the sentence bank keeps only the infobox height and
   no camp count. Legend/history claims are the article's own; the
   bank keeps only uncontested place/festival facts.
+- Thanaka sentences/hard words (added 2026-12-16) adapted from Burmese
+  Wikipedia "သနပ်ခါး"
+  (https://my.wikipedia.org/wiki/%E1%80%9E%E1%80%94%E1%80%95%E1%80%BA%E1%80%81%E1%80%AB%E1%80%B8),
+  CC BY-SA. UNESCO inscription 2026-12-02 cross-checked against the
+  UNESCO ICH element page (Practice of Thanakha culture in Myanmar,
+  02377) and GNLM reporting. Scientific names (Hesperethusa
+  crenulata, Naringi crenulata, Rutaceae), the Representative List
+  phrase and cosmetics pack labels (SPF/PA+++, batch no, net wt)
+  drove round-18 fixes. Note: the article's citation list carries a
+  stale decision code (16.COM) beside the 21st-session inscription;
+  the sentence bank keeps only the inscription date itself.
+- Laphet sentences/hard words (added 2026-12-16) adapted from Burmese
+  Wikipedia "လက်ဖက်သုပ်"
+  (https://my.wikipedia.org/wiki/%E1%80%9C%E1%80%80%E1%80%BA%E1%80%96%E1%80%80%E1%80%BA%E1%80%9E%E1%80%AF%E1%80%95%E1%80%BA),
+  CC BY-SA, plus the proverb အသီးမှာ သရက် အသားမှာ ဝက်
+  အရွက်မှာ လက်ဖက် from Burmese Wikipedia national-symbols article.
+  Infobox Laphet, Antioxidants/Polyphenols/Caffeine parentheses and
+  the article's own spellings (စရင်, အပါးလွှာဆုံး, စတိုင်လ်)
+  drove round-19 fixes. Note: the article's Bagan-era and court
+  history claims are its own framing; the sentence bank keeps the
+  လက်ဖက်စား အမှုကျေ saying and uncontested dish facts only.

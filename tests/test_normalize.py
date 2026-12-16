@@ -660,6 +660,95 @@ def test_round17_kyaiktiyo_travel_labels_variants():
     assert normalize("Gate 12A").voice == "Gate ဆယ့်နှစ် A"
 
 
+
+def test_round18_thanaka_cosmetics_labels_variants():
+    # Heritage phrases / scientific names spoken in Burmese, voice only.
+    n = normalize("Practice of Thanakha culture in Myanmar")
+    assert n.screen == "Practice of Thanakha culture in Myanmar"
+    assert n.voice == "မြန်မာ့သနပ်ခါး ယဉ်ကျေးမှုဓလေ့"
+    assert normalize("အင်္ဂလိပ်: Thanaka").voice == "အင်္ဂလိပ်၊ သနပ်ခါး"
+    assert normalize("Hesperethusa crenulata").voice == \
+        "ဟက်စ်ပီရူသူဆာ ခရီနူလာတာ"
+    assert normalize("Rutaceae မျိုးရင်း").voice == "ရူတေးစီအီး မျိုးရင်း"
+    assert normalize("Synonym: Naringi crenulata").voice == \
+        "အခြားအမည်၊ နာရင်ဂီ ခရီနူလာတာ"
+    assert normalize("UV absorption").voice == \
+        "ခရမ်းလွန်ရောင်ခြည် စုပ်ယူမှု"
+    assert normalize("coumarin နှင့် marmesin").voice == \
+        "ကူမာရင် နှင့် မာမီဆင်"
+    # Cosmetics pack labels / skincare loanwords.
+    assert normalize("SPF 50 PA+++").voice == \
+        "အက်စ်ပီအက်ဖ် ငါးဆယ် ပီအေ အပေါင်း အပေါင်း အပေါင်း"
+    assert normalize("sunscreen လိမ်းပါ").voice == \
+        "နေရောင်ကာခရင်မ် လိမ်းပါ"
+    assert normalize("oily skin အတွက် serum").voice == \
+        "အဆီပြန်အသားအရေ အတွက် စီရမ်"
+    assert normalize("expiry date 2027-01-01").voice == \
+        "သက်တမ်းကုန်ရက် နှစ်ထောင့်နှစ်ဆယ့်ခုနစ် ခုနှစ် ဇန်နဝါရီ တစ် ရက်"
+    assert normalize("batch no 12345").voice == \
+        "အသုတ်နံပါတ် တစ် နှစ် သုံး လေး ငါး"
+    assert normalize("net wt. 100 g").voice == \
+        "အသားတင်အလေးချိန် တစ်ရာ ဂရမ်"
+    assert normalize("for external use only").voice == \
+        "အပြင်ပိုင်းအသုံးပြုရန်သာ"
+    assert normalize("made in Myanmar").voice == \
+        "မြန်မာနိုင်ငံတွင် ထုတ်လုပ်သည်"
+    assert normalize("use within 12 months").voice == \
+        "ဆယ့်နှစ် လအတွင်း သုံးပါ"
+    # Chat spelling variants, voice only.
+    for written, spoken in [("သနခါး လိမ်းသည်", "သနပ်ခါး လိမ်းသည်"),
+                            ("သနတ်ခါး တုံး", "သနပ်ခါး တုံး"),
+                            ("ကျောက်ပျင် ပေါ်မှာ", "ကျောက်ပျဉ် ပေါ်မှာ"),
+                            ("နံသာ သွေးသည်", "နံ့သာ သွေးသည်"),
+                            ("ရှင်မဒေါင် သနပ်ခါး",
+                             "ရှင်မတောင် သနပ်ခါး")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: native-ear rules and the million reading stay.
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("ဆံတော်").voice == "ဆံတော်"
+    assert normalize("Gate 12A").voice == "Gate ဆယ့်နှစ် A"
+    assert normalize("12M").voice == "ဆယ့်နှစ် သန်း"
+
+
+def test_round19_laphet_tea_nutrition_variants():
+    n = normalize("Laphet Thoke")
+    assert n.screen == "Laphet Thoke" and n.voice == "လက်ဖက်သုပ်"
+    assert normalize("အင်္ဂလိပ်: Laphet").voice == "အင်္ဂလိပ်၊ လက်ဖက်"
+    assert normalize("fermented tea leaves").voice == \
+        "အချဉ်ဖောက်ထားသော လက်ဖက်ရွက်"
+    assert normalize("Camellia sinensis").voice == \
+        "ကမ်မီးလီးယား စီနင်ဆစ်"
+    assert normalize("Antioxidants နှင့် Polyphenols").voice == \
+        "ဓာတ်တိုးဆန့်ကျင်ပစ္စည်းများ နှင့် ပိုလီဖီနောများ"
+    assert normalize("Caffeine 50 mg").voice == "ကာဖိန်း ငါးဆယ် မီလီဂရမ်"
+    assert normalize("green tea").voice == "လက်ဖက်စိမ်း"
+    assert normalize("tea shop menu").voice == "လက်ဖက်ရည်ဆိုင် မီနူး"
+    assert normalize("extra spicy, no chilli").voice == \
+        "အစပ်ပို၊ ငရုတ်သီးမပါ"
+    assert normalize("50% less sugar").voice == \
+        "ငါးဆယ် ရာခိုင်နှုန်း သကြားလျှော့"
+    assert normalize("protein 10 g").voice == "ပရိုတင်း ဆယ် ဂရမ်"
+    assert normalize("fat 12g").voice == "အဆီဓာတ် ဆယ့်နှစ် ဂရမ်"
+    assert normalize("vitamin B1").voice == "ဗီတာမင် ဘီ တစ်"
+    assert normalize("EGCG").voice == "အီးဂျီစီဂျီ"
+    for written, spoken in [("လဖက်သုပ်", "လက်ဖက်သုပ်"),
+                            ("လက်ဖက်သုတ်", "လက်ဖက်သုပ်"),
+                            ("ရှုးရှဲ သုပ်", "ရှူးရှဲ သုပ်"),
+                            ("စရင်အငြင်းပွားမှု", "စာရင်းအငြင်းပွားမှု"),
+                            ("အပါးလွှာဆုံး", "အပါးလွှားဆုံး"),
+                            ("အညာစတိုင်လ်", "အညာစတိုင်")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: bare ambiguous words and native-ear rules stay.
+    assert normalize("tea").voice == "tea"
+    assert normalize("fat cat").voice == "fat cat"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("ဆံတော်").voice == "ဆံတော်"
+    assert normalize("Gate 12A").voice == "Gate ဆယ့်နှစ် A"
+    assert normalize("12M").voice == "ဆယ့်နှစ် သန်း"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

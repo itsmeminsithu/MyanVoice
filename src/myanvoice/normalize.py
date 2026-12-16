@@ -199,6 +199,25 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ဖူးမြှော်": "ဖူးမြော်",
     "ကျိုက်ထီးယိုး": "ကျိုက်ထီးရိုး",
     "ကင်ပွန်းစခန်း": "ကင်မွန်းစခန်း",
+    # Thanaka chat spellings (round 18): dropped/wrong coda in
+    # သနပ်ခါး, ကျောက်ပျဉ် written with a plain nasal, နံ့သာ
+    # without its dot, ရှင်မတောင် voiced in fast typing.
+    "သနခါး": "သနပ်ခါး",
+    "သနတ်ခါး": "သနပ်ခါး",
+    "ကျောက်ပျင်": "ကျောက်ပျဉ်",
+    "နံသာ": "နံ့သာ",
+    "ရှင်မဒေါင်": "ရှင်မတောင်",
+    # Laphet article's own spellings (round 19): စရင် for စာရင်း,
+    # အပါးလွှာ for အပါးလွှား, စတိုင်လ် with a stray coda; chat
+    # drops/swaps the coda in လက်ဖက် and writes သုတ် for သုပ်,
+    # ရှုးရှဲ for ရှူးရှဲ.
+    "စရင်အငြင်းပွား": "စာရင်းအငြင်းပွား",
+    "အပါးလွှာဆုံး": "အပါးလွှားဆုံး",
+    "စတိုင်လ်": "စတိုင်",
+    "လဖက်သုပ်": "လက်ဖက်သုပ်",
+    "လက်ဖတ်သုပ်": "လက်ဖက်သုပ်",
+    "လက်ဖက်သုတ်": "လက်ဖက်သုပ်",
+    "ရှုးရှဲ": "ရှူးရှဲ",
 }
 
 
@@ -406,6 +425,114 @@ def _voice_text(text: str) -> str:
         text = re.sub(rf"\b{loan}\b", word, text, flags=re.I)
     text = re.sub(r"\bdelta(?=\s*ဒေသ)", "မြစ်ဝကျွန်းပေါ်", text,
                   flags=re.I)
+    # Thanaka / cosmetics labels (round 18, သနပ်ခါး article):
+    # heritage-list phrases, scientific names and pack labels spoken
+    # in Burmese, voice only. Long phrases first so the single-word
+    # Thanaka rule cannot eat them piecemeal.
+    for loan, word in [
+            ("Practice of Thanakha culture in Myanmar",
+             "မြန်မာ့သနပ်ခါး ယဉ်ကျေးမှုဓလေ့"),
+            ("Representative List of the Intangible Cultural "
+             "Heritage of Humanity",
+             "လူသားမျိုးနွယ်၏ ဒြပ်မဲ့ယဉ်ကျေးမှုအမွေအနှစ် "
+             "ကိုယ်စားပြုစာရင်း"),
+            ("Intangible Cultural Heritage",
+             "ဒြပ်မဲ့ယဉ်ကျေးမှုအမွေအနှစ်"),
+            ("Hesperethusa crenulata", "ဟက်စ်ပီရူသူဆာ ခရီနူလာတာ"),
+            ("Naringi crenulata", "နာရင်ဂီ ခရီနူလာတာ"),
+            ("Limonia acidissima", "လီမိုနီယာ အက်ဆစ်ဒီဆီမာ"),
+            ("UV absorption", "ခရမ်းလွန်ရောင်ခြည် စုပ်ယူမှု"),
+            ("for external use only", "အပြင်ပိုင်းအသုံးပြုရန်သာ"),
+            ("keep out of reach of children",
+             "ကလေးများ လက်လှမ်းမမီသောနေရာတွင် ထားပါ"),
+            ("made in Myanmar", "မြန်မာနိုင်ငံတွင် ထုတ်လုပ်သည်"),
+            ("expiry date", "သက်တမ်းကုန်ရက်"),
+            ("best before", "သက်တမ်းကုန်ရက်"),
+            ("combination skin", "ပေါင်းစပ်အသားအရေ"),
+            ("sensitive skin", "ထိခိုက်လွယ်အသားအရေ"),
+            ("oily skin", "အဆီပြန်အသားအရေ"),
+            ("dry skin", "ခြောက်သွေ့အသားအရေ"),
+            ("skin type", "အသားအရေအမျိုးအစား"),
+            ("Thanakha", "သနပ်ခါး"), ("Thanaka", "သနပ်ခါး"),
+            ("Rutaceae", "ရူတေးစီအီး"), ("Synonym", "အခြားအမည်"),
+            ("coumarin", "ကူမာရင်"), ("marmesin", "မာမီဆင်"),
+            ("antioxidant", "ဓာတ်တိုးဆန့်ကျင်"),
+            ("sunscreen", "နေရောင်ကာခရင်မ်"),
+            ("moisturizer", "အစိုဓာတ်ထိန်းခရင်မ်"),
+            ("moisturiser", "အစိုဓာတ်ထိန်းခရင်မ်"),
+            ("serum", "စီရမ်"), ("toner", "တိုနာ"),
+            ("cleanser", "မျက်နှာသစ်ဆေး"), ("acne", "ဝက်ခြံ"),
+            ("ingredients", "ပါဝင်ပစ္စည်းများ")]:
+        text = re.sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    text = re.sub(r"\bnet\s+wt\.?(?=\s*\d)", "အသားတင်အလေးချိန်", text,
+                  flags=re.I)
+    # SPF / PA+++ pack grades: the plus signs are spoken, never glyphs.
+    text = re.sub(r"\bSPF\b", "အက်စ်ပီအက်ဖ်", text)
+    text = re.sub(r"\bPA(\+{1,4})",
+                  lambda m: "ပီအေ" + " အပေါင်း" * len(m.group(1)), text)
+    # Batch number is a label, digit by digit, never a quantity.
+    text = re.sub(r"\bbatch\s+no\.?\s*(\d+)\b",
+                  lambda m: ("အသုတ်နံပါတ် " + " ".join(
+                      _DIGIT_WORDS[int(d)] for d in m.group(1))),
+                  text, flags=re.I)
+    # Use-within period on a pack: use within 12 months.
+    text = re.sub(r"\buse within\s+(\d+)\s+months?\b",
+                  lambda m: (number_to_burmese(int(m.group(1)))
+                             + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Laphet / tea-shop / nutrition labels (round 19, လက်ဖက်သုပ်
+    # article): dish names, scientific names, tea types and menu /
+    # nutrition words spoken in Burmese, voice only. Long phrases
+    # first so "tea" cannot eat them piecemeal; bare "tea"/"sugar"/
+    # "ice" stay Latin (too ambiguous alone), compounds convert.
+    for loan, word in [
+            ("Laphet Thoke", "လက်ဖက်သုပ်"),
+            ("lahpet thoke", "လက်ဖက်သုပ်"),
+            ("fermented tea leaves", "အချဉ်ဖောက်ထားသော လက်ဖက်ရွက်"),
+            ("pickled tea", "လက်ဖက်စို"),
+            ("tea leaf salad", "လက်ဖက်သုပ်"),
+            ("Camellia sinensis", "ကမ်မီးလီးယား စီနင်ဆစ်"),
+            ("Camellia assamica", "ကမ်မီးလီးယား အက်ဆာမီကာ"),
+            ("epigallocatechin gallate", "အက်ပီဂယ်လိုကာတီချင် ဂဲလိတ်"),
+            ("lactic acid bacteria", "လက်တစ်အက်ဆစ် ဘက်တီးရီးယား"),
+            ("pantothenic acid", "ပန်တိုသင်းနစ် အက်ဆစ်"),
+            ("green tea", "လက်ဖက်စိမ်း"),
+            ("black tea", "လက်ဖက်ရည်အချိုခြောက်"),
+            ("oolong tea", "ဝူလုံ လက်ဖက်ရည်"),
+            ("bubble tea", "ဘာဘယ်တီး"),
+            ("milk tea", "နို့လက်ဖက်ရည်"),
+            ("iced tea", "ရေခဲလက်ဖက်ရည်"),
+            ("sweet tea", "လက်ဖက်ရည်ချို"),
+            ("plain tea", "ရေနွေးကြမ်း"),
+            ("tea shop", "လက်ဖက်ရည်ဆိုင်"),
+            ("less sugar", "သကြားလျှော့"),
+            ("no sugar", "သကြားမပါ"),
+            ("extra spicy", "အစပ်ပို"),
+            ("less spicy", "အစပ်လျှော့"),
+            ("no chilli", "ငရုတ်သီးမပါ"),
+            ("no chili", "ငရုတ်သီးမပါ"),
+            ("take away", "ပါဆယ်"),
+            ("dine in", "ဆိုင်ထိုင်"),
+            ("Laphet", "လက်ဖက်"), ("lahpet", "လက်ဖက်"),
+            ("antioxidants", "ဓာတ်တိုးဆန့်ကျင်ပစ္စည်းများ"),
+            ("polyphenols", "ပိုလီဖီနောများ"),
+            ("caffeine", "ကာဖိန်း"), ("tannins", "တန်နင်များ"),
+            ("Lactobacillus", "လက်တိုဘာစီလပ်"),
+            ("teahouse", "လက်ဖက်ရည်ဆိုင်"),
+            ("menu", "မီနူး"), ("coffee", "ကော်ဖီ"),
+            ("calories", "ကယ်လိုရီ"), ("protein", "ပရိုတင်း"),
+            ("sodium", "ဆိုဒီယမ်"), ("fibre", "အမျှင်ဓာတ်"),
+            ("fiber", "အမျှင်ဓာတ်"), ("cholesterol", "ကိုလက်စထရော"),
+            ("carbohydrate", "ကာဗိုဟိုက်ဒရိတ်"),
+            ("potassium", "ပိုတက်စီယမ်"),
+            ("magnesium", "မဂ္ဂနီစီယမ်"),
+            ("manganese", "မင်္ဂနီးစ်"),
+            ("riboflavin", "ရိုင်ဘိုဖလာဗင်"),
+            ("niacin", "နိုင်ယာစင်"),
+            ("vitamin", "ဗီတာမင်")]:
+        text = re.sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    text = re.sub(r"\bEGCG\b", "အီးဂျီစီဂျီ", text)
+    # Fat on a nutrition label (fat 12g) only, never the adjective.
+    text = re.sub(r"\bfat(?=\s*\d)", "အဆီဓာတ်", text, flags=re.I)
     # Pilgrimage/travel labels (Kyaiktiyo article infobox + trip
     # writing): spoken Burmese, voice only. "live" converts only
     # before လွှင့်, where it is the broadcast loanword, not the verb.

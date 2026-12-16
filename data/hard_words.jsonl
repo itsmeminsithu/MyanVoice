@@ -102,3 +102,15 @@
 {"text": "ရွှေသင်္ကန်း ကပ်လှူကြပါတယ်။", "must_say": "ရွှေသင်္ကန်း", "must_not_say": [], "note": "gold leaf offering, kinzi, Kyaiktiyo round"}
 {"text": "ရင်ပြင်တော်ပေါ်က ရှုမျှော်ခင်းဟာ သာယာပါတယ်။", "must_say": "ရှုမျှော်ခင်း", "must_not_say": [], "note": "view/scenery, Kyaiktiyo article"}
 {"text": "ကင်မွန်းစခန်းကနေ တောင်တက်ကား စီးနိုင်ပါတယ်။", "must_say": "ကင်မွန်းစခန်း", "must_not_say": [], "note": "Kinpun base camp, Kyaiktiyo article"}
+{"text": "သနပ်ခါးကို မျက်နှာပေါ်မှာ လိမ်းကြပါတယ်။", "must_say": "သနပ်ခါး", "must_not_say": ["သနခါး", "သနတ်ခါး"], "note": "thanaka, Thanaka article"}
+{"text": "ကျောက်ပျဉ်ပေါ်မှာ သနပ်ခါး သွေးပါတယ်။", "must_say": "ကျောက်ပျဉ်", "must_not_say": ["ကျောက်ပျင်"], "note": "kyaukpyin grinding slab, Thanaka article"}
+{"text": "ပါးကွက်ကြား လိမ်းထားပါတယ်။", "must_say": "ပါးကွက်ကြား", "must_not_say": [], "note": "thanaka cheek pattern, Thanaka article"}
+{"text": "ရှင်မတောင်သနပ်ခါးဟာ နာမည်ကြီး ဖြစ်ပါတယ်။", "must_say": "ရှင်မတောင်", "must_not_say": ["ရှင်မဒေါင်"], "note": "Shinmadaung thanaka, Thanaka article"}
+{"text": "ဒြပ်မဲ့ယဉ်ကျေးမှုအမွေအနှစ် ဖြစ်ပါတယ်။", "must_say": "ဒြပ်မဲ့ယဉ်ကျေးမှု", "must_not_say": [], "note": "intangible cultural heritage, Thanaka article"}
+{"text": "ရုက္ခဗေဒအမည်ကို ဖော်ပြထားပါတယ်။", "must_say": "ရုက္ခဗေဒ", "must_not_say": [], "note": "botany, stacked, Thanaka article"}
+{"text": "လက်ဖက်သုပ်ကို စားကြပါတယ်။", "must_say": "လက်ဖက်သုပ်", "must_not_say": ["လဖက်သုပ်", "လက်ဖက်သုတ်"], "note": "laphet thoke, Laphet article"}
+{"text": "ရှူးရှဲသုပ်ဟာ အစပ်ပြင်းပါတယ်။", "must_say": "ရှူးရှဲ", "must_not_say": ["ရှုးရှဲ"], "note": "extra-spicy style, Laphet article"}
+{"text": "ကြက်ခြေနီသုပ် တစ်ပွဲ ပေးပါ။", "must_say": "ကြက်ခြေနီ", "must_not_say": [], "note": "brand style name, Laphet article"}
+{"text": "အချဉ်ဖောက်နှပ်ထားသော လက်ဖက်ရွက် ဖြစ်ပါတယ်။", "must_say": "အချဉ်ဖောက်နှပ်", "must_not_say": [], "note": "fermented, stacked, Laphet article"}
+{"text": "ပိုလီဖီနောများ ကြွယ်ဝစွာ ပါဝင်ပါတယ်။", "must_say": "ပိုလီဖီနော", "must_not_say": [], "note": "polyphenols, Laphet article"}
+{"text": "မင်္ဂလာဆောင်မှာ လက်ဖက်အုပ်ဖြင့် ဧည့်ခံပါတယ်။", "must_say": "မင်္ဂလာ", "must_not_say": [], "note": "kinzi, Laphet article"}
