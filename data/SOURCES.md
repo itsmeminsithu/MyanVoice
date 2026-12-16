@@ -109,3 +109,13 @@
   drove round-19 fixes. Note: the article's Bagan-era and court
   history claims are its own framing; the sentence bank keeps the
   လက်ဖက်စား အမှုကျေ saying and uncontested dish facts only.
+- Mogok sentences/hard words (added 2026-12-16) adapted from Burmese
+  Wikipedia "မိုးကုတ်မြို့"
+  (https://my.wikipedia.org/wiki/မိုးကုတ်မြို့), CC BY-SA, plus
+  ခိုသွေးရောင် from "မြန်မာ့ရှားပါးပတ္တမြားကြီးများ". Infobox
+  Demographics / UTC+6.30 dotted offset and the article's own
+  spellings (မျက်စေ့, တပေါင်) drove round-20 fixes. Note: the
+  article gives the district as both သပိတ်ကျင်း (infobox) and
+  ပြင်ဦးလွင် (lead), and elevation/distance figures differ between
+  sections; the sentence bank keeps only uncontested facts and the
+  founding tradition is kept as a saying (ဆိုကြပါတယ်), not fact.

@@ -114,3 +114,9 @@
 {"text": "အချဉ်ဖောက်နှပ်ထားသော လက်ဖက်ရွက် ဖြစ်ပါတယ်။", "must_say": "အချဉ်ဖောက်နှပ်", "must_not_say": [], "note": "fermented, stacked, Laphet article"}
 {"text": "ပိုလီဖီနောများ ကြွယ်ဝစွာ ပါဝင်ပါတယ်။", "must_say": "ပိုလီဖီနော", "must_not_say": [], "note": "polyphenols, Laphet article"}
 {"text": "မင်္ဂလာဆောင်မှာ လက်ဖက်အုပ်ဖြင့် ဧည့်ခံပါတယ်။", "must_say": "မင်္ဂလာ", "must_not_say": [], "note": "kinzi, Laphet article"}
+{"text": "ပတ္တမြားဟာ နီမြန်းတဲ့ ကျောက်မျက် ဖြစ်ပါတယ်။", "must_say": "ပတ္တမြား", "must_not_say": ["ပတ်တမြား", "ပတမြား"], "note": "ruby, stacked, Mogok article"}
+{"text": "ခိုသွေးရောင် ပတ္တမြားဟာ အဖိုးတန်ပါတယ်။", "must_say": "ခိုသွေးရောင်", "must_not_say": [], "note": "pigeon's blood, ruby article"}
+{"text": "ကျောက်မျက်ရတနာတွေ ရောင်းဝယ်ကြပါတယ်။", "must_say": "ကျောက်မျက်ရတနာ", "must_not_say": [], "note": "gemstones, Mogok article"}
+{"text": "သဖန်းပင်ကြီးအောက်မှာ အိပ်လိုက်ရပါတယ်။", "must_say": "သဖန်းပင်", "must_not_say": [], "note": "thaphan tree, Mogok legend"}
+{"text": "စော်ဘွားကြီးကို ပတ္တမြားတွေ ဆက်သခဲ့ပါတယ်။", "must_say": "စော်ဘွား", "must_not_say": [], "note": "sawbwa chief, Mogok article"}
+{"text": "ချိုင့်ဝှမ်းထဲမှာ မိုးကုတ်မြို့ တည်ရှိပါတယ်။", "must_say": "ချိုင့်ဝှမ်း", "must_not_say": [], "note": "valley/basin, Mogok article"}

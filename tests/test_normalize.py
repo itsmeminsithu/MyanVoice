@@ -749,6 +749,52 @@ def test_round19_laphet_tea_nutrition_variants():
     assert normalize("12M").voice == "ဆယ့်နှစ် သန်း"
 
 
+def test_round20_mogok_gem_labels_variants():
+    n = normalize("Mogok ruby")
+    assert n.screen == "Mogok ruby" and n.voice == "မိုးကုတ်ပတ္တမြား"
+    assert normalize("pigeon's blood").voice == "ခိုသွေးရောင်"
+    assert normalize("Burmese ruby").voice == "မြန်မာ့ပတ္တမြား"
+    assert normalize("sapphire, spinel, peridot").voice == \
+        "နီလာ၊ စပင်နယ်၊ ပြောင်ခေါင်းစိမ်း"
+    assert normalize("gemstone").voice == "ကျောက်မျက်ရတနာ"
+    assert normalize("gem market").voice == "ရတနာဈေး"
+    assert normalize("heat treatment").voice == "အပူပေးပြုပြင်ခြင်း"
+    assert normalize("unheated, no heat").voice == \
+        "အပူမပေးထား၊ အပူမပေးထား"
+    assert normalize("5.02 carat").voice == "ငါးဒသမသုညနှစ် ကရက်"
+    assert normalize("2 ct").voice == "နှစ် ကရက်"
+    assert normalize("$10,000 per carat").voice == \
+        "ဒေါ်လာ တစ်သောင်း တစ်ကရက်လျှင်"
+    assert normalize("Mandalay Region").voice == \
+        "မန္တလေးတိုင်းဒေသကြီး"
+    assert normalize("Pyin Oo Lwin District").voice == \
+        "ပြင်ဦးလွင် ခရိုင်"
+    assert normalize("Thabeikkyin, Momeik").voice == \
+        "သပိတ်ကျင်း၊ မိုးမိတ်"
+    assert normalize("Demographics").voice == "လူဦးရေဆိုင်ရာ"
+    assert normalize("UTC+6.30").voice == \
+        "ယူတီစီ အပေါင်း ခြောက်နာရီခွဲ"
+    assert normalize("ruby ring").voice == "ပတ္တမြားလက်စွပ်"
+    assert normalize("necklace, earrings").voice == "ဆွဲကြိုး၊ နားကပ်"
+    assert normalize("GIA certificate").voice == "ဂျီအိုင်အေ လက်မှတ်"
+    assert normalize("origin: Burma (Myanmar)").voice == \
+        "မူရင်းဒေသ၊ မြန်မာ"
+    for written, spoken in [("ပတ်တမြား", "ပတ္တမြား"),
+                            ("ပတမြား ကျောက်", "ပတ္တမြား ကျောက်"),
+                            ("မိုးခုတ် မြို့", "မိုးကုတ် မြို့"),
+                            ("မျက်စေ့ လည်သည်", "မျက်စိ လည်သည်"),
+                            ("ရှေးဟောင်း တပေါင်", "ရှေးဟောင်း တဘောင်")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: bare ambiguous words and native-ear rules stay.
+    assert normalize("ring").voice == "ring"
+    assert normalize("cut").voice == "cut"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("ဆံတော်").voice == "ဆံတော်"
+    assert normalize("Gate 12A").voice == "Gate ဆယ့်နှစ် A"
+    assert normalize("12M").voice == "ဆယ့်နှစ် သန်း"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

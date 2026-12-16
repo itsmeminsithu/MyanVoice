@@ -218,6 +218,14 @@ SPELLING_VARIANTS: dict[str, str] = {
     "လက်ဖတ်သုပ်": "လက်ဖက်သုပ်",
     "လက်ဖက်သုတ်": "လက်ဖက်သုပ်",
     "ရှုးရှဲ": "ရှူးရှဲ",
+    # Mogok article's own spellings (round 20): မျက်စေ့ old form,
+    # တပေါင် for တဘောင်; chat drops the stack in ပတ္တမြား and
+    # writes မိုးခုတ် for မိုးကုတ်.
+    "မျက်စေ့": "မျက်စိ",
+    "တပေါင်": "တဘောင်",
+    "ပတ်တမြား": "ပတ္တမြား",
+    "ပတမြား": "ပတ္တမြား",
+    "မိုးခုတ်": "မိုးကုတ်",
 }
 
 
@@ -533,6 +541,71 @@ def _voice_text(text: str) -> str:
     text = re.sub(r"\bEGCG\b", "အီးဂျီစီဂျီ", text)
     # Fat on a nutrition label (fat 12g) only, never the adjective.
     text = re.sub(r"\bfat(?=\s*\d)", "အဆီဓာတ်", text, flags=re.I)
+    # Mogok / gem labels (round 20, မိုးကုတ်မြို့ article): gem names,
+    # trade words and place names spoken in Burmese, voice only.
+    # Long phrases first; bare "ring"/"cut" stay Latin (too ambiguous
+    # alone), compounds convert.
+    # Parenthesised alias is one name, spoken once (origin: Burma
+    # (Myanmar)); the loop's trailing \b cannot match after ")".
+    text = re.sub(r"\bBurma\s*\(Myanmar\)", "မြန်မာ", text, flags=re.I)
+    for loan, word in [
+            ("pigeon's blood", "ခိုသွေးရောင်"),
+            ("pigeons blood", "ခိုသွေးရောင်"),
+            ("Mogok ruby", "မိုးကုတ်ပတ္တမြား"),
+            ("Burmese ruby", "မြန်မာ့ပတ္တမြား"),
+            ("ruby ring", "ပတ္တမြားလက်စွပ်"),
+            ("sapphire ring", "နီလာလက်စွပ်"),
+            ("gold ring", "ရွှေလက်စွပ်"),
+            ("gem market", "ရတနာဈေး"),
+            ("gem mining", "ကျောက်တူးဖော်ခြင်း"),
+            ("heat treatment", "အပူပေးပြုပြင်ခြင်း"),
+            ("no heat", "အပူမပေးထား"),
+            ("price per carat", "တစ်ကရက်ဈေး"),
+            ("per carat", "တစ်ကရက်လျှင်"),
+            ("carat weight", "ကရက်အလေးချိန်"),
+            ("gem certificate", "ကျောက်စစ်လက်မှတ်"),
+            ("lab report", "ဓာတ်ခွဲစစ်ဆေးချက်"),
+            ("jewelry shop", "ရတနာဆိုင်"),
+            ("jewellery shop", "ရတနာဆိုင်"),
+            ("Mandalay Region", "မန္တလေးတိုင်းဒေသကြီး"),
+            ("Pyin Oo Lwin", "ပြင်ဦးလွင်"),
+            ("Thabeikkyin", "သပိတ်ကျင်း"),
+            ("Bernardmyo", "ဗားနဒ်မြို့"),
+            ("Kyatpyin", "ကျပ်ပြင်"),
+            ("Momeik", "မိုးမိတ်"),
+            ("Mogok", "မိုးကုတ်"),
+            ("gemstones", "ကျောက်မျက်ရတနာများ"),
+            ("gemstone", "ကျောက်မျက်ရတနာ"),
+            ("ruby", "ပတ္တမြား"), ("sapphire", "နီလာ"),
+            ("spinel", "စပင်နယ်"), ("peridot", "ပြောင်ခေါင်းစိမ်း"),
+            ("garnet", "ဥဒေါင်ကျောက်"),
+            ("tourmaline", "ဖရဲအူ"), ("painite", "ပိန်းနိုက်"),
+            ("corundum", "ကိုရန်းဒမ်"), ("jadeite", "ဂျိတ်ဒိုက်"),
+            ("jade", "ကျောက်စိမ်း"), ("diamond", "စိန်"),
+            ("emerald", "မြ"), ("pearl", "ပုလဲ"),
+            ("amethyst", "ခရမ်းစွဲ"), ("topaz", "ဥဿဖယား"),
+            ("unheated", "အပူမပေးထား"),
+            ("untreated", "ပြုပြင်မထား"),
+            ("clarity", "ကြည်လင်မှု"),
+            ("carat", "ကရက်"), ("carats", "ကရက်"),
+            ("necklace", "ဆွဲကြိုး"), ("earrings", "နားကပ်"),
+            ("pendant", "ဆွဲသီး"), ("bracelet", "လက်ကောက်"),
+            ("jewellery", "လက်ဝတ်ရတနာ"),
+            ("jewelry", "လက်ဝတ်ရတနာ"),
+            ("Demographics", "လူဦးရေဆိုင်ရာ"),
+            ("District", "ခရိုင်"), ("Township", "မြို့နယ်"),
+            ("certificate", "လက်မှတ်"),
+            ("Burma", "မြန်မာ")]:
+        text = re.sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    for abbr, word in [("GIA", "ဂျီအိုင်အေ"),
+                       ("AIGS", "အေအိုင်ဂျီအက်စ်"),
+                       ("SSEF", "အက်စ်အက်စ်အီးအက်ဖ်")]:
+        text = re.sub(rf"\b{abbr}\b", word, text)
+    # Carat abbreviation anchored to a number (5.02 ct, 2 ct) only.
+    text = re.sub(r"(?<=\d|[\u1000-\u109f])\s*ct\b", " ကရက်", text,
+                  flags=re.I)
+    # Origin label on a gem certificate (origin: Burma).
+    text = re.sub(r"\borigin(?=\s*:)", "မူရင်းဒေသ", text, flags=re.I)
     # Pilgrimage/travel labels (Kyaiktiyo article infobox + trip
     # writing): spoken Burmese, voice only. "live" converts only
     # before လွှင့်, where it is the broadcast loanword, not the verb.
@@ -664,7 +737,9 @@ def _voice_text(text: str) -> str:
     # compact rule below would leave a doubled နာရီ.
     text = re.sub(r"\b(UTC|GMT)\s*([+-])\s*(\d{1,2})\s*နာရီ"
                   r"(?:\s*(\d{1,2})\s*မိနစ်)?", _tz, text)
-    text = re.sub(r"\b(UTC|GMT)\s*([+-])\s*(\d{1,2})(?::(\d{2}))?\b", _tz, text)
+    # Dotted offset (Mogok infobox: UTC+6.30) is the same duration.
+    text = re.sub(r"\b(UTC|GMT)\s*([+-])\s*(\d{1,2})(?:[:.](\d{2}))?\b",
+                  _tz, text)
     # Offset range tail (ASEAN infobox: UTC +06:30 to +09:00) and
     # plain number ranges written with "to" (9 to 5): မှ, and the
     # second offset keeps its အပေါင်း.
