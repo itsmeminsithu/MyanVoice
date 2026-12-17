@@ -126,3 +126,9 @@
 {"text": "အင်းလေးကန်ဟာ ရှမ်းပြည်နယ်ရဲ့ သင်္ကေတ ဖြစ်ပါတယ်။", "must_say": "သင်္ကေတ", "must_not_say": ["သင်ကေတ"], "note": "symbol, kinzi, Inle article"}
 {"text": "ငါးဖိန်းဟာ အင်းလေးကန်မှာ တွေ့ရတဲ့ ငါး ဖြစ်ပါတယ်။", "must_say": "ငါးဖိန်း", "must_not_say": [], "note": "nga hpein carp, Inle article"}
 {"text": "ရေပေါ်စိုက်ခင်းမှာ ဟင်းသီးဟင်းရွက် စိုက်ကြပါတယ်။", "must_say": "ရေပေါ်စိုက်ခင်း", "must_not_say": [], "note": "floating gardens, Inle article"}
+{"text": "လက်ဝှေ့ပွဲကို သင်္ကြန်ကာလမှာ ကျင်းပကြပါတယ်။", "must_say": "လက်ဝှေ့", "must_not_say": ["လက်ဝှေ"], "note": "lethwei, tone mark, Lethwei article"}
+{"text": "လက်ခမောင်းခတ်တာဟာ စိန်ခေါ်တဲ့ ဟန်ပန် ဖြစ်ပါတယ်။", "must_say": "လက်ခမောင်း", "must_not_say": [], "note": "lekkha moun gesture, Lethwei article"}
+{"text": "ထိုးကွင်းတက်တူးကို ရှေးလက်ဝှေ့သမားတွေ ထိုးကြပါတယ်။", "must_say": "ထိုးကွင်း", "must_not_say": [], "note": "htoe kwin tattoo, Lethwei article"}
+{"text": "ပုဆိုးခါးတောင်းကျိုက် ဝတ်ပြီး ပွဲဝင်ကြပါတယ်။", "must_say": "ပုဆိုးခါးတောင်းကျိုက်", "must_not_say": [], "note": "paso hkadaung kyaik, Lethwei article"}
+{"text": "အလဲထိုးနဲ့ နိုင်မှ ရိုးရာပွဲမှာ အနိုင်ရပါတယ်။", "must_say": "အလဲထိုး", "must_not_say": ["အလှဲထိုး"], "note": "knockout, Lethwei article"}
+{"text": "ဟန်ရေးပြပြီးမှ ပွဲစကြပါတယ်။", "must_say": "ဟန်ရေး", "must_not_say": [], "note": "han yay dance, Lethwei article"}

@@ -232,6 +232,12 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ကျေးပေါခုန်": "ကျေးပေါခုံ",
     "အင်းလဲ့ကန်": "အင်းလေးကန်",
     "ညောင်ရွေ့": "ညောင်ရွှေ",
+    # Lethwei chat spellings (round 22): tone mark dropped in
+    # လက်ဝှေ့, အလဲထိုး written with medial-ya.
+    # (contextual keys: bare လက်ဝှေ is a substring of လက်ဝှေ့)
+    "လက်ဝှေပွဲ": "လက်ဝှေ့ပွဲ",
+    "လက်ဝှေသမား": "လက်ဝှေ့သမား",
+    "အလှဲထိုး": "အလဲထိုး",
 }
 
 
@@ -680,6 +686,58 @@ def _voice_text(text: str) -> str:
             ("jetty", "လှေဆိပ်"),
             ("festival", "ပွဲတော်"),
             ("depth", "အနက်")]:
+        text = re.sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Lethwei labels (round 22, Wikipedia "Lethwei" infobox/
+    # history/rules): spoken Burmese, voice only. "Mon State"
+    # must run before the weekday table, where bare "Mon" is
+    # Monday. Long phrases first; bare "boxing"/"round"/"draw"
+    # stay Latin as too generic alone.
+    for loan, word in [
+            ("Myanmar Traditional Lethwei Federation",
+             "မြန်မာ့ရိုးရာ လက်ဝှေ့အဖွဲ့ချုပ်"),
+            ("World Lethwei Championship",
+             "ကမ္ဘာ့လက်ဝှေ့ ချန်ပီယံရှစ်"),
+            ("Golden Belt Championship",
+             "ရွှေခါးပတ် ချန်ပီယံရှစ်"),
+            ("Art of Nine Limbs", "အင်္ဂါကိုးပါး အနုပညာ"),
+            ("Burmese boxing", "မြန်မာ့ရိုးရာ လက်ဝှေ့"),
+            ("ONE Championship", "ဝမ်းချန်ပီယံရှစ်"),
+            ("Flagship Tournament", "အလံလုပွဲ"),
+            ("paso hkadaung kyaik", "ပုဆိုးခါးတောင်းကျိုက်"),
+            ("full-contact", "အပြည့်အဝ ထိတွေ့ထိုးသတ်မှု"),
+            ("combat sport", "တိုက်ခိုက်ရေး အားကစား"),
+            ("Kayin State", "ကရင်ပြည်နယ်"),
+            ("Karen State", "ကရင်ပြည်နယ်"),
+            ("Mon State", "မွန်ပြည်နယ်"),
+            ("Kyar Ba Nyein", "ကျားဘငြိမ်း"),
+            ("Tun Tun Min", "ထွန်းထွန်းမင်း"),
+            ("Dave Leduc", "ဒေ့ဗ် လီဒတ်"),
+            ("lekkha moun", "လက်ခမောင်း"),
+            ("Lethwei yay", "လက်ဝှေ့ရေး"),
+            ("han yay", "ဟန်ရေး"),
+            ("yoe yar", "ရိုးရာ"),
+            ("Htoe Kwin", "ထိုးကွင်း"),
+            ("Let-hwei", "လက်ဝှေ့"),
+            ("Lek Whay", "လက်ဝှေ့"),
+            ("Lethwei", "လက်ဝှေ့"),
+            ("Muay Thai", "မွေထိုင်း"),
+            ("bareknuckle", "လက်သီးဗလာ"),
+            ("headbutts", "ခေါင်းတိုက်ချက်များ"),
+            ("headbutt", "ခေါင်းတိုက်ချက်"),
+            ("knockout", "အလဲထိုး"),
+            ("clinching", "ပူးကပ်ချုပ်ကိုင်ခြင်း"),
+            ("groin protector", "ပေါင်ကြားအကာ"),
+            ("gum shield", "သွားဖုံးအကာ"),
+            ("sand pits", "သဲကွင်းများ"),
+            ("sand pit", "သဲကွင်း"),
+            ("thaing", "သိုင်း"),
+            ("bando", "ဗန်တို"),
+            ("banshay", "ဗန်ရှည်"),
+            ("naban", "နပန်း"),
+            ("longyi", "လုံချည်"),
+            ("gauze", "ပတ်တီး"),
+            ("hemp", "လျှော်ကြိုး"),
+            ("referee", "ဒိုင်လူကြီး")]:
         text = re.sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Pilgrimage/travel labels (Kyaiktiyo article infobox + trip
     # writing): spoken Burmese, voice only. "live" converts only

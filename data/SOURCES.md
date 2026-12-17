@@ -130,3 +130,11 @@
   gives elevation as both ၉၀၀ and ၈၈၀ မီတာ and length/depth
   figures differ between infobox and body; the sentence bank
   keeps only uncontested facts, no disputed measurements.
+- Lethwei sentences/hard words (added 2026-12-17) adapted from
+  English Wikipedia "Lethwei" (https://en.wikipedia.org/wiki/Lethwei),
+  CC BY-SA — infobox, history, traditional gesture and rules
+  sections. English labels (bareknuckle, headbutt, lekkha moun,
+  Mon State) drove round-22 fixes; note bare "Mon" was being read
+  as Monday before this round. Sentence bank keeps only
+  uncontested facts; sanctioning/legality lists and fighter
+  records are left out as fast-changing.

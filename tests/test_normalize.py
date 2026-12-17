@@ -834,6 +834,36 @@ def test_inle_labels_and_variants():
     assert normalize("ဆံတော်").voice == "ဆံတော်"
 
 
+def test_lethwei_labels_and_variants():
+    # Round 22 (Wikipedia "Lethwei"): labels spoken in Burmese,
+    # voice only; "Mon State" is မွန်ပြည်နယ်, never Monday.
+    for written, spoken in [
+            ("Lethwei", "လက်ဝှေ့"),
+            ("Burmese boxing", "မြန်မာ့ရိုးရာ လက်ဝှေ့"),
+            ("Art of Nine Limbs", "အင်္ဂါကိုးပါး အနုပညာ"),
+            ("bareknuckle", "လက်သီးဗလာ"),
+            ("headbutt", "ခေါင်းတိုက်ချက်"),
+            ("knockout", "အလဲထိုး"),
+            ("lekkha moun", "လက်ခမောင်း"),
+            ("Lethwei yay", "လက်ဝှေ့ရေး"),
+            ("han yay", "ဟန်ရေး"),
+            ("Htoe Kwin", "ထိုးကွင်း"),
+            ("Kayin State", "ကရင်ပြည်နယ်"),
+            ("Mon State", "မွန်ပြည်နယ်"),
+            ("Kyar Ba Nyein", "ကျားဘငြိမ်း"),
+            ("Tun Tun Min", "ထွန်းထွန်းမင်း"),
+            ("Muay Thai", "မွေထိုင်း"),
+            ("လက်ဝှေပွဲ", "လက်ဝှေ့ပွဲ"),
+            ("အလှဲထိုး", "အလဲထိုး")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: bare Mon is still Monday; correct လက်ဝှေ့ is not
+    # double-toned by the variant table.
+    assert normalize("Mon").voice == "တနင်္လာနေ့"
+    assert normalize("လက်ဝှေ့ပွဲ").voice == "လက်ဝှေ့ပွဲ"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
