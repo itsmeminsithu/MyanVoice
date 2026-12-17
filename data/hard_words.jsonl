@@ -132,3 +132,9 @@
 {"text": "ပုဆိုးခါးတောင်းကျိုက် ဝတ်ပြီး ပွဲဝင်ကြပါတယ်။", "must_say": "ပုဆိုးခါးတောင်းကျိုက်", "must_not_say": [], "note": "paso hkadaung kyaik, Lethwei article"}
 {"text": "အလဲထိုးနဲ့ နိုင်မှ ရိုးရာပွဲမှာ အနိုင်ရပါတယ်။", "must_say": "အလဲထိုး", "must_not_say": ["အလှဲထိုး"], "note": "knockout, Lethwei article"}
 {"text": "ဟန်ရေးပြပြီးမှ ပွဲစကြပါတယ်။", "must_say": "ဟန်ရေး", "must_not_say": [], "note": "han yay dance, Lethwei article"}
+{"text": "ခြင်းလုံးကို ဝိုင်းဖွဲ့ပြီး ခတ်ကြပါတယ်။", "must_say": "ခြင်းလုံး", "must_not_say": ["ချင်းလုံး"], "note": "chinlone, tone mark, Chinlone article"}
+{"text": "တစ်ပင်တိုင် ခတ်ပြတာကို ကြည့်ရတာ လှပါတယ်။", "must_say": "တစ်ပင်တိုင်", "must_not_say": ["တပင်တိုင်"], "note": "tapandaing solo style, Chinlone article"}
+{"text": "ဝိုင်းခတ်ရာမှာ အလယ်လူက ခတ်ပြပါတယ်။", "must_say": "ဝိုင်းခတ်", "must_not_say": ["ဝိုင်ခတ်"], "note": "wein kat circle kick, Chinlone article"}
+{"text": "ကြိမ်လုံးဟာ ပေါ့ပါးပါတယ်။", "must_say": "ကြိမ်", "must_not_say": [], "note": "rattan ball material, Chinlone article"}
+{"text": "ပိုက်ကျော်ခြင်းဟာ ခြင်းလုံးနဲ့ ဆင်တူတဲ့ အားကစား ဖြစ်ပါတယ်။", "must_say": "ပိုက်ကျော်ခြင်း", "must_not_say": [], "note": "sepak takraw, Chinlone article"}
+{"text": "လွိုင်ကော်မှာ ခြင်းလုံး ကစားနေကြပါတယ်။", "must_say": "လွိုင်ကော်", "must_not_say": [], "note": "Loikaw, Chinlone article photo caption"}

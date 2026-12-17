@@ -864,6 +864,45 @@ def test_lethwei_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_chinlone_labels_and_variants():
+    # Round 23 (Wikipedia "Chinlone"): labels spoken in Burmese,
+    # voice only; "1,500 years" keeps its count as continuous words.
+    for written, spoken in [
+            ("Chinlone", "ခြင်းလုံး"),
+            ("caneball", "ခြင်းလုံး"),
+            ("tapandaing", "တစ်ပင်တိုင်"),
+            ("wein kat", "ဝိုင်းခတ်"),
+            ("sepak takraw", "ပိုက်ကျော်ခြင်း"),
+            ("SEA Games", "ဆီးဂိမ်း"),
+            ("Burma Athletic Association",
+             "မြန်မာအားကစား အဖွဲ့ချုပ်"),
+            ("traditional national sport",
+             "ရိုးရာ အမျိုးသား အားကစား"),
+            ("hand-woven rattan", "လက်ရက် ကြိမ်"),
+            ("non-competitive", "ယှဉ်ပြိုင်မှုမရှိ"),
+            ("1,500 years", "တစ်ထောင့်ငါးရာ နှစ်"),
+            ("ချင်းလုံး", "ခြင်းလုံး"),
+            ("ဝိုင်ခတ်", "ဝိုင်းခတ်"),
+            ("တပင်တိုင်", "တစ်ပင်တိုင်")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: generic bare words stay Latin; correct spellings and
+    # native-ear rules are untouched.
+    assert normalize("ball").voice == "ball"
+    assert normalize("ခြင်းလုံး").voice == "ခြင်းလုံး"
+    assert normalize("တစ်ပင်တိုင်").voice == "တစ်ပင်တိုင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    # Round 23 perf fix: patterns are compiled once and cached, so
+    # repeated lines never recompile (re cache holds only 512).
+    import sys
+    import myanvoice  # noqa: F401  (loads the submodule)
+    _n = sys.modules["myanvoice.normalize"]
+    _before = len(_n._PATTERN_CACHE)
+    normalize("ခြင်းလုံး Chinlone ၂၀၁၃ ခုနှစ်")
+    normalize("ခြင်းလုံး Chinlone ၂၀၁၃ ခုနှစ်")
+    assert len(_n._PATTERN_CACHE) == _before
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

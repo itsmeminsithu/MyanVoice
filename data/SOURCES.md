@@ -138,3 +138,11 @@
   as Monday before this round. Sentence bank keeps only
   uncontested facts; sanctioning/legality lists and fighter
   records are left out as fast-changing.
+- Chinlone sentences/hard words (added 2026-12-17) adapted from
+  English Wikipedia "Chinlone" (https://en.wikipedia.org/wiki/Chinlone),
+  CC BY-SA — lead, history and SEA Games sections. English labels
+  (caneball, tapandaing, sepak takraw, Burma Athletic Association,
+  1,500 years) drove round-23 fixes. Note: the 1,500-year age is
+  popular belief in the article, so the bank keeps it as a saying
+  (ဆိုကြပါတယ်), not fact; "U Ah Yein" is transliterated
+  phonetically (ဦးအယိန်း) as no Burmese spelling was found.
