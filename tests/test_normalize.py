@@ -795,6 +795,45 @@ def test_round20_mogok_gem_labels_variants():
     assert normalize("12M").voice == "ဆယ့်နှစ် သန်း"
 
 
+def test_inle_labels_and_variants():
+    # Round 21 (အင်းလေးကန် culture/festival/geology sections):
+    # place/people/food/geology labels spoken in Burmese, voice only.
+    n = normalize("Inle Lake")
+    assert n.screen == "Inle Lake" and n.voice == "အင်းလေးကန်"
+    assert normalize("Inlay Lake Ramsar Site").voice == \
+        "အင်းလေးကန် ရမ်ဆာနယ်မြေ"
+    assert normalize("Shan State").voice == "ရှမ်းပြည်နယ်"
+    assert normalize("Nyaungshwe Township").voice == "ညောင်ရွှေ မြို့နယ်"
+    assert normalize("Taunggyi, Heho airport").voice == \
+        "တောင်ကြီး၊ ဟဲဟိုး လေဆိပ်"
+    assert normalize("Phaung Daw U Pagoda festival").voice == \
+        "ဖောင်တော်ဦး စေတီတော် ပွဲတော်"
+    assert normalize("leg-rowing").voice == "ခြေထောက်လှော်ခြင်း"
+    assert normalize("floating gardens, floating islands").voice == \
+        "ရေပေါ်စိုက်ခင်း၊ ကျွန်းမျောများ"
+    assert normalize("stilt houses, long-tail boat").voice == \
+        "ရေပေါ်အိမ်များ၊ စက်လှေ"
+    assert normalize("Intha, Pa-O, Danu, Taungyo").voice == \
+        "အင်းသား၊ ပအိုဝ်၊ ဓနု၊ တောင်ရိုး"
+    assert normalize("htamin gyin, hnapyan gyaw, nga hpein").voice == \
+        "ထမင်းချဉ်၊ နှစ်ပြန်ကြော်၊ ငါးဖိန်း"
+    assert normalize("Man and the Biosphere Reserve").voice == \
+        "လူသားနှင့် ဇီဝအဝန်းအဝိုင်း နယ်မြေ"
+    assert normalize("polymictic, graben, karst, limestone").voice == \
+        "ပိုလီမစ်တစ်၊ ဂရာဘန်၊ ကာ့စ်၊ ထုံးကျောက်"
+    assert normalize("hot spring, jetty, boat tour").voice == \
+        "ရေပူစမ်း၊ လှေဆိပ်၊ လှေခရီး"
+    for written, spoken in [("အင်းလဲ့ကန်", "အင်းလေးကန်"),
+                            ("ညောင်ရွေ့ မြို့", "ညောင်ရွှေ မြို့"),
+                            ("ကျေးပေါခုန်ရွာ", "ကျေးပေါခုံရွာ")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: generic bare words and native-ear rules stay.
+    assert normalize("lake").voice == "lake"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("ဆံတော်").voice == "ဆံတော်"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

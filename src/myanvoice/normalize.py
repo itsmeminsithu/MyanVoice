@@ -226,6 +226,12 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ပတ်တမြား": "ပတ္တမြား",
     "ပတမြား": "ပတ္တမြား",
     "မိုးခုတ်": "မိုးကုတ်",
+    # Inle article's own spellings (round 21): ကျေးပေါခုန် beside
+    # ကျေးပေါခုံ in the festival section; chat writes အင်းလဲ့ကန်
+    # and ညောင်ရွေ့ with the wrong tone mark.
+    "ကျေးပေါခုန်": "ကျေးပေါခုံ",
+    "အင်းလဲ့ကန်": "အင်းလေးကန်",
+    "ညောင်ရွေ့": "ညောင်ရွှေ",
 }
 
 
@@ -606,6 +612,75 @@ def _voice_text(text: str) -> str:
                   flags=re.I)
     # Origin label on a gem certificate (origin: Burma).
     text = re.sub(r"\borigin(?=\s*:)", "မူရင်းဒေသ", text, flags=re.I)
+    # Inle labels (round 21, အင်းလေးကန် article culture/festival/
+    # geology sections + English infobox/travel labels): spoken
+    # Burmese, voice only. Long phrases first; bare "lake"/"state"/
+    # "people" stay Latin as too generic alone.
+    for loan, word in [
+            ("Man and the Biosphere Reserve",
+             "လူသားနှင့် ဇီဝအဝန်းအဝိုင်း နယ်မြေ"),
+            ("Biosphere Reserve", "ဇီဝအဝန်းအဝိုင်း နယ်မြေ"),
+            ("jumping cats monastery", "ကြောင်ခုန်ကျောင်း"),
+            ("Phaung Daw U", "ဖောင်တော်ဦး"),
+            ("Hpaung Daw U", "ဖောင်တော်ဦး"),
+            ("Phaung Daw Oo", "ဖောင်တော်ဦး"),
+            ("Nga Phe Kyaung", "ငါးဖယ်ချောင်း"),
+            ("Shwe Indein", "ရွှေအင်းတိန်"),
+            ("Inle Lake", "အင်းလေးကန်"),
+            ("Inlay Lake", "အင်းလေးကန်"),
+            ("Shan State", "ရှမ်းပြည်နယ်"),
+            ("Shan Hills", "ရှမ်းတောင်တန်း"),
+            ("leg-rowing", "ခြေထောက်လှော်ခြင်း"),
+            ("leg rowing", "ခြေထောက်လှော်ခြင်း"),
+            ("floating gardens", "ရေပေါ်စိုက်ခင်း"),
+            ("floating garden", "ရေပေါ်စိုက်ခင်း"),
+            ("floating islands", "ကျွန်းမျောများ"),
+            ("floating island", "ကျွန်းမျော"),
+            ("floating market", "ရေပေါ်ဈေး"),
+            ("stilt houses", "ရေပေါ်အိမ်များ"),
+            ("stilt house", "ရေပေါ်အိမ်"),
+            ("long-tail boat", "စက်လှေ"),
+            ("longtail boat", "စက်လှေ"),
+            ("boat station", "လှေဆိပ်"),
+            ("boat tour", "လှေခရီး"),
+            ("tourist zone", "ခရီးသွားဇုန်"),
+            ("bird watching", "ငှက်ကြည့်ခြင်း"),
+            ("hot springs", "ရေပူစမ်း"),
+            ("hot spring", "ရေပူစမ်း"),
+            ("weaving village", "ယက္ကန်းရွာ"),
+            ("endemic species", "ဒေသရင်းမျိုးစိတ်"),
+            ("water hyacinth", "ဗေဒါ"),
+            ("tectonic origin", "တက်တိုးနစ်ဖြစ်တည်မှု"),
+            ("fault lines", "ပြတ်ရွေ့ကြောများ"),
+            ("fault line", "ပြတ်ရွေ့ကြော"),
+            ("surface area", "မျက်နှာပြင်ဧရိယာ"),
+            ("htamin gyin", "ထမင်းချဉ်"),
+            ("hnapyan gyaw", "နှစ်ပြန်ကြော်"),
+            ("nga hpein", "ငါးဖိန်း"),
+            ("Nyaungshwe", "ညောင်ရွှေ"),
+            ("Nyaung Shwe", "ညောင်ရွှေ"),
+            ("Taunggyi", "တောင်ကြီး"),
+            ("Heho", "ဟဲဟိုး"),
+            ("Indein", "အင်းတိန်"),
+            ("Intha", "အင်းသား"),
+            ("Pa-O", "ပအိုဝ်"),
+            ("Danu", "ဓနု"),
+            ("Taungyo", "တောင်ရိုး"),
+            ("Inle", "အင်းလေး"),
+            ("Inlay", "အင်းလေး"),
+            ("polymictic", "ပိုလီမစ်တစ်"),
+            ("graben", "ဂရာဘန်"),
+            ("karst", "ကာ့စ်"),
+            ("limestone", "ထုံးကျောက်"),
+            ("Ramsar site", "ရမ်ဆာနယ်မြေ"),
+            ("Ramsar", "ရမ်ဆာ"),
+            ("silversmith", "ငွေပန်းထိမ်"),
+            ("cheroot", "ဆေးပေါ့လိပ်"),
+            ("airport", "လေဆိပ်"),
+            ("jetty", "လှေဆိပ်"),
+            ("festival", "ပွဲတော်"),
+            ("depth", "အနက်")]:
+        text = re.sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Pilgrimage/travel labels (Kyaiktiyo article infobox + trip
     # writing): spoken Burmese, voice only. "live" converts only
     # before လွှင့်, where it is the broadcast loanword, not the verb.

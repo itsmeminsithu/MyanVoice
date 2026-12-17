@@ -119,3 +119,14 @@
   ပြင်ဦးလွင် (lead), and elevation/distance figures differ between
   sections; the sentence bank keeps only uncontested facts and the
   founding tradition is kept as a saying (ဆိုကြပါတယ်), not fact.
+- Inle culture/festival/geology sentences/hard words (added
+  2026-12-17) adapted from Burmese Wikipedia "အင်းလေးကန်"
+  (https://my.wikipedia.org/wiki/အင်းလေးကန်), CC BY-SA — the
+  ယဉ်ကျေးမှုနှင့် လူနေမှုဘဝ, ထင်ရှားသော ဘုရားပွဲများ and
+  ပထဝီဝင် sections not covered by the 2026-12-13 infobox round.
+  English labels (leg-rowing, floating gardens, Phaung Daw U,
+  Ramsar, polymictic/graben/karst) and the article's own
+  ကျေးပေါခုန် spelling drove round-21 fixes. Note: the article
+  gives elevation as both ၉၀၀ and ၈၈၀ မီတာ and length/depth
+  figures differ between infobox and body; the sentence bank
+  keeps only uncontested facts, no disputed measurements.

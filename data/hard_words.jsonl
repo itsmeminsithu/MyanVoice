@@ -120,3 +120,9 @@
 {"text": "သဖန်းပင်ကြီးအောက်မှာ အိပ်လိုက်ရပါတယ်။", "must_say": "သဖန်းပင်", "must_not_say": [], "note": "thaphan tree, Mogok legend"}
 {"text": "စော်ဘွားကြီးကို ပတ္တမြားတွေ ဆက်သခဲ့ပါတယ်။", "must_say": "စော်ဘွား", "must_not_say": [], "note": "sawbwa chief, Mogok article"}
 {"text": "ချိုင့်ဝှမ်းထဲမှာ မိုးကုတ်မြို့ တည်ရှိပါတယ်။", "must_say": "ချိုင့်ဝှမ်း", "must_not_say": [], "note": "valley/basin, Mogok article"}
+{"text": "ကျွန်းမျောပေါ်မှာ ခရမ်းချဉ်သီး စိုက်ကြပါတယ်။", "must_say": "ကျွန်းမျော", "must_not_say": [], "note": "floating island, Inle article"}
+{"text": "ဟင်္သာဖောင်ကြီးကို လှေလှော်သမားတွေ ဆွဲကြပါတယ်။", "must_say": "ဟင်္သာဖောင်", "must_not_say": [], "note": "hintha barge, kinzi, Inle festival"}
+{"text": "ခြေထောက်လှော်နည်းဟာ ကမ္ဘာကျော်ပါတယ်။", "must_say": "ခြေထောက်လှော်", "must_not_say": [], "note": "leg-rowing, Inle article"}
+{"text": "အင်းလေးကန်ဟာ ရှမ်းပြည်နယ်ရဲ့ သင်္ကေတ ဖြစ်ပါတယ်။", "must_say": "သင်္ကေတ", "must_not_say": ["သင်ကေတ"], "note": "symbol, kinzi, Inle article"}
+{"text": "ငါးဖိန်းဟာ အင်းလေးကန်မှာ တွေ့ရတဲ့ ငါး ဖြစ်ပါတယ်။", "must_say": "ငါးဖိန်း", "must_not_say": [], "note": "nga hpein carp, Inle article"}
+{"text": "ရေပေါ်စိုက်ခင်းမှာ ဟင်းသီးဟင်းရွက် စိုက်ကြပါတယ်။", "must_say": "ရေပေါ်စိုက်ခင်း", "must_not_say": [], "note": "floating gardens, Inle article"}
