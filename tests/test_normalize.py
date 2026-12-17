@@ -903,6 +903,51 @@ def test_chinlone_labels_and_variants():
     assert len(_n._PATTERN_CACHE) == _before
 
 
+def test_music_labels_and_variants():
+    # Round 24 (Wikipedia "Music of Myanmar"): labels spoken in
+    # Burmese, voice only; time signatures are စည်း patterns,
+    # never fractions.
+    for written, spoken in [
+            ("hsaing waing", "ဆိုင်းဝိုင်း"),
+            ("pat waing", "ပတ်ဝိုင်း"),
+            ("kyi waing", "ကြေးဝိုင်း"),
+            ("maung hsaing", "မောင်းဆိုင်း"),
+            ("chauk lone bat", "ခြောက်လုံးပတ်"),
+            ("saung gauk", "စောင်းကောက်"),
+            ("pattala", "ပတ္တလား"),
+            ("Mahagita", "မဟာဂီတ"),
+            ("pyissin turiya", "ပဉ္စင်တူရိယာ"),
+            ("nat pwe", "နတ်ပွဲ"),
+            ("yodaya", "ယိုးဒယား"),
+            ("Ayutthaya", "အယုဒ္ဓယ"),
+            ("sidawgyi", "စည်တော်ကြီး"),
+            ("hne", "နှဲ"),
+            ("migyaung", "မိကျောင်း"),
+            ("palwe", "ပလွေ"),
+            ("tayaw", "တယော"),
+            ("thachin gyi", "သချင်းကြီး"),
+            ("nat chin", "နတ်ချင်း"),
+            ("myin gin", "မြင်းခင်း"),
+            ("stereo", "စတီရီယို"),
+            ("4/4 time signature", "နာရီစည်း"),
+            ("2/4 time signature", "ဝါးလက်စည်း"),
+            ("8/16 time signature", "ဝါးလက်အမြန်"),
+            ("twenty-one", "နှစ်ဆယ့်တစ်"),
+            ("ဆိုင်ဝိုင်း", "ဆိုင်းဝိုင်း"),
+            ("စောင့်ကောက်", "စောင်းကောက်"),
+            ("ပတ်တလား", "ပတ္တလား")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: generic bare words stay Latin; correct spellings and
+    # native-ear rules are untouched.
+    assert normalize("music").voice == "music"
+    assert normalize("band").voice == "band"
+    assert normalize("ဆိုင်းဝိုင်း").voice == "ဆိုင်းဝိုင်း"
+    assert normalize("စောင်းကောက်").voice == "စောင်းကောက်"
+    assert normalize("ပတ္တလား").voice == "ပတ္တလား"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

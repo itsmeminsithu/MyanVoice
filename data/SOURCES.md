@@ -146,3 +146,11 @@
   popular belief in the article, so the bank keeps it as a saying
   (ဆိုကြပါတယ်), not fact; "U Ah Yein" is transliterated
   phonetically (ဦးအယိန်း) as no Burmese spelling was found.
+- Music sentences/hard words (added 2026-12-17) adapted from
+  English Wikipedia "Music of Myanmar"
+  (https://en.wikipedia.org/wiki/Music_of_Myanmar), CC BY-SA —
+  lead, classical traditions, Mahagita and folk traditions
+  sections. English labels (hsaing waing, pat waing, saung gauk,
+  pattala, Mahagita, pyissin turiya, time signatures) drove
+  round-24 fixes. Sentence bank keeps only uncontested facts;
+  censorship/pop-history claims and artist lists are left out.

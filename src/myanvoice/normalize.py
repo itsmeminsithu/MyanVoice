@@ -258,6 +258,12 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ချင်းလုံး": "ခြင်းလုံး",
     "ဝိုင်ခတ်": "ဝိုင်းခတ်",
     "တပင်တိုင်": "တစ်ပင်တိုင်",
+    # Music chat spellings (round 24): tone mark dropped in
+    # ဆိုင်းဝိုင်း, swapped in စောင်းကောက်, stacked ပတ္တ written
+    # out as ပတ်တ in ပတ္တလား.
+    "ဆိုင်ဝိုင်း": "ဆိုင်းဝိုင်း",
+    "စောင့်ကောက်": "စောင်းကောက်",
+    "ပတ်တလား": "ပတ္တလား",
 }
 
 
@@ -808,6 +814,55 @@ def _voice_text(text: str) -> str:
             ("Canberra", "ကင်ဘာရာ"),
             ("Australian", "သြစတြေးလျ"),
             ("Australia", "သြစတြေးလျ")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Music labels (round 24, Wikipedia "Music of Myanmar"):
+    # spoken Burmese, voice only. Long phrases first; bare
+    # "music"/"band"/"drum" stay Latin as too generic alone.
+    # Time signatures are စည်း patterns, never fractions.
+    for loan, word in [
+            ("4/4 time signature", "နာရီစည်း"),
+            ("2/4 time signature", "ဝါးလက်စည်း"),
+            ("8/16 time signature", "ဝါးလက်အမြန်"),
+            ("time signature", "စည်းချက်"),
+            ("pyissin turiya", "ပဉ္စင်တူရိယာ"),
+            ("hsaing waing", "ဆိုင်းဝိုင်း"),
+            ("chauk lone bat", "ခြောက်လုံးပတ်"),
+            ("chauk lon pat", "ခြောက်လုံးပတ်"),
+            ("maung hsaing", "မောင်းဆိုင်း"),
+            ("saung gauk", "စောင်းကောက်"),
+            ("talaing than", "တလိုင်းသံ"),
+            ("thachin gyi", "သချင်းကြီး"),
+            ("lwan chin", "လွမ်းချင်း"),
+            ("nat chin", "နတ်ချင်း"),
+            ("myin gin", "မြင်းခင်း"),
+            ("pat pyo", "ပတ်ပျိုး"),
+            ("pat waing", "ပတ်ဝိုင်း"),
+            ("kyi waing", "ကြေးဝိုင်း"),
+            ("nat pwe", "နတ်ပွဲ"),
+            ("twe-lone", "တွဲလုံး"),
+            ("twe lone", "တွဲလုံး"),
+            ("na-yi-se", "နာရီစည်း"),
+            ("wa-let-se", "ဝါးလက်စည်း"),
+            ("wa-let-a-myan", "ဝါးလက်အမြန်"),
+            ("twenty-one", "နှစ်ဆယ့်တစ်"),
+            ("twenty one", "နှစ်ဆယ့်တစ်"),
+            ("Mahagita", "မဟာဂီတ"),
+            ("Mahāgīta", "မဟာဂီတ"),
+            ("Ayutthaya", "အယုဒ္ဓယ"),
+            ("sidawgyi", "စည်တော်ကြီး"),
+            ("sidaw", "စည်တော်"),
+            ("hnegyi", "နှဲကြီး"),
+            ("migyaung", "မိကျောင်း"),
+            ("pattala", "ပတ္တလား"),
+            ("thachin", "သချင်း"),
+            ("yodaya", "ယိုးဒယား"),
+            ("saung", "စောင်း"),
+            ("palwe", "ပလွေ"),
+            ("tayaw", "တယော"),
+            ("bole", "ဘောလယ်"),
+            ("byaw", "ဗျော"),
+            ("hne", "နှဲ"),
+            ("stereo", "စတီရီယို")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # "1,500 years (ago)": the count is spoken by the number rules
     # below, only the unit word needs Burmese here.

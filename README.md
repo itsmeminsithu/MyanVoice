@@ -11,7 +11,7 @@ VoxCPM2 already supports Burmese among its 30 languages — MyanVoice makes it
 years, an energetic documentary narrator voice, and a training pipeline to
 fine-tune a dedicated Burmese model.
 
-> **Honest status (v0.2.21):** this repo does **not** yet contain trained
+> **Honest status (v0.2.22):** this repo does **not** yet contain trained
 > Burmese weights. It contains the working Burmese text pipeline, the
 > pronunciation system learned from real narration production, the dataset
 > tools, and the LoRA/full fine-tuning configs. Training the first Burmese

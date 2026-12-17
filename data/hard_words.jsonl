@@ -138,3 +138,9 @@
 {"text": "ကြိမ်လုံးဟာ ပေါ့ပါးပါတယ်။", "must_say": "ကြိမ်", "must_not_say": [], "note": "rattan ball material, Chinlone article"}
 {"text": "ပိုက်ကျော်ခြင်းဟာ ခြင်းလုံးနဲ့ ဆင်တူတဲ့ အားကစား ဖြစ်ပါတယ်။", "must_say": "ပိုက်ကျော်ခြင်း", "must_not_say": [], "note": "sepak takraw, Chinlone article"}
 {"text": "လွိုင်ကော်မှာ ခြင်းလုံး ကစားနေကြပါတယ်။", "must_say": "လွိုင်ကော်", "must_not_say": [], "note": "Loikaw, Chinlone article photo caption"}
+{"text": "ဆိုင်းဝိုင်း သံကြားရင် ပွဲ စတော့မယ်။", "must_say": "ဆိုင်းဝိုင်း", "must_not_say": ["ဆိုင်ဝိုင်း"], "note": "hsaing waing ensemble, tone mark, Music of Myanmar article"}
+{"text": "စောင်းကောက် တီးသံ ချိုသာပါတယ်။", "must_say": "စောင်းကောက်", "must_not_say": ["စောင့်ကောက်"], "note": "saung gauk harp, tone mark, Music of Myanmar article"}
+{"text": "ပတ္တလား တီးသံ ကြားရပါတယ်။", "must_say": "ပတ္တလား", "must_not_say": ["ပတ်တလား"], "note": "pattala xylophone, stacked consonant, Music of Myanmar article"}
+{"text": "ပဉ္စင်တူရိယာ ငါးမျိုး ရှိပါတယ်။", "must_say": "ပဉ္စင်တူရိယာ", "must_not_say": [], "note": "pyissin turiya five groups, kinzi, Music of Myanmar article"}
+{"text": "မဟာဂီတ သချင်းကြီးတွေကို သင်ယူနေပါတယ်။", "must_say": "မဟာဂီတ", "must_not_say": [], "note": "Mahagita classical songs, Music of Myanmar article"}
+{"text": "ခြောက်လုံးပတ် တီးသံ မြိုင်ပါတယ်။", "must_say": "ခြောက်လုံးပတ်", "must_not_say": [], "note": "chauk lone bat six drums, Music of Myanmar article"}
