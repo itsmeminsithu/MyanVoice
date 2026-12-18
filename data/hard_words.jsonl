@@ -150,3 +150,9 @@
 {"text": "တောင်ရှည်ပုဆိုးကို ရှေးတုန်းက ဝတ်ခဲ့ကြပါတယ်။", "must_say": "တောင်ရှည်ပုဆိုး", "must_not_say": [], "note": "taungshay paso precolonial, Longyi article"}
 {"text": "ထဘီမှာ အထက်ဆင့် ပါပါတယ်။", "must_say": "အထက်ဆင့်", "must_not_say": [], "note": "a htet sint top band, Longyi article"}
 {"text": "ဇင်းမယ်လုံချည် ဝယ်ခဲ့ပါတယ်။", "must_say": "ဇင်းမယ်လုံချည်", "must_not_say": [], "note": "Zin Me (Chiang Mai) longyi, Longyi article"}
+{"text": "မုန့်ဟင်းခါး စားချင်ပါတယ်။", "must_say": "မုန့်ဟင်းခါး", "must_not_say": ["မုန့်ဟင်းခါ"], "note": "mohinga national dish, Mohinga article"}
+{"text": "တောချက်မုန့်ဟင်းခါး အရသာ ရှိပါတယ်။", "must_say": "တောချက်မုန့်ဟင်းခါး", "must_not_say": [], "note": "tawchet rural-style mohinga, Mohinga article"}
+{"text": "ငါးပိ နည်းနည်း ထည့်ပါ။", "must_say": "ငါးပိ", "must_not_say": ["ငပိ"], "note": "ngapi fish paste, Mohinga article"}
+{"text": "ငံပြာရည် ထည့်ပြီး စားပါတယ်။", "must_say": "ငံပြာရည်", "must_not_say": [], "note": "fish sauce, Mohinga article"}
+{"text": "စပါးလင် အနံ့ မွှေးပါတယ်။", "must_say": "စပါးလင်", "must_not_say": ["စပလင်"], "note": "lemongrass, Mohinga article"}
+{"text": "ငှက်ပျောအူ နုနုလေး ပါပါတယ်။", "must_say": "ငှက်ပျောအူ", "must_not_say": [], "note": "banana stem, Mohinga article"}

@@ -274,6 +274,18 @@ SPELLING_VARIANTS: dict[str, str] = {
     "အချိပ်": "အချိတ်",
     "ခါးတောင်းကြိုက်": "ခါးတောင်းကျိုက်",
     "ပတိတ်": "ပါတိတ်",
+    # Mohinga chat spellings (round 26): dot dropped in
+    # မုန့်ဟင်းခါး, visarga dropped before a following word
+    # (contextual keys: bare မုန့်ဟင်းခါ is a substring of the
+    # standard spelling), colloquial ငပိ for ငါးပိ, dropped
+    # vowel in စပါးလင်, medial-ya in အီကြာကွေး.
+    "မုန်ဟင်းခါး": "မုန့်ဟင်းခါး",
+    "မုန့်ဟင်းခါစား": "မုန့်ဟင်းခါးစား",
+    "မုန့်ဟင်းခါဆိုင်": "မုန့်ဟင်းခါးဆိုင်",
+    "မုန့်ဟင်းခါပွဲ": "မုန့်ဟင်းခါးပွဲ",
+    "ငပိ": "ငါးပိ",
+    "စပလင်": "စပါးလင်",
+    "အီကျာကွေး": "အီကြာကွေး",
 }
 
 
@@ -466,7 +478,9 @@ def _voice_text(text: str) -> str:
     # Geography labels/names (Ayeyarwady article infobox + lead):
     # spoken Burmese, voice only. "delta" alone can be a brand or a
     # Greek letter, so it converts only as river delta / delta ဒေသ.
-    for loan, word in [("Ayeyarwady", "ဧရာဝတီ"),
+    for loan, word in [("Irrawaddy delta", "ဧရာဝတီ မြစ်ဝကျွန်းပေါ်"),
+                       ("Ayeyarwady delta", "ဧရာဝတီ မြစ်ဝကျွန်းပေါ်"),
+                       ("Ayeyarwady", "ဧရာဝတီ"),
                        ("Irrawaddy", "အီရာဝဒီ"),
                        ("river basin", "မြစ်ဝှမ်း"),
                        ("secondary source", "ဒုတိယရင်းမြစ်"),
@@ -760,6 +774,103 @@ def _voice_text(text: str) -> str:
             ("calico", "ကာလီကို"),
             ("mercerised", "မာစရိုက်"),
             ("mercerized", "မာစရိုက်")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Mohinga labels (round 26, Wikipedia "Mohinga"): spoken
+    # Burmese, voice only. Long phrases first; "Mon mohinga"
+    # must win before the weekday table reads bare "Mon" as
+    # Monday, and capitalised "In mohinga" (အင်း) must never
+    # eat the preposition in "in mohinga". Bare "soup"/"fish"/
+    # "breakfast" stay Latin as too generic alone.
+    text = _sub(r"\bIn mohinga\b", "အင်းမုန့်ဟင်းခါး", text)
+    for loan, word in [
+            ("Myaungmya Daw Cho", "မြောင်းမြ ဒေါ်ချို"),
+            ("Bogalay Daw Nyo", "ဘိုကလေး ဒေါ်ညို"),
+            ("tawchet mohinga", "တောချက်မုန့်ဟင်းခါး"),
+            ("Rakhine mohinga", "ရခိုင်မုန့်ဟင်းခါး"),
+            ("Bogale mohinga", "ဘိုကလေးမုန့်ဟင်းခါး"),
+            ("Bogalay mohinga", "ဘိုကလေးမုန့်ဟင်းခါး"),
+            ("Myaungmya mohinga", "မြောင်းမြမုန့်ဟင်းခါး"),
+            ("Pyapon mohinga", "ဖျာပုံမုန့်ဟင်းခါး"),
+            ("Pathein mohinga", "ပုသိမ်မုန့်ဟင်းခါး"),
+            ("Yangon mohinga", "ရန်ကုန်မုန့်ဟင်းခါး"),
+            ("Hinthada mohinga", "ဟင်္သာတမုန့်ဟင်းခါး"),
+            ("Madauk mohinga", "မဒေါက်မုန့်ဟင်းခါး"),
+            ("Nyaunglebin mohinga", "ညောင်လေးပင်မုန့်ဟင်းခါး"),
+            ("Pyuntaza mohinga", "ပြွန်တန်ဆာမုန့်ဟင်းခါး"),
+            ("Taungoo mohinga", "တောင်ငူမုန့်ဟင်းခါး"),
+            ("Dawei mohinga", "ထားဝယ်မုန့်ဟင်းခါး"),
+            ("Kayin mohinga", "ကရင်မုန့်ဟင်းခါး"),
+            ("Mawlamyine mohinga", "မော်လမြိုင်မုန့်ဟင်းခါး"),
+            ("Mon mohinga", "မွန်မုန့်ဟင်းခါး"),
+            ("Thaton mohinga", "သထုံမုန့်ဟင်းခါး"),
+            ("Anya mohinga", "အညာမုန့်ဟင်းခါး"),
+            ("mont hin gar", "မုန့်ဟင်းခါး"),
+            ("mohinga zun", "မုန့်ဟင်းခါးဇွန်း"),
+            ("mont hin", "မုန့်ဟင်း"),
+            ("mont di", "မုန့်တီ"),
+            ("mont ti", "မုန့်တီ"),
+            ("Lower Myanmar", "မြန်မာနိုင်ငံ အောက်ပိုင်း"),
+            ("Upper Myanmar", "မြန်မာနိုင်ငံ အထက်ပိုင်း"),
+            ("national dish", "အမျိုးသား အစားအစာ"),
+            ("rice vermicelli", "မုန့်ဖတ်"),
+            ("chickpea flour", "ကုလားပဲမှုန့်"),
+            ("gram flour", "ကုလားပဲမှုန့်"),
+            ("banana stem", "ငှက်ပျောအူ"),
+            ("fish paste", "ငါးပိ"),
+            ("fish sauce", "ငံပြာရည်"),
+            ("black pepper", "ငရုတ်ကောင်း"),
+            ("pickled jujube", "ဇီးချဉ်"),
+            ("pickled jujubes", "ဇီးချဉ်"),
+            ("bean sprouts", "ပဲပင်ပေါက်"),
+            ("green beans", "ပဲသီး"),
+            ("Pyu city-states", "ပျူ မြို့ပြနိုင်ငံများ"),
+            ("Pyu city states", "ပျူ မြို့ပြနိုင်ငံများ"),
+            ("Bago Region", "ပဲခူးတိုင်း"),
+            ("Chin State", "ချင်းပြည်နယ်"),
+            ("Kayin State", "ကရင်ပြည်နယ်"),
+            ("Mon State", "မွန်ပြည်နယ်"),
+            ("Rakhine State", "ရခိုင်ပြည်နယ်"),
+            ("U Ponnya", "ဦးပုည"),
+            ("U Min", "ဦးမင်း"),
+            ("Bagyidaw", "ဘကြီးတော်"),
+            ("Konbaung", "ကုန်းဘောင်"),
+            ("alinga", "အလင်္ကာ"),
+            ("lemongrass", "စပါးလင်"),
+            ("catfish", "ငါးခူ"),
+            ("hilsa", "ငါးသလောက်"),
+            ("ngapi", "ငါးပိ"),
+            ("urad dal", "မတ်ပဲ"),
+            ("youtiao", "အီကြာကွေး"),
+            ("jaggery", "ထန်းလျက်"),
+            ("turmeric", "နနွင်း"),
+            ("cilantro", "နံနံပင်"),
+            ("coriander", "နံနံပင်"),
+            ("fritters", "အကြော်"),
+            ("fritter", "အကြော်"),
+            ("laksa", "လက်ဆာ"),
+            ("mohinga", "မုန့်ဟင်းခါး"),
+            ("mohnga", "မုန့်ဟင်းခါး"),
+            ("Myaungmya", "မြောင်းမြ"),
+            ("Nyaunglebin", "ညောင်လေးပင်"),
+            ("Kyaukpadaung", "ကျောက်ပန်းတောင်း"),
+            ("Mawlamyine", "မော်လမြိုင်"),
+            ("Hinthada", "ဟင်္သာတ"),
+            ("Pyuntaza", "ပြွန်တန်ဆာ"),
+            ("Myingyan", "မြင်းခြံ"),
+            ("Bogale", "ဘိုကလေး"),
+            ("Bogalay", "ဘိုကလေး"),
+            ("Pathein", "ပုသိမ်"),
+            ("Pyapon", "ဖျာပုံ"),
+            ("Taungoo", "တောင်ငူ"),
+            ("Madauk", "မဒေါက်"),
+            ("Thaton", "သထုံ"),
+            ("Monywa", "မုံရွာ"),
+            ("Wetlet", "ဝက်လက်"),
+            ("Shwebo", "ရွှေဘို"),
+            ("Rakhine", "ရခိုင်"),
+            ("Dawei", "ထားဝယ်"),
+            ("Kayin", "ကရင်"),
+            ("Bago", "ပဲခူး")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Lethwei labels (round 22, Wikipedia "Lethwei" infobox/
     # history/rules): spoken Burmese, voice only. "Mon State"

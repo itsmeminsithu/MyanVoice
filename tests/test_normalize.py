@@ -995,6 +995,67 @@ def test_longyi_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_mohinga_labels_and_variants():
+    # Round 26 (Wikipedia "Mohinga"): regional labels, ingredients
+    # and chat spellings convert in voice only. "Mon mohinga" is
+    # the Mon dish, never Monday; capitalised "In mohinga" is
+    # အင်း, the preposition in "in mohinga" is untouched.
+    for written, spoken in [
+            ("mohinga", "မုန့်ဟင်းခါး"),
+            ("mont hin gar", "မုန့်ဟင်းခါး"),
+            ("mont di", "မုန့်တီ"),
+            ("mont hin", "မုန့်ဟင်း"),
+            ("mohinga zun", "မုန့်ဟင်းခါးဇွန်း"),
+            ("tawchet mohinga", "တောချက်မုန့်ဟင်းခါး"),
+            ("Rakhine mohinga", "ရခိုင်မုန့်ဟင်းခါး"),
+            ("Bogale mohinga", "ဘိုကလေးမုန့်ဟင်းခါး"),
+            ("Myaungmya mohinga", "မြောင်းမြမုန့်ဟင်းခါး"),
+            ("Yangon mohinga", "ရန်ကုန်မုန့်ဟင်းခါး"),
+            ("Hinthada mohinga", "ဟင်္သာတမုန့်ဟင်းခါး"),
+            ("Taungoo mohinga", "တောင်ငူမုန့်ဟင်းခါး"),
+            ("Dawei mohinga", "ထားဝယ်မုန့်ဟင်းခါး"),
+            ("Kayin mohinga", "ကရင်မုန့်ဟင်းခါး"),
+            ("Mawlamyine mohinga", "မော်လမြိုင်မုန့်ဟင်းခါး"),
+            ("Mon mohinga", "မွန်မုန့်ဟင်းခါး"),
+            ("Thaton mohinga", "သထုံမုန့်ဟင်းခါး"),
+            ("Anya mohinga", "အညာမုန့်ဟင်းခါး"),
+            ("In mohinga", "အင်းမုန့်ဟင်းခါး"),
+            ("Irrawaddy delta", "ဧရာဝတီ မြစ်ဝကျွန်းပေါ်"),
+            ("Lower Myanmar", "မြန်မာနိုင်ငံ အောက်ပိုင်း"),
+            ("Upper Myanmar", "မြန်မာနိုင်ငံ အထက်ပိုင်း"),
+            ("national dish", "အမျိုးသား အစားအစာ"),
+            ("rice vermicelli", "မုန့်ဖတ်"),
+            ("chickpea flour", "ကုလားပဲမှုန့်"),
+            ("banana stem", "ငှက်ပျောအူ"),
+            ("fish paste", "ငါးပိ"),
+            ("fish sauce", "ငံပြာရည်"),
+            ("ngapi", "ငါးပိ"),
+            ("lemongrass", "စပါးလင်"),
+            ("catfish", "ငါးခူ"),
+            ("hilsa", "ငါးသလောက်"),
+            ("youtiao", "အီကြာကွေး"),
+            ("jaggery", "ထန်းလျက်"),
+            ("U Ponnya", "ဦးပုည"),
+            ("Bagyidaw", "ဘကြီးတော်"),
+            ("Konbaung", "ကုန်းဘောင်"),
+            ("မုန်ဟင်းခါး", "မုန့်ဟင်းခါး"),
+            ("မုန့်ဟင်းခါဆိုင်", "မုန့်ဟင်းခါးဆိုင်"),
+            ("ငပိ", "ငါးပိ"),
+            ("စပလင်", "စပါးလင်"),
+            ("အီကျာကွေး", "အီကြာကွေး")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: bare "Mon" is still Monday, lowercase "in" is the
+    # preposition, generic food words stay Latin, the standard
+    # spelling never gains a second visarga, ပထမဆုံး intact.
+    assert normalize("Mon").voice == "တနင်္လာနေ့"
+    assert normalize("in mohinga").voice == "in မုန့်ဟင်းခါး"
+    assert normalize("soup").voice == "soup"
+    assert normalize("မုန့်ဟင်းခါး").voice == "မုန့်ဟင်းခါး"
+    assert normalize("ငါးပိ").voice == "ငါးပိ"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

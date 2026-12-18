@@ -164,3 +164,11 @@
   yadaya story and colonial-era anecdotes are left out.
   "Seikkhun" (စိတ္တခွန်) and "Kaka zin" (ကာကာဇင်) spellings are
   phonetic, pending native-ear confirmation.
+- Mohinga sentences/hard words (added 2026-12-18) adapted from
+  English Wikipedia "Mohinga" (https://en.wikipedia.org/wiki/Mohinga),
+  CC BY-SA — lead, description/ingredients, history and regional
+  varieties sections. English labels (mont hin gar, tawchet,
+  ngapi, Mon/In mohinga, Irrawaddy delta) drove round-26 fixes;
+  note "Mon mohinga" was being read as Monday before this round.
+  Sentence bank keeps only uncontested facts; the commoner's-dish
+  origin conclusion is left as the article's own framing.
