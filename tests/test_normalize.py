@@ -1117,6 +1117,80 @@ def test_burmese_tofu_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_lahpet_forms_labels_and_variants():
+    # Round 28 (Wikipedia "Lahpet"): forms, grades, preparation
+    # styles and brands spoken in Burmese, voice only; screen
+    # keeps the written form. "Mon lahpet" must never read as
+    # Monday; "pickled tea salad" was half-converted before.
+    for written, spoken in [
+            ("Mon lahpet", "မွန်လက်ဖက်"),
+            ("pickled tea salad", "လက်ဖက်သုပ်"),
+            ("Burmese tea leaf salad", "လက်ဖက်သုပ်"),
+            ("lahpet thohk", "လက်ဖက်သုပ်"),
+            ("laphet thoke", "လက်ဖက်သုပ်"),
+            ("Mandalay lahpet", "မန္တလေးလက်ဖက်"),
+            ("Yangon lahpet", "ရန်ကုန်လက်ဖက်"),
+            ("A-hlu lahpet", "အလှူလက်ဖက်"),
+            ("taw laphet", "တောလက်ဖက်"),
+            ("Nibbinda laphet", "နိဗ္ဗိန္ဒလက်ဖက်"),
+            ("zayan lahpet", "ဇယန်းလက်ဖက်"),
+            ("lahpet chauk", "လက်ဖက်ခြောက်"),
+            ("a-gyan gyauk", "အကြမ်းခြောက်"),
+            ("acho gyauk", "အချိုခြောက်"),
+            ("yei-nway gyan", "ရေနွေးကြမ်း"),
+            ("lahpet-yei gyan", "လက်ဖက်ရည်ကြမ်း"),
+            ("lahpetyei gyo", "လက်ဖက်ရည်ချို"),
+            ("sweet Burmese milk tea", "လက်ဖက်ရည်ချို"),
+            ("lahpet so", "လက်ဖက်စို"),
+            ("lahpet ohk", "လက်ဖက်အုပ်"),
+            ("golden bracelet", "ရွှေလက်ကောက်"),
+            ("shwephi", "ရွှေဖီ"), ("zayan", "ဇယန်း"),
+            ("Laphet Myittaza", "လက်ဖက်မေတ္တာစာ"),
+            ("hsun kyway", "ဆွမ်းကျွေး"),
+            ("shinbyu", "ရှင်ပြုပွဲ"),
+            ("gyin thoke", "ဂျင်းသုပ်"),
+            ("ginger salad", "ဂျင်းသုပ်"),
+            ("Hna-pyan gyaw", "နှစ်ပြန်ကြော်"),
+            ("Ayee Taung", "အရီးတောင်"),
+            ("Pinpyo Ywetnu", "ပင်ပျိုရွက်နု"),
+            ("Kyetcheini", "ကြက်ခြေနီ"),
+            ("Namhsan", "နမ့်ဆန်"), ("Tawngpeng", "တောင်ပိုင်"),
+            ("Palaung", "ပလောင်"), ("Ta'ang", "တအာင်း"),
+            ("Alaungsithu", "အလောင်းစည်သူ"),
+            ("Pagan dynasty", "ပုဂံခေတ်"),
+            ("miang kham", "မြင်ခမ်း"),
+            ("sesame oil", "နှမ်းဆီ"),
+            ("toasted sesame", "နှမ်းလှော်"),
+            ("fried garlic", "ကြက်သွန်ဖြူကြော်"),
+            ("dried shrimp", "ပုစွန်ခြောက်"),
+            ("shredded cabbage", "ဂေါ်ဖီထုပ်မျှင်"),
+            ("green chillies", "ငရုတ်သီးစိမ်း"),
+            ("lime juice", "သံပရာရည်"),
+            ("star fruit", "စောင်းလျားသီး"),
+            ("palm wine", "ထန်းရည်"),
+            ("tea shops", "လက်ဖက်ရည်ဆိုင်များ"),
+            ("lacquerware", "ယွန်းထည်"),
+            ("laphek", "လက်ဖက်"), ("leppek", "လက်ဖက်"),
+            ("lek-pek", "လက်ဖက်"), ("l'phak", "လက်ဖက်"),
+            ("ရေနွေးကျမ်း", "ရေနွေးကြမ်း"),
+            ("လက်ဖက်ရည်ကျမ်း", "လက်ဖက်ရည်ကြမ်း"),
+            ("လဖက်ရည်", "လက်ဖက်ရည်"),
+            ("လက်ဖတ်သုပ်", "လက်ဖက်သုပ်"),
+            ("အလှူလဖက်", "အလှူလက်ဖက်")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: bare tea/ginger/sesame stay Latin, Mon is Monday,
+    # ကျမ still expands alone, standard spellings unchanged.
+    assert normalize("tea").voice == "tea"
+    assert normalize("ginger").voice == "ginger"
+    assert normalize("sesame").voice == "sesame"
+    assert normalize("Mon").voice == "တနင်္လာနေ့"
+    assert normalize("ကျမ").voice == "ကျွန်မ"
+    assert normalize("လက်ဖက်သုပ်").voice == "လက်ဖက်သုပ်"
+    assert normalize("ရေနွေးကြမ်း").voice == "ရေနွေးကြမ်း"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

@@ -183,3 +183,16 @@
   the southern-China vs Shan State origin question is left open
   as the article leaves it. "Won ta hpo" (ဝမ်တဖိုး) is
   phonetic, pending native-ear confirmation.
+- Lahpet sentences/hard words (added 2026-12-18) adapted from
+  English Wikipedia "Lahpet" (https://en.wikipedia.org/wiki/Lahpet),
+  CC BY-SA — lead, forms/quality grades, history, cultivation,
+  processing and preparation-styles sections. English labels
+  (lahpet thohk, a-gyan gyauk, yei-nway gyan, lahpet ohk,
+  A-hlu/Mandalay/Yangon/taw/Nibbinda lahpet, shwephi, zayan,
+  hsun kyway, shinbyu, gyin thoke, miang kham) and chat spellings
+  (လဖက်, ရေနွေးကျမ်း) drove round-28 fixes; note "Mon lahpet" was
+  being read as Monday and "pickled tea salad" half-converted
+  before this round. Sentence bank keeps only uncontested facts;
+  the 2009 dye scandal and recent conflict/supply claims are
+  left out. Brand/grade spellings (Shwe Toak ရွှေတောက်, miang
+  မြင်) are phonetic, pending native-ear confirmation.

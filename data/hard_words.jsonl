@@ -162,3 +162,9 @@
 {"text": "တို့ဖူးနွေး ပူပူနွေးနွေး စားကြပါတယ်။", "must_say": "တို့ဖူးနွေး", "must_not_say": ["တိုဖူးနွေး"], "note": "to hpu nway warm tofu, Burmese tofu article"}
 {"text": "ပဲပြားကို ပဲနို့နဲ့ လုပ်ပါတယ်။", "must_say": "ပဲပြား", "must_not_say": [], "note": "pe bya Chinese/soy tofu, Burmese tofu article"}
 {"text": "မုန်ညင်းချဉ်နဲ့ ရှမ်းခေါက်ဆွဲ စားပါတယ်။", "must_say": "မုန်ညင်းချဉ်", "must_not_say": ["မုန်ညင်းချင်"], "note": "monnyingyin pickled mustard greens, Burmese tofu article"}
+{"text": "လက်ဖက်အုပ်ထဲမှာ လက်ဖက်သုပ် ထည့်ထားပါတယ်။", "must_say": "လက်ဖက်အုပ်", "must_not_say": [], "note": "lahpet ohk lacquerware dish, Lahpet article"}
+{"text": "အလှူလက်ဖက် တည်ခင်းကြပါတယ်။", "must_say": "အလှူလက်ဖက်", "must_not_say": ["အလှူလဖက်"], "note": "A-hlu lahpet ceremonial, Lahpet article"}
+{"text": "ရေနွေးကြမ်း တစ်ခွက် ပေးပါ။", "must_say": "ရေနွေးကြမ်း", "must_not_say": ["ရေနွေးကျွန်မ်း"], "note": "yei-nway gyan plain tea, Lahpet article"}
+{"text": "ရွှေဖီလက်ဖက် အရသာ ကောင်းပါတယ်။", "must_say": "ရွှေဖီ", "must_not_say": [], "note": "shwephi top grade, Lahpet article"}
+{"text": "နိဗ္ဗိန္ဒလက်ဖက်ဟာ ပြည်မြို့က ဒေသထွက် ဖြစ်ပါတယ်။", "must_say": "နိဗ္ဗိန္ဒ", "must_not_say": [], "note": "Nibbinda taw laphet, Lahpet article"}
+{"text": "ဆွမ်းကျွေးပွဲမှာ လက်ဖက်သုပ် တည်ခင်းပါတယ်။", "must_say": "ဆွမ်းကျွေး", "must_not_say": [], "note": "hsun kyway offering meal, Lahpet article"}
