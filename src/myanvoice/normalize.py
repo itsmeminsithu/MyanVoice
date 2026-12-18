@@ -286,6 +286,16 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ငပိ": "ငါးပိ",
     "စပလင်": "စပါးလင်",
     "အီကျာကွေး": "အီကြာကွေး",
+    # Burmese tofu spellings (round 27): the article itself writes
+    # တိုဖူး (no dot) and တိုဖူးခြောက်း (spare visarga); chat
+    # writes သုတ် for သုပ် and ကျော် for ကြော်. Voice canonical
+    # is တို့ဖူး, as in the round-15 တိုဟူး mapping.
+    "တိုဖူးခြောက်း": "တို့ဖူးခြောက်",
+    "တိုဖူးသုတ်": "တို့ဖူးသုပ်",
+    "တို့ဖူးသုတ်": "တို့ဖူးသုပ်",
+    "တိုဖူးကျော်": "တို့ဖူးကြော်",
+    "နှစ်ပြန်ကျော်": "နှစ်ပြန်ကြော်",
+    "တိုဖူး": "တို့ဖူး",
 }
 
 
@@ -736,6 +746,74 @@ def _voice_text(text: str) -> str:
             ("jetty", "လှေဆိပ်"),
             ("festival", "ပွဲတော်"),
             ("depth", "အနက်")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Burmese tofu labels (round 27, Wikipedia "Burmese tofu"):
+    # spoken Burmese, voice only. Long phrases first, and before
+    # the Mohinga block so "tofu fritters" is not eaten as
+    # "tofu အကြော်" and before "byaw" (ဗျော) below. Bare
+    # "tofu"/"rice"/"salad" stay Latin: bare tofu alone is
+    # ambiguous (တို့ဖူး chickpea vs ပဲပြား soy), compounds
+    # convert. "won ta hpo" (ဝမ်တဖိုး) is phonetic, pending
+    # native-ear confirmation.
+    for loan, word in [
+            ("Burmese tofu salad", "တို့ဖူးသုပ်"),
+            ("Burmese tofu crackers", "တို့ဖူးခြောက်"),
+            ("Burmese tofu fritters", "တို့ဖူးကြော်"),
+            ("Burmese tofu", "တို့ဖူး"),
+            ("Shan tofu salad", "ရှမ်းတို့ဖူးသုပ်"),
+            ("Shan tofu", "ရှမ်းတို့ဖူး"),
+            ("Chinese tofu", "ပဲပြား"),
+            ("stinky tofu", "ဆီတို့ဖူး"),
+            ("tofu salad", "တို့ဖူးသုပ်"),
+            ("tofu fritters", "တို့ဖူးကြော်"),
+            ("tofu crackers", "တို့ဖူးခြောက်"),
+            ("rice tofu", "ဆန်တဖိုး"),
+            ("warm tofu", "တို့ဖူးနွေး"),
+            ("soft tofu", "တို့ဖူးပျော့"),
+            ("to hpu gyaw thouk", "တို့ဖူးကြော်သုပ်"),
+            ("to hpu gyauk kyaw", "တို့ဖူးခြောက်ကြော်"),
+            ("to hpu gyauk", "တို့ဖူးခြောက်"),
+            ("to hpu gyaw", "တို့ဖူးကြော်"),
+            ("to hpu thouk", "တို့ဖူးသုပ်"),
+            ("to hpu thoke", "တို့ဖူးသုပ်"),
+            ("to hpu nway", "တို့ဖူးနွေး"),
+            ("to hpu byaw", "တို့ဖူးပျော့"),
+            ("to hpu gyet", "တို့ဖူးချက်"),
+            ("si to hpu", "ဆီတို့ဖူး"),
+            ("won ta hpo", "ဝမ်တဖိုး"),
+            ("hsan ta hpo", "ဆန်တဖိုး"),
+            ("hsan to hpu", "ဆန်တဖိုး"),
+            ("pe bya", "ပဲပြား"),
+            ("pe hmont", "ပဲမှုန့်"),
+            ("hsan hmont", "ဆန်မှုန့်"),
+            ("mont hmont", "မုန့်မှုန့်"),
+            ("kala be", "ကုလားပဲ"),
+            ("zadaw be", "စားတော်ပဲ"),
+            ("chana dal", "ကုလားပဲ"),
+            ("besan flour", "ကုလားပဲမှုန့်"),
+            ("yellow split peas", "စားတော်ပဲ"),
+            ("split peas", "ပဲခြမ်း"),
+            ("soy milk", "ပဲနို့"),
+            ("beancurd", "ပဲပြား"),
+            ("bean curd", "ပဲပြား"),
+            ("glutinous rice", "ကောက်ညှင်း"),
+            ("kauk hnyin baung", "ကောက်ညှင်းပေါင်း"),
+            ("kauk hnyin", "ကောက်ညှင်း"),
+            ("nan gyi thouk", "နန်းကြီးသုပ်"),
+            ("nan gyi thoke", "နန်းကြီးသုပ်"),
+            ("Shan khauk swe", "ရှမ်းခေါက်ဆွဲ"),
+            ("Shan noodles", "ရှမ်းခေါက်ဆွဲ"),
+            ("pickled mustard greens", "မုန်ညင်းချဉ်"),
+            ("monnyingyin", "မုန်ညင်းချဉ်"),
+            ("peanut oil", "မြေပဲဆီ"),
+            ("dark soy sauce", "ပဲငံပြာရည်အနက်"),
+            ("soy sauce", "ပဲငံပြာရည်"),
+            ("rice vinegar", "ဆန်ရှာလကာရည်"),
+            ("Yunnan", "ယူနန်"),
+            ("polenta", "ပိုလင်တာ"),
+            ("besan", "ကုလားပဲမှုန့်"),
+            ("to hpu", "တို့ဖူး"),
+            ("tohu", "တို့ဖူး")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Longyi labels (round 25, Wikipedia "Longyi"): spoken
     # Burmese, voice only. Long phrases first; "Mon longyi" must

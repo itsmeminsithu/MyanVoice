@@ -172,3 +172,14 @@
   note "Mon mohinga" was being read as Monday before this round.
   Sentence bank keeps only uncontested facts; the commoner's-dish
   origin conclusion is left as the article's own framing.
+- Burmese tofu sentences/hard words (added 2026-12-18) adapted from
+  English Wikipedia "Burmese tofu"
+  (https://en.wikipedia.org/wiki/Shan_tofu), CC BY-SA — lead,
+  varieties/etymology and preparation (fried/salad/curried)
+  sections. English labels (to hpu gyaw/thouk/nway/byaw,
+  hsan ta hpo, pe bya, besan, kauk hnyin baung, monnyingyin)
+  and the article's own တိုဖူး / တိုဖူးခြောက်း spellings drove
+  round-27 fixes. Sentence bank keeps only uncontested facts;
+  the southern-China vs Shan State origin question is left open
+  as the article leaves it. "Won ta hpo" (ဝမ်တဖိုး) is
+  phonetic, pending native-ear confirmation.

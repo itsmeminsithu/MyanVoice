@@ -156,3 +156,9 @@
 {"text": "ငံပြာရည် ထည့်ပြီး စားပါတယ်။", "must_say": "ငံပြာရည်", "must_not_say": [], "note": "fish sauce, Mohinga article"}
 {"text": "စပါးလင် အနံ့ မွှေးပါတယ်။", "must_say": "စပါးလင်", "must_not_say": ["စပလင်"], "note": "lemongrass, Mohinga article"}
 {"text": "ငှက်ပျောအူ နုနုလေး ပါပါတယ်။", "must_say": "ငှက်ပျောအူ", "must_not_say": [], "note": "banana stem, Mohinga article"}
+{"text": "တို့ဖူးသုပ် တစ်ပွဲ ပေးပါ။", "must_say": "တို့ဖူးသုပ်", "must_not_say": ["တိုဖူးသုတ်"], "note": "to hpu thouk salad, Burmese tofu article"}
+{"text": "နှစ်ပြန်ကြော် ပူပူလေး စားချင်ပါတယ်။", "must_say": "နှစ်ပြန်ကြော်", "must_not_say": ["နှစ်ပြန်ကျော်"], "note": "hnapyan gyaw twice-fried, Burmese tofu article"}
+{"text": "ဆန်တဖိုး အဖြူရောင် ဖြစ်ပါတယ်။", "must_say": "ဆန်တဖိုး", "must_not_say": [], "note": "hsan ta hpo rice tofu, Burmese tofu article"}
+{"text": "တို့ဖူးနွေး ပူပူနွေးနွေး စားကြပါတယ်။", "must_say": "တို့ဖူးနွေး", "must_not_say": ["တိုဖူးနွေး"], "note": "to hpu nway warm tofu, Burmese tofu article"}
+{"text": "ပဲပြားကို ပဲနို့နဲ့ လုပ်ပါတယ်။", "must_say": "ပဲပြား", "must_not_say": [], "note": "pe bya Chinese/soy tofu, Burmese tofu article"}
+{"text": "မုန်ညင်းချဉ်နဲ့ ရှမ်းခေါက်ဆွဲ စားပါတယ်။", "must_say": "မုန်ညင်းချဉ်", "must_not_say": ["မုန်ညင်းချင်"], "note": "monnyingyin pickled mustard greens, Burmese tofu article"}

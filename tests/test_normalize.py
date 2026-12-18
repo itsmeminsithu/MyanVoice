@@ -1056,6 +1056,67 @@ def test_mohinga_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_burmese_tofu_labels_and_variants():
+    # Round 27 (Wikipedia "Burmese tofu"): labels spoken in
+    # Burmese, voice only; screen keeps the written form.
+    for written, spoken in [
+            ("Burmese tofu", "တို့ဖူး"),
+            ("Shan tofu", "ရှမ်းတို့ဖူး"),
+            ("Burmese tofu salad", "တို့ဖူးသုပ်"),
+            ("tofu fritters", "တို့ဖူးကြော်"),
+            ("tofu crackers", "တို့ဖူးခြောက်"),
+            ("Chinese tofu", "ပဲပြား"),
+            ("stinky tofu", "ဆီတို့ဖူး"),
+            ("rice tofu", "ဆန်တဖိုး"),
+            ("warm tofu", "တို့ဖူးနွေး"),
+            ("soft tofu", "တို့ဖူးပျော့"),
+            ("to hpu gyaw thouk", "တို့ဖူးကြော်သုပ်"),
+            ("to hpu gyauk kyaw", "တို့ဖူးခြောက်ကြော်"),
+            ("to hpu gyauk", "တို့ဖူးခြောက်"),
+            ("to hpu gyaw", "တို့ဖူးကြော်"),
+            ("to hpu thouk", "တို့ဖူးသုပ်"),
+            ("to hpu nway", "တို့ဖူးနွေး"),
+            ("to hpu byaw", "တို့ဖူးပျော့"),
+            ("to hpu gyet", "တို့ဖူးချက်"),
+            ("si to hpu", "ဆီတို့ဖူး"),
+            ("hsan ta hpo", "ဆန်တဖိုး"),
+            ("pe bya", "ပဲပြား"),
+            ("pe hmont", "ပဲမှုန့်"),
+            ("hsan hmont", "ဆန်မှုန့်"),
+            ("kala be", "ကုလားပဲ"),
+            ("zadaw be", "စားတော်ပဲ"),
+            ("besan flour", "ကုလားပဲမှုန့်"),
+            ("yellow split peas", "စားတော်ပဲ"),
+            ("soy milk", "ပဲနို့"),
+            ("beancurd", "ပဲပြား"),
+            ("glutinous rice", "ကောက်ညှင်း"),
+            ("kauk hnyin baung", "ကောက်ညှင်းပေါင်း"),
+            ("nan gyi thouk", "နန်းကြီးသုပ်"),
+            ("Shan khauk swe", "ရှမ်းခေါက်ဆွဲ"),
+            ("Shan noodles", "ရှမ်းခေါက်ဆွဲ"),
+            ("pickled mustard greens", "မုန်ညင်းချဉ်"),
+            ("monnyingyin", "မုန်ညင်းချဉ်"),
+            ("peanut oil", "မြေပဲဆီ"),
+            ("soy sauce", "ပဲငံပြာရည်"),
+            ("Yunnan", "ယူနန်"),
+            ("to hpu", "တို့ဖူး"),
+            ("tohu", "တို့ဖူး"),
+            ("တိုဖူး", "တို့ဖူး"),
+            ("တိုဖူးခြောက်း", "တို့ဖူးခြောက်"),
+            ("တိုဖူးသုတ်", "တို့ဖူးသုပ်"),
+            ("တိုဖူးကျော်", "တို့ဖူးကြော်"),
+            ("နှစ်ပြန်ကျော်", "နှစ်ပြန်ကြော်")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: bare tofu/rice/salad stay Latin (ambiguous or too
+    # generic alone), standard တို့ဖူး unchanged, ပထမဆုံး intact.
+    assert normalize("tofu").voice == "tofu"
+    assert normalize("rice").voice == "rice"
+    assert normalize("salad").voice == "salad"
+    assert normalize("တို့ဖူး").voice == "တို့ဖူး"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
