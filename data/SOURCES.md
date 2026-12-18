@@ -196,3 +196,13 @@
   the 2009 dye scandal and recent conflict/supply claims are
   left out. Brand/grade spellings (Shwe Toak ရွှေတောက်, miang
   မြင်) are phonetic, pending native-ear confirmation.
+- Meeshay sentences/hard words (added 2026-12-19) adapted from
+  English Wikipedia "Meeshay" (https://en.wikipedia.org/wiki/Meeshay),
+  CC BY-SA — lead, accompaniments and Mogok/Mandalay/Myay-oh
+  variation sections. English labels (meeshay/mi shay/mee shei,
+  mohnyin tjin, Shan khauk swè, Ohn no khao swe, Nan gyi thohk)
+  and chat spellings (မြီးရှေး, ရှမ်းခါက်ဆွဲ) drove round-29
+  fixes; note မြီးရှေး was gaining a spare visarga before this
+  round. Sentence bank keeps only uncontested facts; the mixian
+  origin is left as the article's framing and mixian (မီရှန်) is
+  phonetic, pending native-ear confirmation.

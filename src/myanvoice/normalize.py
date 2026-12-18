@@ -307,6 +307,19 @@ SPELLING_VARIANTS: dict[str, str] = {
     "လက်ဖတ်ရည်": "လက်ဖက်ရည်",
     "လဖက်ရည်": "လက်ဖက်ရည်",
     "လဖက်": "လက်ဖက်",
+    # Meeshay chat spellings (round 29): မြီးရှေး gained a spare
+    # visarga from the မြီးရှေ variant (longer key must win),
+    # medial dropped in မီးရှေ, ခါက်ဆွဲ / ခေါပ်ဆွဲ for
+    # ခေါက်ဆွဲ, သုတ် for သုပ်, ချင် for ချဉ်.
+    "မြီးရှေး": "မြီးရှည်",
+    "မီးရှေ": "မြီးရှည်",
+    "ရှမ်းခါက်ဆွဲ": "ရှမ်းခေါက်ဆွဲ",
+    "ရှမ်းခေါပ်ဆွဲ": "ရှမ်းခေါက်ဆွဲ",
+    "အုန်းနို့ခါက်ဆွဲ": "အုန်းနို့ခေါက်ဆွဲ",
+    "ခါက်ဆွဲ": "ခေါက်ဆွဲ",
+    "နန်းကြီးသုတ်": "နန်းကြီးသုပ်",
+    "ရှမ်းခေါက်ဆွဲသုတ်": "ရှမ်းခေါက်ဆွဲသုပ်",
+    "မုန်ညင်းချင်": "မုန်ညင်းချဉ်",
 }
 
 
@@ -570,6 +583,81 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Meeshay / Shan noodle labels (round 29, Wikipedia
+    # "Meeshay"): spoken Burmese, voice only. Before the lahpet
+    # blocks so compounds win. Bare "noodles"/"meat"/"soup"/
+    # "Mandalay" stay Latin, compounds convert. "khao soi" alone
+    # is the Thai coconut dish (အုန်းနို့ခေါက်ဆွဲ); the Shan
+    # compound and "kao soi" are ရှမ်းခေါက်ဆွဲ. mixian is
+    # phonetic, pending native-ear confirmation.
+    for loan, word in [
+            ("Crossing-the-bridge noodles", "တံတားကျော်ခေါက်ဆွဲ"),
+            ("crossing the bridge noodles", "တံတားကျော်ခေါက်ဆွဲ"),
+            ("fried Burmese tofu fritters", "တို့ဖူးကြော်"),
+            ("Burmese tofu fritters", "တို့ဖူးကြော်"),
+            ("salted fermented soybeans", "ပဲပုပ်"),
+            ("fermented soybeans", "ပဲပုပ်"),
+            ("Mogok meeshay", "မိုးကုတ်မြီးရှည်"),
+            ("Mandalay meeshay", "မန္တလေးမြီးရှည်"),
+            ("Myay-oh meeshay", "မြေအိုးမြီးရှည်"),
+            ("myay oh meeshay", "မြေအိုးမြီးရှည်"),
+            ("claypot meeshay", "မြေအိုးမြီးရှည်"),
+            ("clay pot meeshay", "မြေအိုးမြီးရှည်"),
+            ("Shan meeshay", "ရှမ်းမြီးရှည်"),
+            ("Shan khauk swè", "ရှမ်းခေါက်ဆွဲ"),
+            ("Shan khauk swe", "ရှမ်းခေါက်ဆွဲ"),
+            ("Shan khao soi", "ရှမ်းခေါက်ဆွဲ"),
+            ("Ohn no khao swè", "အုန်းနို့ခေါက်ဆွဲ"),
+            ("Ohn no khao swe", "အုန်းနို့ခေါက်ဆွဲ"),
+            ("ohn no khauk swe", "အုန်းနို့ခေါက်ဆွဲ"),
+            ("Nan gyi thohk", "နန်းကြီးသုပ်"),
+            ("nan gyi thoke", "နန်းကြီးသုပ်"),
+            ("mohnyin tjin", "မုန်ညင်းချဉ်"),
+            ("mohnyin chin", "မုန်ညင်းချဉ်"),
+            ("monnyin chin", "မုန်ညင်းချဉ်"),
+            ("rice flour gel", "ဆန်မှုန့်ကျို"),
+            ("rice flour glop", "ဆန်မှုန့်ကျို"),
+            ("fried peanut oil", "မြေပဲဆီချက်"),
+            ("crisp fried onions", "ကြက်သွန်နီကြော်"),
+            ("crispy fried onions", "ကြက်သွန်နီကြော်"),
+            ("blanched bean sprouts", "ပဲပင်ပေါက်ပြုတ်"),
+            ("pickled daikon", "မုန်လာဥချဉ်"),
+            ("pickled mustard greens", "မုန်ညင်းချဉ်"),
+            ("mustard greens", "မုန်ညင်းရွက်"),
+            ("crushed garlic", "ကြက်သွန်ဖြူထောင်း"),
+            ("chilli flakes", "ငရုတ်သီးမှုန့်"),
+            ("chili flakes", "ငရုတ်သီးမှုန့်"),
+            ("chilli oil", "ငရုတ်သီးဆီ"),
+            ("chili oil", "ငရုတ်သီးဆီ"),
+            ("spring onions", "ကြက်သွန်မြိတ်"),
+            ("fresh vegetables", "ဟင်းသီးဟင်းရွက်လတ်လတ်"),
+            ("Eastern Myanmar", "မြန်မာနိုင်ငံ အရှေ့ပိုင်း"),
+            ("light lunch", "နေ့လယ်စာ အပေါ့စား"),
+            ("rice noodles", "ဆန်ခေါက်ဆွဲ"),
+            ("flat noodles", "ခေါက်ဆွဲပြား"),
+            ("round noodles", "ခေါက်ဆွဲလုံး"),
+            ("wheat noodles", "ဂျုံခေါက်ဆွဲ"),
+            ("egg noodles", "ကြက်ဥခေါက်ဆွဲ"),
+            ("meat sauce", "အသားဟင်း"),
+            ("fried batter", "မုန့်နှစ်ကြော်"),
+            ("chicken broth", "ကြက်ပြုတ်ရည်"),
+            ("clear soup", "ဟင်းရည်ကြည်"),
+            ("cane vinegar", "ကြံရှာလကာရည်"),
+            ("rice wine", "ဆန်ဝိုင်"),
+            ("clay pot", "မြေအိုး"),
+            ("claypot", "မြေအိုး"),
+            ("Yunnanese", "ယူနန်လူမျိုး"),
+            ("breakfast", "မနက်စာ"),
+            ("brunch", "မနက်ခင်းစာ"),
+            ("scallions", "ကြက်သွန်မြိတ်"),
+            ("consommé", "ဟင်းရည်ကြည်"),
+            ("daikon", "မုန်လာဥဖြူ"),
+            ("meeshay", "မြီးရှည်"), ("mi shay", "မြီးရှည်"),
+            ("mee shay", "မြီးရှည်"), ("mee shei", "မြီးရှည်"),
+            ("khao soi", "အုန်းနို့ခေါက်ဆွဲ"),
+            ("kao soi", "ရှမ်းခေါက်ဆွဲ"),
+            ("mixian", "မီရှန်")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Lahpet forms/history/preparation labels (round 28, Wikipedia
     # "Lahpet"): spoken Burmese, voice only. Before the round-19
     # laphet block so compounds win ("pickled tea salad" was

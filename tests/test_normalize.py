@@ -1191,6 +1191,55 @@ def test_lahpet_forms_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+
+def test_meeshay_labels_and_variants():
+    # Round 29 (Wikipedia "Meeshay"): dish variants, sides and
+    # ingredients spoken in Burmese, voice only. Bare khao soi is
+    # the Thai coconut dish; Shan khao soi / kao soi are Shan.
+    for written, spoken in [
+            ("Meeshay", "မြီးရှည်"), ("mi shay", "မြီးရှည်"),
+            ("mee shay", "မြီးရှည်"), ("mee shei", "မြီးရှည်"),
+            ("Mogok meeshay", "မိုးကုတ်မြီးရှည်"),
+            ("Mandalay meeshay", "မန္တလေးမြီးရှည်"),
+            ("Myay-oh meeshay", "မြေအိုးမြီးရှည်"),
+            ("claypot meeshay", "မြေအိုးမြီးရှည်"),
+            ("mohnyin tjin", "မုန်ညင်းချဉ်"),
+            ("Shan khauk swè", "ရှမ်းခေါက်ဆွဲ"),
+            ("Shan khao soi", "ရှမ်းခေါက်ဆွဲ"),
+            ("kao soi", "ရှမ်းခေါက်ဆွဲ"),
+            ("khao soi", "အုန်းနို့ခေါက်ဆွဲ"),
+            ("Ohn no khao swe", "အုန်းနို့ခေါက်ဆွဲ"),
+            ("Nan gyi thohk", "နန်းကြီးသုပ်"),
+            ("Crossing-the-bridge noodles", "တံတားကျော်ခေါက်ဆွဲ"),
+            ("rice noodles", "ဆန်ခေါက်ဆွဲ"),
+            ("rice flour gel", "ဆန်မှုန့်ကျို"),
+            ("fried peanut oil", "မြေပဲဆီချက်"),
+            ("chilli oil", "ငရုတ်သီးဆီ"),
+            ("spring onions", "ကြက်သွန်မြိတ်"),
+            ("crisp fried onions", "ကြက်သွန်နီကြော်"),
+            ("pickled daikon", "မုန်လာဥချဉ်"),
+            ("blanched bean sprouts", "ပဲပင်ပေါက်ပြုတ်"),
+            ("crushed garlic", "ကြက်သွန်ဖြူထောင်း"),
+            ("salted fermented soybeans", "ပဲပုပ်"),
+            ("mustard greens", "မုန်ညင်းရွက်"),
+            ("chicken broth", "ကြက်ပြုတ်ရည်"),
+            ("fried Burmese tofu fritters", "တို့ဖူးကြော်"),
+            ("Eastern Myanmar", "မြန်မာနိုင်ငံ အရှေ့ပိုင်း"),
+            ("မြီးရှေး", "မြီးရှည်"), ("မီးရှေ", "မြီးရှည်"),
+            ("ရှမ်းခါက်ဆွဲ", "ရှမ်းခေါက်ဆွဲ"),
+            ("ရှမ်းခေါပ်ဆွဲ", "ရှမ်းခေါက်ဆွဲ"),
+            ("မုန်ညင်းချင်", "မုန်ညင်းချဉ်"),
+            ("နန်းကြီးသုတ်", "နန်းကြီးသုပ်")]:
+        result = normalize(written)
+        assert result.voice == spoken, (written, result.voice)
+        assert result.screen == written
+    # Guards: bare generics stay Latin, standards unchanged.
+    assert normalize("noodles").voice == "noodles"
+    assert normalize("Mandalay").voice == "Mandalay"
+    assert normalize("မြီးရှည်").voice == "မြီးရှည်"
+    assert normalize("ရှမ်းခေါက်ဆွဲ").voice == "ရှမ်းခေါက်ဆွဲ"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

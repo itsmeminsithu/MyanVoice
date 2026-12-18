@@ -168,3 +168,9 @@
 {"text": "ရွှေဖီလက်ဖက် အရသာ ကောင်းပါတယ်။", "must_say": "ရွှေဖီ", "must_not_say": [], "note": "shwephi top grade, Lahpet article"}
 {"text": "နိဗ္ဗိန္ဒလက်ဖက်ဟာ ပြည်မြို့က ဒေသထွက် ဖြစ်ပါတယ်။", "must_say": "နိဗ္ဗိန္ဒ", "must_not_say": [], "note": "Nibbinda taw laphet, Lahpet article"}
 {"text": "ဆွမ်းကျွေးပွဲမှာ လက်ဖက်သုပ် တည်ခင်းပါတယ်။", "must_say": "ဆွမ်းကျွေး", "must_not_say": [], "note": "hsun kyway offering meal, Lahpet article"}
+{"text": "မြီးရှည် တစ်ပွဲ ပေးပါ။", "must_say": "မြီးရှည်", "must_not_say": ["မြီးရှေး", "မီးရှေ"], "note": "meeshay rice noodles, Meeshay article"}
+{"text": "မိုးကုတ်မြီးရှည် စားချင်ပါတယ်။", "must_say": "မိုးကုတ်မြီးရှည်", "must_not_say": ["မိုးကုတ်မြီးရှေး"], "note": "Mogok meeshay, Meeshay article"}
+{"text": "မန္တလေးမြီးရှည်မှာ ပဲပုပ် ပါပါတယ်။", "must_say": "မန္တလေးမြီးရှည်", "must_not_say": [], "note": "Mandalay meeshay, Meeshay article"}
+{"text": "မြေအိုးမြီးရှည် ပူပူလေး ဖြစ်ပါတယ်။", "must_say": "မြေအိုးမြီးရှည်", "must_not_say": [], "note": "Myay-oh claypot meeshay, Meeshay article"}
+{"text": "ရှမ်းခေါက်ဆွဲ ဟင်းရည်နဲ့ စားပါတယ်။", "must_say": "ရှမ်းခေါက်ဆွဲ", "must_not_say": ["ရှမ်းခါက်ဆွဲ"], "note": "Shan khauk swe, Meeshay article"}
+{"text": "အုန်းနို့ခေါက်ဆွဲ ချက်စားကြပါတယ်။", "must_say": "အုန်းနို့ခေါက်ဆွဲ", "must_not_say": ["အုန်းနို့ခါက်ဆွဲ"], "note": "Ohn no khao swe, Meeshay see-also"}
