@@ -264,6 +264,16 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ဆိုင်ဝိုင်း": "ဆိုင်းဝိုင်း",
     "စောင့်ကောက်": "စောင်းကောက်",
     "ပတ်တလား": "ပတ္တလား",
+    # Longyi chat spellings (round 25): medial-ra for medial-ya in
+    # လုံချည်, colloquial ထမီ for ထဘီ, dropped vowel in ပုဆိုး,
+    # final consonant swapped in အချိတ်, medial-ra in
+    # ခါးတောင်းကျိုက်, shortened ပါတိတ်.
+    "လုံခြည်": "လုံချည်",
+    "ထမီ": "ထဘီ",
+    "ပဆိုး": "ပုဆိုး",
+    "အချိပ်": "အချိတ်",
+    "ခါးတောင်းကြိုက်": "ခါးတောင်းကျိုက်",
+    "ပတိတ်": "ပါတိတ်",
 }
 
 
@@ -712,6 +722,44 @@ def _voice_text(text: str) -> str:
             ("jetty", "လှေဆိပ်"),
             ("festival", "ပွဲတော်"),
             ("depth", "အနက်")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Longyi labels (round 25, Wikipedia "Longyi"): spoken
+    # Burmese, voice only. Long phrases first; "Mon longyi" must
+    # win before the weekday table reads bare "Mon" as Monday.
+    # Bare "silk"/"cotton"/"skirt" stay Latin as too generic.
+    for loan, word in [
+            ("paso hkadaung kyaik", "ပုဆိုးခါးတောင်းကျိုက်"),
+            ("taungshay paso", "တောင်ရှည်ပုဆိုး"),
+            ("Bangauk paso", "ဘန်ကောက်ပုဆိုး"),
+            ("Kala paso", "ကုလားပုဆိုး"),
+            ("Kaka zin", "ကာကာဇင်"),
+            ("a htet sint", "အထက်ဆင့်"),
+            ("Mon longyi", "မွန်လုံချည်"),
+            ("Rakhine longyi", "ရခိုင်လုံချည်"),
+            ("Kachin longyi", "ကချင်လုံချည်"),
+            ("Inle longyi", "အင်းလေးလုံချည်"),
+            ("Yaw longyi", "ယောလုံချည်"),
+            ("Seikkhun longyi", "စိတ္တခွန်လုံချည်"),
+            ("Dawei longyi", "ထားဝယ်လုံချည်"),
+            ("Zin Me longyi", "ဇင်းမယ်လုံချည်"),
+            ("yei le", "ရေလဲ"),
+            ("zat pwe", "ဇာတ်ပွဲ"),
+            ("Chiang Mai", "ချင်းမိုင်"),
+            ("htamein", "ထဘီ"),
+            ("htamain", "ထဘီ"),
+            ("acheik", "အချိတ်"),
+            ("pahso", "ပုဆိုး"),
+            ("paso", "ပုဆိုး"),
+            ("putso", "ပုဆိုး"),
+            ("batik", "ပါတိတ်"),
+            ("sarong", "ဆာရောင်"),
+            ("dhoti", "ဒိုတီ"),
+            ("georgette", "ဂျော်ဂျက်"),
+            ("satin", "ဆာတင်"),
+            ("crepe", "ကရစ်"),
+            ("calico", "ကာလီကို"),
+            ("mercerised", "မာစရိုက်"),
+            ("mercerized", "မာစရိုက်")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Lethwei labels (round 22, Wikipedia "Lethwei" infobox/
     # history/rules): spoken Burmese, voice only. "Mon State"

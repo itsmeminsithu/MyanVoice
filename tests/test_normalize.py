@@ -948,6 +948,53 @@ def test_music_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_longyi_labels_and_variants():
+    # Round 25 (Wikipedia "Longyi"): garment labels and chat
+    # spellings speak Burmese; screen text never changes.
+    for written, spoken in [
+            ("paso", "ပုဆိုး"),
+            ("pahso", "ပုဆိုး"),
+            ("putso", "ပုဆိုး"),
+            ("htamein", "ထဘီ"),
+            ("htamain", "ထဘီ"),
+            ("acheik", "အချိတ်"),
+            ("taungshay paso", "တောင်ရှည်ပုဆိုး"),
+            ("Bangauk paso", "ဘန်ကောက်ပုဆိုး"),
+            ("Kala paso", "ကုလားပုဆိုး"),
+            ("Kaka zin", "ကာကာဇင်"),
+            ("a htet sint", "အထက်ဆင့်"),
+            ("paso hkadaung kyaik", "ပုဆိုးခါးတောင်းကျိုက်"),
+            ("Mon longyi", "မွန်လုံချည်"),
+            ("Rakhine longyi", "ရခိုင်လုံချည်"),
+            ("Kachin longyi", "ကချင်လုံချည်"),
+            ("Yaw longyi", "ယောလုံချည်"),
+            ("Dawei longyi", "ထားဝယ်လုံချည်"),
+            ("Zin Me longyi", "ဇင်းမယ်လုံချည်"),
+            ("yei le", "ရေလဲ"),
+            ("zat pwe", "ဇာတ်ပွဲ"),
+            ("batik", "ပါတိတ်"),
+            ("sarong", "ဆာရောင်"),
+            ("dhoti", "ဒိုတီ"),
+            ("လုံခြည်", "လုံချည်"),
+            ("ထမီ", "ထဘီ"),
+            ("ပဆိုး", "ပုဆိုး"),
+            ("အချိပ်", "အချိတ်"),
+            ("ခါးတောင်းကြိုက်", "ခါးတောင်းကျိုက်"),
+            ("ပတိတ်", "ပါတိတ်")]:
+        n = normalize(written)
+        assert n.screen == written and n.voice == spoken, written
+    # Guards: bare "Mon" is still Monday, generic fabric words
+    # stay Latin, correct spellings untouched, ထမင်း never eaten
+    # by the ထမီ variant.
+    assert normalize("Mon").voice == "တနင်္လာနေ့"
+    assert normalize("silk").voice == "silk"
+    assert normalize("cotton").voice == "cotton"
+    assert normalize("လုံချည်").voice == "လုံချည်"
+    assert normalize("ထဘီ").voice == "ထဘီ"
+    assert "ထမင်း" in normalize("ထမင်း စားတယ်။").voice
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

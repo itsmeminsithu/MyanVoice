@@ -144,3 +144,9 @@
 {"text": "ပဉ္စင်တူရိယာ ငါးမျိုး ရှိပါတယ်။", "must_say": "ပဉ္စင်တူရိယာ", "must_not_say": [], "note": "pyissin turiya five groups, kinzi, Music of Myanmar article"}
 {"text": "မဟာဂီတ သချင်းကြီးတွေကို သင်ယူနေပါတယ်။", "must_say": "မဟာဂီတ", "must_not_say": [], "note": "Mahagita classical songs, Music of Myanmar article"}
 {"text": "ခြောက်လုံးပတ် တီးသံ မြိုင်ပါတယ်။", "must_say": "ခြောက်လုံးပတ်", "must_not_say": [], "note": "chauk lone bat six drums, Music of Myanmar article"}
+{"text": "လုံချည် ဝတ်ထားတာ ကြည့်ကောင်းပါတယ်။", "must_say": "လုံချည်", "must_not_say": ["လုံခြည်"], "note": "longyi, Longyi article"}
+{"text": "ပုဆိုးခါးတောင်းကျိုက် ဝတ်ပြီး ခြင်းလုံး ကစားပါတယ်။", "must_say": "ပုဆိုးခါးတောင်းကျိုက်", "must_not_say": [], "note": "paso hkadaung kyaik hitched longyi, Longyi article"}
+{"text": "အချိတ်ထဘီ အဆင် လှပါတယ်။", "must_say": "အချိတ်", "must_not_say": ["အချိပ်"], "note": "acheik wave pattern, Longyi article"}
+{"text": "တောင်ရှည်ပုဆိုးကို ရှေးတုန်းက ဝတ်ခဲ့ကြပါတယ်။", "must_say": "တောင်ရှည်ပုဆိုး", "must_not_say": [], "note": "taungshay paso precolonial, Longyi article"}
+{"text": "ထဘီမှာ အထက်ဆင့် ပါပါတယ်။", "must_say": "အထက်ဆင့်", "must_not_say": [], "note": "a htet sint top band, Longyi article"}
+{"text": "ဇင်းမယ်လုံချည် ဝယ်ခဲ့ပါတယ်။", "must_say": "ဇင်းမယ်လုံချည်", "must_not_say": [], "note": "Zin Me (Chiang Mai) longyi, Longyi article"}

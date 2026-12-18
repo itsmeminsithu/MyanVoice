@@ -154,3 +154,13 @@
   pattala, Mahagita, pyissin turiya, time signatures) drove
   round-24 fixes. Sentence bank keeps only uncontested facts;
   censorship/pop-history claims and artist lists are left out.
+- Longyi sentences/hard words (added 2026-12-18) adapted from
+  English Wikipedia "Longyi" (https://en.wikipedia.org/wiki/Longyi),
+  CC BY-SA — lead, history, design/style and patterns/fabrics
+  sections. English labels (paso/pahso/htamein, acheik, batik,
+  Mon/Rakhine/Kachin/Yaw/Dawei/Zin Me longyi) drove round-25
+  fixes; note "Mon longyi" was being read as Monday before this
+  round. Sentence bank keeps only uncontested facts; the 2010
+  yadaya story and colonial-era anecdotes are left out.
+  "Seikkhun" (စိတ္တခွန်) and "Kaka zin" (ကာကာဇင်) spellings are
+  phonetic, pending native-ear confirmation.
