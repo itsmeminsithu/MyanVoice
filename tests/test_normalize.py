@@ -1278,6 +1278,31 @@ def test_htamane_labels_and_variants():
     assert normalize("တပို့တွဲ").voice == "တပို့တွဲ"
 
 
+def test_burmese_tofu_deep_recheck_labels_and_variants():
+    # Round 32: labels round 27 missed + တိုဟူး spellings.
+    for written, spoken in [
+            ("tofu nway", "တို့ဖူးနွေး"), ("Tofu Nway", "တို့ဖူးနွေး"),
+            ("tofu thoke", "တို့ဖူးသုပ်"), ("tofu kyor", "တို့ဖူးကြော်"),
+            ("pè bya", "ပဲပြား"), ("pe bya", "ပဲပြား"),
+            ("kala bè", "ကုလားပဲ"), ("kala chana", "ကုလားပဲ"),
+            ("Bengal gram", "ကုလားပဲ"), ("pè hmont", "ပဲမှုန့်"),
+            ("zadaw bè", "စားတော်ပဲ"), ("sour rice", "ထမင်းချဉ်"),
+            ("twice fried", "နှစ်ပြန်ကြော်"),
+            ("green chilli", "ငရုတ်သီးစိမ်း"),
+            ("crushed roasted peanuts", "မြေပဲလှော်ထောင်း"),
+            ("crisp-fried onions", "ကြက်သွန်နီကြော်"),
+            ("deep-fried", "ဆီနှစ်ကြော်"),
+            ("တိုဟူးသုတ်", "တို့ဖူးသုပ်"), ("တိုဟူးကျော်", "တို့ဖူးကြော်"),
+            ("တိုဖူ", "တို့ဖူး"), ("ပဲပြာ", "ပဲပြား"),
+            ("ဆန်တဖို", "ဆန်တဖိုး")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: standards unchanged, ပထမဆုံး continuous.
+    assert normalize("တို့ဖူး").voice == "တို့ဖူး"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

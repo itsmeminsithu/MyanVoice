@@ -328,6 +328,16 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ကောက်ညင်းဆန်": "ကောက်ညှင်းဆန်",
     "ကောက်ညင်း": "ကောက်ညှင်း",
     "ထမင်းနဲ": "ထမနဲ",
+    # Burmese tofu deep re-check (round 32): တိုဟူး spellings
+    # escaped the round-27 တိုဖူး keys (တိုဟူးသုတ် kept သုတ်);
+    # chat drops the visarga (တိုဖူ / ပဲပြာ / ဆန်တဖို).
+    "တိုဟူးခြောက်း": "တို့ဖူးခြောက်",
+    "တိုဟူးသုတ်": "တို့ဖူးသုပ်",
+    "တိုဟူးကျော်": "တို့ဖူးကြော်",
+    "တိုဖူ": "တို့ဖူး",
+    "တိုဟူ": "တို့ဖူး",
+    "ပဲပြာ": "ပဲပြား",
+    "ဆန်တဖို": "ဆန်တဖိုး",
 }
 
 
@@ -591,6 +601,47 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Burmese tofu deep re-check (round 32, Wikipedia
+    # "Burmese tofu" varieties/preparation): labels the
+    # round-27 block missed. Before the htamane/meeshay
+    # blocks so compounds win. panelle/liangfen phonetic,
+    # pending native-ear confirmation. Bare "tofu" alone
+    # keeps its later mapping; generics stay Latin.
+    for loan, word in [
+            ("toasted crushed dried chilli", "ငရုတ်သီးခြောက်လှော်ထောင်း"),
+            ("toasted crushed dried chili", "ငရုတ်သီးခြောက်လှော်ထောင်း"),
+            ("crushed roasted peanuts", "မြေပဲလှော်ထောင်း"),
+            ("crisp-fried onions", "ကြက်သွန်နီကြော်"),
+            ("crisp fried onions", "ကြက်သွန်နီကြော်"),
+            ("spicy sour dip", "အချဉ်စပ်ရည်"),
+            ("twice-fried", "နှစ်ပြန်ကြော်"),
+            ("twice fried", "နှစ်ပြန်ကြော်"),
+            ("tofu nway", "တို့ဖူးနွေး"),
+            ("tofu thoke", "တို့ဖူးသုပ်"),
+            ("tofu thouk", "တို့ဖူးသုပ်"),
+            ("tofu gyaw", "တို့ဖူးကြော်"),
+            ("tofu kyor", "တို့ဖူးကြော်"),
+            ("tofu kyaw", "တို့ဖူးကြော်"),
+            ("green chilli", "ငရုတ်သီးစိမ်း"),
+            ("green chili", "ငရုတ်သီးစိမ်း"),
+            ("deep-frying", "ဆီနှစ်ကြော်ခြင်း"),
+            ("deep frying", "ဆီနှစ်ကြော်ခြင်း"),
+            ("deep-fried", "ဆီနှစ်ကြော်"),
+            ("deep fried", "ဆီနှစ်ကြော်"),
+            ("jelly-like", "ဂျယ်လီလို"),
+            ("matte yellow", "မွဲဝါရောင်"),
+            ("sour rice", "ထမင်းချဉ်"),
+            ("Bengal gram", "ကုလားပဲ"),
+            ("kala chana", "ကုလားပဲ"),
+            ("coagulants", "အခဲဖြစ်စေသောပစ္စည်း"),
+            ("coagulant", "အခဲဖြစ်စေသောပစ္စည်း"),
+            ("pè bya", "ပဲပြား"), ("pe bya", "ပဲပြား"),
+            ("kala bè", "ကုလားပဲ"), ("kala be", "ကုလားပဲ"),
+            ("pè hmont", "ပဲမှုန့်"), ("pe hmont", "ပဲမှုန့်"),
+            ("zadaw bè", "စားတော်ပဲ"), ("zadaw be", "စားတော်ပဲ"),
+            ("panelle", "ပန်နယ်လီ"),
+            ("liangfen", "လျန်ဖန်")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Htamanè / Tabodwe labels (round 31, Wikipedia "Htamanè"):
     # spoken Burmese, voice only. Before the meeshay/lahpet
     # blocks so compounds win. Bare "rice"/"oil"/"coconut"/

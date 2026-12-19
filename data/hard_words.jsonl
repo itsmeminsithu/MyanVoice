@@ -180,3 +180,9 @@
 {"text": "ငချိတ် ကောက်ညှင်း သုံးပါတယ်။", "must_say": "ငချိတ်", "must_not_say": ["ငချိက်"], "note": "nga cheik purple glutinous rice"}
 {"text": "နှမ်းဆီ တစ်ပိဿာ ထည့်ပါတယ်။", "must_say": "တစ်ပိဿာ", "must_not_say": ["တစ်ပိသာ"], "note": "viss unit, stacked ss"}
 {"text": "နှာရည်ယိုရွှဲ တပို့တွဲ ဆိုရိုး ရှိပါတယ်။", "must_say": "နှာရည်ယိုရွှဲ", "must_not_say": ["နှာရည်ယိုရွဲ"], "note": "Tabodwe proverb, runny nose saying"}
+{"text": "တို့ဖူးနွေး ပူပူလေး စားကြပါတယ်။", "must_say": "တို့ဖူးနွေး", "must_not_say": ["တိုဟူးနွေး"], "note": "tofu nway, warm tofu"}
+{"text": "ပဲပြား ကြော်စားကြပါတယ်။", "must_say": "ပဲပြား", "must_not_say": ["ပဲပြာ"], "note": "pè bya, Chinese tofu/beancurd"}
+{"text": "နှစ်ပြန်ကြော် စားလို့ ကောင်းပါတယ်။", "must_say": "နှစ်ပြန်ကြော်", "must_not_say": ["နှစ်ပြန်ကျော်"], "note": "hnapyan gyaw, twice fried"}
+{"text": "ဆန်တဖိုး သုပ်စားကြပါတယ်။", "must_say": "ဆန်တဖိုး", "must_not_say": ["ဆန်တဖို"], "note": "hsan ta hpo, rice tofu"}
+{"text": "ကုလားပဲမှုန့် ဝယ်လာပါတယ်။", "must_say": "ကုလားပဲမှုန့်", "must_not_say": ["ကုလားပဲမှုန်"], "note": "chickpea/besan flour"}
+{"text": "တို့ဖူးသုပ် တစ်ပွဲ မှာပါတယ်။", "must_say": "တို့ဖူးသုပ်", "must_not_say": ["တိုဟူးသုတ်"], "note": "to hpu thouk, tofu salad"}

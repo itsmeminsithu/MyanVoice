@@ -215,3 +215,15 @@
   tical units) and chat spellings (ထမနဲး, တပို့တွဲး, ကောက်ညင်း)
   drove round-31 fixes. Sentence bank keeps only uncontested
   facts; traditional-medicine claims are left out.
+- Burmese tofu deep re-check (added 2026-12-19) adapted from
+  English Wikipedia "Burmese tofu"
+  (https://en.wikipedia.org/wiki/Burmese_tofu), CC BY-SA —
+  varieties/etymology and preparation (fried/salad/curried)
+  sections. Labels round 27 missed (tofu nway/thoke/kyor,
+  pè bya, kala bè, pè hmont, zadaw bè, kala chana/Bengal
+  gram, coagulants, sour rice, twice fried, green chilli,
+  deep-fried) and တိုဟူး chat spellings (တိုဟူးသုတ်,
+  တိုဖူ, ပဲပြာ, ဆန်တဖို) drove round-32 fixes; panelle
+  (ပန်နယ်လီ) and liangfen (လျန်ဖန်) are phonetic, pending
+  native-ear confirmation. Two added sentences already
+  existed from round 27 and were de-duplicated.
