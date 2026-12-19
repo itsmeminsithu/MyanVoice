@@ -338,6 +338,18 @@ SPELLING_VARIANTS: dict[str, str] = {
     "တိုဟူ": "တို့ဖူး",
     "ပဲပြာ": "ပဲပြား",
     "ဆန်တဖို": "ဆန်တဖိုး",
+    # Thadingyut chat spellings (round 33): spare visarga on
+    # သီတင်းကျွတ် / မီးထွန်းပွဲ / တန်ဆောင်တိုင်, dropped vowel
+    # length in သတင်းကျွတ်, dropped stacking in
+    # အဘိဓမာ / ရှင်ဥပဂုတ်, kinzi dropped in တာဝတိန်သာ.
+    "သီတင်းကျွတ်း": "သီတင်းကျွတ်",
+    "သတင်းကျွတ်": "သီတင်းကျွတ်",
+    "မီးထွန်းပွဲး": "မီးထွန်းပွဲ",
+    "တန်ဆောင်တိုင်း": "တန်ဆောင်တိုင်",
+    "ကတော့ပွဲ": "ကန်တော့ပွဲ",
+    "အဘိဓမာ": "အဘိဓမ္မာ",
+    "တာဝတိန်သာ": "တာဝတိံသာ",
+    "ရှင်ဥပဂုတ်": "ရှင်ဥပဂုတ္တ",
 }
 
 
@@ -601,6 +613,51 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Thadingyut labels (round 33, Wikipedia "Thadingyut
+    # Festival" origins/celebrations/regional traditions):
+    # spoken Burmese, voice only. Before the tofu/htamane
+    # blocks so compounds win. Bare generics stay Latin.
+    for loan, word in [
+            ("full moon day of Thadingyut", "သီတင်းကျွတ် လပြည့်နေ့"),
+            ("Lighting Festival of Myanmar", "မြန်မာ့ မီးထွန်းပွဲတော်"),
+            ("Thadingyut Festival", "သီတင်းကျွတ်ပွဲတော်"),
+            ("Tazaungdaing Festival", "တန်ဆောင်တိုင်ပွဲတော်"),
+            ("Lighting Festival", "မီးထွန်းပွဲတော်"),
+            ("Buddhist Rains Retreat", "ဝါတွင်း"),
+            ("rains retreat", "ဝါတွင်း"),
+            ("Trayastrimsa Heaven", "တာဝတိံသာနတ်ပြည်"),
+            ("Trayastrimsa", "တာဝတိံသာ"),
+            ("Sakra-devanam-indra", "သိကြားမင်း"),
+            ("thabeik hmyaw pwe", "သပိတ်မျှောပွဲ"),
+            ("mi hmyaw pwe", "မီးမျှောပွဲ"),
+            ("Shin Upagutta", "ရှင်ဥပဂုတ္တ"),
+            ("Konbaung dynasty", "ကုန်းဘောင်ခေတ်"),
+            ("elderly relatives", "သက်ကြီးဆွေမျိုးများ"),
+            ("fire balloons", "မီးပုံးပျံများ"),
+            ("fire balloon", "မီးပုံးပျံ"),
+            ("firecrackers", "ဗျောက်အိုးများ"),
+            ("firecracker", "ဗျောက်အိုး"),
+            ("pocket money", "မုန့်ဖိုး"),
+            ("Triple Gems", "ရတနာသုံးပါး"),
+            ("oil lamps", "ဆီမီးခွက်များ"),
+            ("oil lamp", "ဆီမီးခွက်"),
+            ("joss-sticks", "အမွှေးတိုင်များ"),
+            ("joss-stick", "အမွှေးတိုင်"),
+            ("alms bowls", "သပိတ်များ"),
+            ("alms bowl", "သပိတ်"),
+            ("zat pwes", "ဇာတ်ပွဲများ"),
+            ("Abhidhamma", "အဘိဓမ္မာ"),
+            ("Thadingyut", "သီတင်းကျွတ်"),
+            ("Tazaungdaing", "တန်ဆောင်တိုင်"),
+            ("Thingyan", "သင်္ကြန်"),
+            ("Pavarana", "ပဝါရဏာ"),
+            ("Uposatha", "ဥပုသ်"),
+            ("Kathina", "ကထိန်"),
+            ("Shwegyin", "ရွှေကျင်"),
+            ("Sakra", "သိကြားမင်း"),
+            ("Vassa", "ဝါတွင်း"),
+            ("gadaw", "ကန်တော့")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Burmese tofu deep re-check (round 32, Wikipedia
     # "Burmese tofu" varieties/preparation): labels the
     # round-27 block missed. Before the htamane/meeshay

@@ -227,3 +227,13 @@
   (ပန်နယ်လီ) and liangfen (လျန်ဖန်) are phonetic, pending
   native-ear confirmation. Two added sentences already
   existed from round 27 and were de-duplicated.
+- Thadingyut sentences/hard words (added 2026-12-20) adapted from
+  English Wikipedia "Thadingyut Festival"
+  (https://en.wikipedia.org/wiki/Thadingyut_Festival), CC BY-SA —
+  origins, celebrations and regional traditions (Dawei
+  သပိတ်မျှောပွဲ, Shwegyin မီးမျှောပွဲ) sections. English labels
+  (Thadingyut, Lighting Festival, Vassa, Abhidhamma,
+  Trayastrimsa, gadaw, Shin Upagutta) and chat spellings
+  (သီတင်းကျွတ်း, သတင်းကျွတ်, အဘိဓမာ, တာဝတိန်သာ) drove
+  round-33 fixes. Sentence bank keeps only uncontested facts;
+  religious narrative is framed as tradition, not asserted fact.

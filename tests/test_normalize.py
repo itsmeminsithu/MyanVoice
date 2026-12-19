@@ -1303,6 +1303,47 @@ def test_burmese_tofu_deep_recheck_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+
+def test_thadingyut_labels_and_variants():
+    # Round 33: Thadingyut festival labels + chat spellings.
+    for written, spoken in [
+            ("Thadingyut Festival", "သီတင်းကျွတ်ပွဲတော်"),
+            ("Thadingyut", "သီတင်းကျွတ်"),
+            ("full moon day of Thadingyut", "သီတင်းကျွတ် လပြည့်နေ့"),
+            ("Lighting Festival", "မီးထွန်းပွဲတော်"),
+            ("Buddhist Rains Retreat", "ဝါတွင်း"),
+            ("Vassa", "ဝါတွင်း"), ("Abhidhamma", "အဘိဓမ္မာ"),
+            ("Trayastrimsa Heaven", "တာဝတိံသာနတ်ပြည်"),
+            ("Sakra", "သိကြားမင်း"), ("zat pwes", "ဇာတ်ပွဲများ"),
+            ("gadaw", "ကန်တော့"),
+            ("thabeik hmyaw pwe", "သပိတ်မျှောပွဲ"),
+            ("mi hmyaw pwe", "မီးမျှောပွဲ"),
+            ("Shin Upagutta", "ရှင်ဥပဂုတ္တ"),
+            ("oil lamps", "ဆီမီးခွက်များ"),
+            ("fire balloons", "မီးပုံးပျံများ"),
+            ("firecrackers", "ဗျောက်အိုးများ"),
+            ("pocket money", "မုန့်ဖိုး"),
+            ("Triple Gems", "ရတနာသုံးပါး"),
+            ("Kathina", "ကထိန်"), ("Uposatha", "ဥပုသ်"),
+            ("Tazaungdaing", "တန်ဆောင်တိုင်"),
+            ("Thingyan", "သင်္ကြန်"), ("Shwegyin", "ရွှေကျင်"),
+            ("Konbaung dynasty", "ကုန်းဘောင်ခေတ်"),
+            ("joss-sticks", "အမွှေးတိုင်များ"),
+            ("alms bowls", "သပိတ်များ"),
+            ("သီတင်းကျွတ်း", "သီတင်းကျွတ်"),
+            ("သတင်းကျွတ်", "သီတင်းကျွတ်"),
+            ("အဘိဓမာ", "အဘိဓမ္မာ"),
+            ("တာဝတိန်သာ", "တာဝတိံသာ"),
+            ("ရှင်ဥပဂုတ်", "ရှင်ဥပဂုတ္တ")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: standards unchanged, ပထမဆုံး continuous.
+    assert normalize("သီတင်းကျွတ်").voice == "သီတင်းကျွတ်"
+    assert normalize("သတင်း").voice == "သတင်း"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
