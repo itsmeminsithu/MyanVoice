@@ -174,3 +174,9 @@
 {"text": "မြေအိုးမြီးရှည် ပူပူလေး ဖြစ်ပါတယ်။", "must_say": "မြေအိုးမြီးရှည်", "must_not_say": [], "note": "Myay-oh claypot meeshay, Meeshay article"}
 {"text": "ရှမ်းခေါက်ဆွဲ ဟင်းရည်နဲ့ စားပါတယ်။", "must_say": "ရှမ်းခေါက်ဆွဲ", "must_not_say": ["ရှမ်းခါက်ဆွဲ"], "note": "Shan khauk swe, Meeshay article"}
 {"text": "အုန်းနို့ခေါက်ဆွဲ ချက်စားကြပါတယ်။", "must_say": "အုန်းနို့ခေါက်ဆွဲ", "must_not_say": ["အုန်းနို့ခါက်ဆွဲ"], "note": "Ohn no khao swe, Meeshay see-also"}
+{"text": "ထမနဲ ထိုးကြပါတယ်။", "must_say": "ထမနဲ", "must_not_say": ["ထမနဲး"], "note": "Htamanè, Tabodwe festival dish"}
+{"text": "တပို့တွဲ လပြည့်နေ့ ရောက်ပြီ။", "must_say": "တပို့တွဲ", "must_not_say": ["တပို့တွဲး"], "note": "Tabodwe, eleventh Burmese month"}
+{"text": "ကောက်ညှင်း ဆေးကြောထားပါတယ်။", "must_say": "ကောက်ညှင်း", "must_not_say": ["ကောက်ညင်း"], "note": "glutinous rice, medial ha"}
+{"text": "ငချိတ် ကောက်ညှင်း သုံးပါတယ်။", "must_say": "ငချိတ်", "must_not_say": ["ငချိက်"], "note": "nga cheik purple glutinous rice"}
+{"text": "နှမ်းဆီ တစ်ပိဿာ ထည့်ပါတယ်။", "must_say": "တစ်ပိဿာ", "must_not_say": ["တစ်ပိသာ"], "note": "viss unit, stacked ss"}
+{"text": "နှာရည်ယိုရွှဲ တပို့တွဲ ဆိုရိုး ရှိပါတယ်။", "must_say": "နှာရည်ယိုရွှဲ", "must_not_say": ["နှာရည်ယိုရွဲ"], "note": "Tabodwe proverb, runny nose saying"}

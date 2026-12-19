@@ -320,6 +320,14 @@ SPELLING_VARIANTS: dict[str, str] = {
     "နန်းကြီးသုတ်": "နန်းကြီးသုပ်",
     "ရှမ်းခေါက်ဆွဲသုတ်": "ရှမ်းခေါက်ဆွဲသုပ်",
     "မုန်ညင်းချင်": "မုန်ညင်းချဉ်",
+    # Htamanè chat spellings (round 31): spare visarga on
+    # ထမနဲ / တပို့တွဲ, medial dropped in ကောက်ညင်း,
+    # historical ထမင်းနဲ (htamin hne, kneaded rice).
+    "ထမနဲး": "ထမနဲ",
+    "တပို့တွဲး": "တပို့တွဲ",
+    "ကောက်ညင်းဆန်": "ကောက်ညှင်းဆန်",
+    "ကောက်ညင်း": "ကောက်ညှင်း",
+    "ထမင်းနဲ": "ထမနဲ",
 }
 
 
@@ -583,6 +591,43 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Htamanè / Tabodwe labels (round 31, Wikipedia "Htamanè"):
+    # spoken Burmese, voice only. Before the meeshay/lahpet
+    # blocks so compounds win. Bare "rice"/"oil"/"coconut"/
+    # "ginger"/"sesame" stay Latin, compounds convert.
+    # Traditional units: pyi ပြည်, viss ပိဿာ, tical ကျပ်သား.
+    for loan, word in [
+            ("htamane-making competitions", "ထမနဲထိုးပြိုင်ပွဲများ"),
+            ("htamane-making competition", "ထမနဲထိုးပြိုင်ပွဲ"),
+            ("htamanè-making competition", "ထမနဲထိုးပြိုင်ပွဲ"),
+            ("Glutinous Rice Festival", "ထမနဲထိုးပွဲတော်"),
+            ("Htamane Festival", "ထမနဲထိုးပွဲတော်"),
+            ("Htamanè Festival", "ထမနဲထိုးပွဲတော်"),
+            ("full moon day of Tabodwe", "တပို့တွဲ လပြည့်နေ့"),
+            ("white and purple glutinous rice", "ကောက်ညှင်းဖြူနဲ့ ငချိတ်"),
+            ("purple glutinous rice", "ငချိတ်ကောက်ညှင်း"),
+            ("fried coconut shavings", "အုန်းဆံကြော်"),
+            ("shredded coconut", "အုန်းခြစ်"),
+            ("coconut shavings", "အုန်းဆံ"),
+            ("roasted peanuts", "မြေပဲလှော်"),
+            ("toasted sesame seeds", "နှမ်းလှော်"),
+            ("sesame seeds", "နှမ်းစေ့"),
+            ("groundnut oil", "မြေပဲဆီ"),
+            ("fried ginger", "ချင်းကြော်"),
+            ("banana leaves", "ငှက်ပျောရွက်"),
+            ("banana leaf", "ငှက်ပျောရွက်"),
+            ("Shwedagon Pagoda", "ရွှေတိဂုံစေတီတော်"),
+            ("bonfire festival", "မီးပုံပွဲတော်"),
+            ("cold season", "ဆောင်းရာသီ"),
+            ("rice harvest", "စပါးရိတ်သိမ်း"),
+            ("full moon day", "လပြည့်နေ့"),
+            ("nga cheik", "ငချိတ်"),
+            ("Htamanè", "ထမနဲ"), ("htamanè", "ထမနဲ"),
+            ("Htamane", "ထမနဲ"), ("htamane", "ထမနဲ"),
+            ("Tabodwe", "တပို့တွဲ"), ("tabodwe", "တပို့တွဲ"),
+            ("ticals", "ကျပ်သား"), ("tical", "ကျပ်သား"),
+            ("viss", "ပိဿာ"), ("pyi", "ပြည်")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Meeshay / Shan noodle labels (round 29, Wikipedia
     # "Meeshay"): spoken Burmese, voice only. Before the lahpet
     # blocks so compounds win. Bare "noodles"/"meat"/"soup"/

@@ -1240,6 +1240,44 @@ def test_meeshay_labels_and_variants():
     assert normalize("ရှမ်းခေါက်ဆွဲ").voice == "ရှမ်းခေါက်ဆွဲ"
 
 
+def test_htamane_labels_and_variants():
+    # Round 31 (Wikipedia "Htamanè"): festival, ingredients and
+    # traditional units spoken in Burmese, voice only. Bare
+    # rice/oil/ginger/sesame/coconut stay Latin.
+    for written, spoken in [
+            ("Htamanè", "ထမနဲ"), ("htamane", "ထမနဲ"),
+            ("Htamane Festival", "ထမနဲထိုးပွဲတော်"),
+            ("Glutinous Rice Festival", "ထမနဲထိုးပွဲတော်"),
+            ("Tabodwe", "တပို့တွဲ"),
+            ("full moon day of Tabodwe", "တပို့တွဲ လပြည့်နေ့"),
+            ("nga cheik", "ငချိတ်"),
+            ("groundnut oil", "မြေပဲဆီ"),
+            ("sesame seeds", "နှမ်းစေ့"),
+            ("fried coconut shavings", "အုန်းဆံကြော်"),
+            ("roasted peanuts", "မြေပဲလှော်"),
+            ("fried ginger", "ချင်းကြော်"),
+            ("banana leaves", "ငှက်ပျောရွက်"),
+            ("Shwedagon Pagoda", "ရွှေတိဂုံစေတီတော်"),
+            ("htamane-making competition", "ထမနဲထိုးပြိုင်ပွဲ"),
+            ("bonfire festival", "မီးပုံပွဲတော်"),
+            ("cold season", "ဆောင်းရာသီ"),
+            ("ထမနဲး", "ထမနဲ"), ("တပို့တွဲး", "တပို့တွဲ"),
+            ("ကောက်ညင်း", "ကောက်ညှင်း"),
+            ("ထမင်းနဲ", "ထမနဲ")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Units after numbers are spoken, never Latin.
+    assert normalize("4 pyi").voice == "လေး ပြည်"
+    assert normalize("1 viss").voice == "တစ် ပိဿာ"
+    assert normalize("80 ticals").voice == "ရှစ်ဆယ် ကျပ်သား"
+    # Guards: bare generics stay Latin, standards unchanged.
+    for bare in ["rice", "oil", "ginger", "sesame", "coconut"]:
+        assert normalize(bare).voice == bare
+    assert normalize("ထမနဲ").voice == "ထမနဲ"
+    assert normalize("တပို့တွဲ").voice == "တပို့တွဲ"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

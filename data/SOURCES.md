@@ -206,3 +206,12 @@
   round. Sentence bank keeps only uncontested facts; the mixian
   origin is left as the article's framing and mixian (မီရှန်) is
   phonetic, pending native-ear confirmation.
+- Htamanè sentences/hard words (added 2026-12-19) adapted from
+  English Wikipedia "Htamanè" (https://en.wikipedia.org/wiki/Htaman%C3%A8),
+  CC BY-SA — lead, preparation, competitions and significance
+  sections, plus the Tabodwe proverb နှာရည်ယိုရွှဲ တပို့တွဲ from
+  Myanmar Ministry of Information Tabodwe festival page.
+  English labels (Htamanè/htamane, Tabodwe, nga cheik, pyi/viss/
+  tical units) and chat spellings (ထမနဲး, တပို့တွဲး, ကောက်ညင်း)
+  drove round-31 fixes. Sentence bank keeps only uncontested
+  facts; traditional-medicine claims are left out.
