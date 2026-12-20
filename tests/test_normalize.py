@@ -1378,6 +1378,41 @@ def test_thingyan_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_kason_vesak_labels_and_months():
+    # Round 35 (Kason/Vesak + Burmese month names): labels
+    # speak Burmese in voice text; screen keeps written form.
+    for written, spoken in [
+            ("full moon day of Kason", "ကဆုန်လပြည့်နေ့"),
+            ("Kason Full Moon Day", "ကဆုန်လပြည့်နေ့"),
+            ("Buddha Day", "ဗုဒ္ဓနေ့"),
+            ("Vesak Day", "ဗုဒ္ဓနေ့"),
+            ("Bo tree watering festival", "ညောင်ရေသွန်းပွဲတော်"),
+            ("Nyaung Ye Thun Pwe", "ညောင်ရေသွန်းပွဲ"),
+            ("Nyaung Ye Oh", "ညောင်ရေအိုး"),
+            ("Maha Bodhi tree", "မဟာဗောဓိညောင်ပင်"),
+            ("Bodhi tree", "ဗောဓိညောင်ပင်"),
+            ("Paribhoga Ceti", "ပရိဘောဂစေတီ"),
+            ("Eugenia sprigs", "သပြေခက်များ"),
+            ("scented water", "နံ့သာရေ"),
+            ("Botahtaung Pagoda", "ဗိုလ်တထောင် စေတီတော်"),
+            ("Maravijaya", "မာရဝိဇယ"),
+            ("Parittas", "ပရိတ်တော်များ"),
+            ("Thabye", "သပြေ"),
+            ("Tagu", "တန်ခူး"),
+            ("Kason", "ကဆုန်"),
+            ("Waso", "ဝါဆို"),
+            ("Tawthalin", "တော်သလင်း"),
+            ("Tabaung", "တပေါင်း"),
+            ("ကဆုန်းလပြည့်", "ကဆုန်လပြည့်"),
+            ("ညောင်ရေသွန်းပွဲး", "ညောင်ရေသွန်းပွဲ"),
+            ("ဗုဒနေ့", "ဗုဒ္ဓနေ့")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: standards unchanged, ပထမဆုံး continuous.
+    assert normalize("ကဆုန်လပြည့်နေ့").voice == "ကဆုန်လပြည့်နေ့"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

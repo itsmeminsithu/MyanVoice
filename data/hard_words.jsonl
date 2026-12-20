@@ -198,3 +198,9 @@
 {"text": "အကြတ်နေ့မှာ ရေကစားတာ အပြင်းထန်ဆုံး ဖြစ်ပါတယ်။", "must_say": "အကြတ်နေ့", "must_not_say": ["အကျတ်နေ့"], "note": "a-kyat, medial ra"}
 {"text": "မုန့်လက်ဆောင်းကို အုန်းနို့နဲ့ စားကြပါတယ်။", "must_say": "မုန့်လက်ဆောင်း", "must_not_say": ["မုန့်လက်စောင်း"], "note": "mont let saung"}
 {"text": "အတာအိုးမှာ အညွှန့်အခက်တွေ ထိုးပြီး ကြိုဆိုကြပါတယ်။", "must_say": "အတာအိုး", "must_not_say": [], "note": "ata oh pot"}
+{"text": "ကဆုန်လပြည့်နေ့မှာ ညောင်ရေသွန်းပွဲ ကျင်းပကြပါတယ်။", "must_say": "ညောင်ရေသွန်းပွဲ", "must_not_say": ["ညောင်ရေသွန်းပွဲး"], "note": "nyaung ye thun pwe"}
+{"text": "မဟာဗောဓိညောင်ပင်ကို ရေလောင်းကြပါတယ်။", "must_say": "မဟာဗောဓိညောင်ပင်", "must_not_say": ["မဟာဗောဒိ"], "note": "maha bodhi tree"}
+{"text": "ဗောဓိညောင်ပင်ဟာ ပရိဘောဂစေတီ ဖြစ်ပါတယ်။", "must_say": "ပရိဘောဂစေတီ", "must_not_say": [], "note": "paribhoga ceti, stacked? no"}
+{"text": "ဗုဒ္ဓနေ့မှာ ပရိတ်တော်များ ရွတ်ဖတ်ကြပါတယ်။", "must_say": "ဗုဒ္ဓနေ့", "must_not_say": ["ဗုဒနေ့"], "note": "buddha day, stacked ဗုဒ္ဓ"}
+{"text": "သပြေခက်နဲ့ နံ့သာရေကို ဆောင်လာကြပါတယ်။", "must_say": "သပြေခက်", "must_not_say": [], "note": "thabye sprigs"}
+{"text": "တန်ခူးရေကုန် ကဆုန်ရေခန်း ဖြစ်ပါတယ်။", "must_say": "ကဆုန်ရေခန်း", "must_not_say": ["ကဆုန်းရေခန်း"], "note": "proverb tagu/kason"}

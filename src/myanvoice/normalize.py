@@ -356,6 +356,14 @@ SPELLING_VARIANTS: dict[str, str] = {
     "သင်္ကြန်း": "သင်္ကြန်",
     "နှစ်ဆန်းတရက်နေ့": "နှစ်ဆန်းတစ်ရက်နေ့",
     "အကျတ်နေ့": "အကြတ်နေ့",
+    # Kason chat spellings (round 35): spare visarga on
+    # ကဆုန် / ညောင်ရေသွန်းပွဲ, dropped stacking in
+    # ပရိဘောဂစေတီ written ပရိဘောဂစေတီ is standard;
+    # ဗုဒ္ဓ written ဗုဒ in fast typing.
+    "ကဆုန်း": "ကဆုန်",
+    "ညောင်ရေသွန်းပွဲး": "ညောင်ရေသွန်းပွဲ",
+    "ဗုဒနေ့": "ဗုဒ္ဓနေ့",
+    "မဟာဗောဒိ": "မဟာဗောဓိ",
 }
 
 
@@ -619,6 +627,59 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Kason / Vesak labels + Burmese month names (round 35,
+    # Myanmar Digital News Kason article + Wikipedia "List of
+    # Burmese traditional festivals"): spoken Burmese, voice
+    # only. Before the Thingyan block so compounds win over
+    # bare month names. Vesak Day is the same day as Buddha
+    # Day in Myanmar, so it speaks ဗုဒ္ဓနေ့. Bare generics
+    # stay Latin.
+    for loan, word in [
+            ("Kason Banyan Tree Water-Pouring Ceremony",
+             "ကဆုန် ညောင်ရေသွန်းပွဲ"),
+            ("Bo tree watering festival", "ညောင်ရေသွန်းပွဲတော်"),
+            ("full moon day of Kason", "ကဆုန်လပြည့်နေ့"),
+            ("Kason Full Moon Day", "ကဆုန်လပြည့်နေ့"),
+            ("Full Moon of Kason", "ကဆုန်လပြည့်နေ့"),
+            ("Nyaung Ye Thun Pwe", "ညောင်ရေသွန်းပွဲ"),
+            ("Nyaung Ye Oh", "ညောင်ရေအိုး"),
+            ("Maha Bodhi tree", "မဟာဗောဓိညောင်ပင်"),
+            ("Maha Bodhi Tree", "မဟာဗောဓိညောင်ပင်"),
+            ("Buddha Day", "ဗုဒ္ဓနေ့"),
+            ("Vesak Day", "ဗုဒ္ဓနေ့"),
+            ("Bodhi tree", "ဗောဓိညောင်ပင်"),
+            ("Bo tree", "ဗောဓိညောင်ပင်"),
+            ("Banyan tree", "ညောင်ပင်"),
+            ("Paribhoga Ceti", "ပရိဘောဂစေတီ"),
+            ("Eugenia sprigs", "သပြေခက်များ"),
+            ("scented water", "နံ့သာရေ"),
+            ("Botahtaung", "ဗိုလ်တထောင်"),
+            ("Maravijaya", "မာရဝိဇယ"),
+            ("Gandakuti", "ဂန္ဓကုဋိ"),
+            ("Mucalinda", "မုစလိန္ဒ"),
+            ("Nagayon", "နဂါးရုံ"),
+            ("Kyauksayon", "ကျောက်စာရုံ"),
+            ("Bawdikone", "ဗောဓိကုန်း"),
+            ("Shwe Kyet Yet", "ရွှေကြက်ယက်"),
+            ("Parittas", "ပရိတ်တော်များ"),
+            ("Paritta", "ပရိတ်တော်"),
+            ("Suttas", "သုတ္တန်များ"),
+            ("Sutta", "သုတ္တန်"),
+            ("Thabye", "သပြေ"),
+            ("Ka-chin", "ကာချင်း"),
+            ("Pinya", "ပင်းယ"),
+            ("Vesak", "ဗုဒ္ဓနေ့"),
+            ("Tagu", "တန်ခူး"),
+            ("Kason", "ကဆုန်"),
+            ("Nayon", "နယုန်"),
+            ("Waso", "ဝါဆို"),
+            ("Wagaung", "ဝါခေါင်"),
+            ("Tawthalin", "တော်သလင်း"),
+            ("Tazaungmon", "တန်ဆောင်မုန်း"),
+            ("Nadaw", "နတ်တော်"),
+            ("Pyatho", "ပြာသို"),
+            ("Tabaung", "တပေါင်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Thingyan labels (round 34, Wikipedia "Thingyan"
     # names/origins/days/customs/regional sections): spoken
     # Burmese, voice only. Before the Thadingyut block so

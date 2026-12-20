@@ -249,3 +249,16 @@
   Vaisakhi (ဝေဆာခီ) and Saṁkrānti (သင်္ကြန္တိ) are phonetic,
   pending native-ear confirmation. Sentence bank keeps only
   uncontested facts; the Thagyamin descent is framed as belief.
+- Kason/Vesak sentences/hard words (added 2026-12-20) adapted from
+  Myanmar Digital News "Kason the month of the festival of pouring
+  water on the Bodhi tree"
+  (https://mdn.gov.mm/en/kason-month-festival-pouring-water-bodhi-tree)
+  and English Wikipedia "List of Burmese traditional festivals"
+  (https://en.wikipedia.org/wiki/List_of_Burmese_traditional_festivals),
+  CC BY-SA — Kason full moon / Buddha Day, Nyaung Ye Thun Pwe,
+  Paribhoga Ceti, Thabye sprigs, Burmese month names, and the
+  proverb တန်ခူးရေကုန် ကဆုန်ရေခန်း. English labels (Kason, Vesak,
+  Buddha Day, Bodhi tree, Nyaung Ye Oh) and chat spellings
+  (ကဆုန်း, ညောင်ရေသွန်းပွဲး, ဗုဒနေ့) drove round-35 fixes.
+  Sentence bank keeps only uncontested facts; religious narrative
+  is framed as tradition, not asserted fact.
