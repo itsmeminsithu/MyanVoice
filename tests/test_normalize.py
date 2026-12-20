@@ -1344,6 +1344,40 @@ def test_thadingyut_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_thingyan_labels_and_variants():
+    # Round 34 (Wikipedia "Thingyan"): festival labels speak
+    # Burmese in voice text; screen keeps the written form.
+    for written, spoken in [
+            ("Myanmar New Year", "မြန်မာနှစ်သစ်ကူး"),
+            ("Water Festival", "ရေသဘင်ပွဲတော်"),
+            ("Atā Thingyan Festival", "အတာသင်္ကြန်ပွဲတော်"),
+            ("Thingyan Festival", "သင်္ကြန်ပွဲတော်"),
+            ("Thingyan Moe", "သင်္ကြန်မိုး"),
+            ("mont lone yay baw", "မုန့်လုံးရေပေါ်"),
+            ("mont let saung", "မုန့်လက်ဆောင်း"),
+            ("Eight Precepts", "ရှစ်ပါးသီလ"),
+            ("New Year's Day", "နှစ်ဆန်းတစ်ရက်နေ့"),
+            ("a-kyo nei", "အကြိုနေ့"),
+            ("a-kyat", "အကြတ်"),
+            ("Thagyamin", "သိကြားမင်း"),
+            ("satuditha", "စတုဒိသာ"),
+            ("thangyat", "သံချပ်"),
+            ("padauk", "ပိတောက်"),
+            ("mandat", "မဏ္ဍပ်"),
+            ("pandals", "မဏ္ဍပ်များ"),
+            ("water guns", "ရေသေနတ်များ"),
+            ("merit-making", "ကုသိုလ်ပြုခြင်း"),
+            ("သင်္ကြန်းပွဲ", "သင်္ကြန်ပွဲ"),
+            ("နှစ်ဆန်းတရက်နေ့", "နှစ်ဆန်းတစ်ရက်နေ့"),
+            ("အကျတ်နေ့", "အကြတ်နေ့")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: standards unchanged, ပထမဆုံး continuous.
+    assert normalize("သင်္ကြန်").voice == "သင်္ကြန်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

@@ -237,3 +237,15 @@
   (သီတင်းကျွတ်း, သတင်းကျွတ်, အဘိဓမာ, တာဝတိန်သာ) drove
   round-33 fixes. Sentence bank keeps only uncontested facts;
   religious narrative is framed as tradition, not asserted fact.
+- Thingyan sentences/hard words (added 2026-12-20) adapted from
+  English Wikipedia "Thingyan"
+  (https://en.wikipedia.org/wiki/Thingyan), CC BY-SA — names,
+  origins, festival days (အကြို/အကျ/အကြတ်/အတက်), customs
+  (စတုဒိသာ, မုန့်လုံးရေပေါ်, သံချပ်, မဏ္ဍပ်) and regional
+  traditions sections. English labels (Myanmar New Year, Water
+  Festival, Thagyamin, satuditha, mont lone yay baw, a-kyo)
+  and chat spellings (သင်္ကြန်း, နှစ်ဆန်းတရက်နေ့, အကျတ်နေ့)
+  drove round-34 fixes; Songkran (ဆုန်ကရန်), Pi Mai (ပီမိုင်),
+  Vaisakhi (ဝေဆာခီ) and Saṁkrānti (သင်္ကြန္တိ) are phonetic,
+  pending native-ear confirmation. Sentence bank keeps only
+  uncontested facts; the Thagyamin descent is framed as belief.

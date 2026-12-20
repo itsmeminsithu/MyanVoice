@@ -350,6 +350,12 @@ SPELLING_VARIANTS: dict[str, str] = {
     "အဘိဓမာ": "အဘိဓမ္မာ",
     "တာဝတိန်သာ": "တာဝတိံသာ",
     "ရှင်ဥပဂုတ်": "ရှင်ဥပဂုတ္တ",
+    # Thingyan chat spellings (round 34): spare visarga on
+    # သင်္ကြန်, dropped တစ် in နှစ်ဆန်းတရက်နေ့, medial
+    # dropped in အကျတ်နေ့.
+    "သင်္ကြန်း": "သင်္ကြန်",
+    "နှစ်ဆန်းတရက်နေ့": "နှစ်ဆန်းတစ်ရက်နေ့",
+    "အကျတ်နေ့": "အကြတ်နေ့",
 }
 
 
@@ -613,6 +619,74 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Thingyan labels (round 34, Wikipedia "Thingyan"
+    # names/origins/days/customs/regional sections): spoken
+    # Burmese, voice only. Before the Thadingyut block so
+    # compounds win over bare "Thingyan". Songkran, Pi Mai,
+    # Vaisakhi and Saṁkrānti are phonetic, pending native-ear
+    # confirmation. Bare generics stay Latin.
+    for loan, word in [
+            ("Atā Thingyan Festival", "အတာသင်္ကြန်ပွဲတော်"),
+            ("Ata Thingyan Festival", "အတာသင်္ကြန်ပွဲတော်"),
+            ("Atā Thingyan", "အတာသင်္ကြန်"),
+            ("Ata Thingyan", "အတာသင်္ကြန်"),
+            ("Myanmar New Year", "မြန်မာနှစ်သစ်ကူး"),
+            ("Burmese New Year", "မြန်မာနှစ်သစ်ကူး"),
+            ("Thingyan Festival", "သင်္ကြန်ပွဲတော်"),
+            ("Water Festival", "ရေသဘင်ပွဲတော်"),
+            ("Thingyan Moe", "သင်္ကြန်မိုး"),
+            ("Thingyan sa", "သင်္ကြန်စာ"),
+            ("mont lone yay baw", "မုန့်လုံးရေပေါ်"),
+            ("mont let saung", "မုန့်လက်ဆောင်း"),
+            ("Eight Precepts", "ရှစ်ပါးသီလ"),
+            ("Five Precepts", "ငါးပါးသီလ"),
+            ("New Year's Day", "နှစ်ဆန်းတစ်ရက်နေ့"),
+            ("New Years Day", "နှစ်ဆန်းတစ်ရက်နေ့"),
+            ("New Year Day", "နှစ်ဆန်းတစ်ရက်နေ့"),
+            ("a-kyo nei", "အကြိုနေ့"),
+            ("a-kya nei", "အကျနေ့"),
+            ("a-kyat nei", "အကြတ်နေ့"),
+            ("a-tet nei", "အတက်နေ့"),
+            ("water balloons", "ရေဘောလုံးများ"),
+            ("water balloon", "ရေဘောလုံး"),
+            ("water guns", "ရေသေနတ်များ"),
+            ("water gun", "ရေသေနတ်"),
+            ("fire hoses", "မီးသတ်ပိုက်များ"),
+            ("fire hose", "မီးသတ်ပိုက်"),
+            ("shampoo beans", "ကင်ပွန်းသီးများ"),
+            ("shampoo bean", "ကင်ပွန်းသီး"),
+            ("releasing fish", "ငါးလွှတ်ခြင်း"),
+            ("merit-making", "ကုသိုလ်ပြုခြင်း"),
+            ("merit making", "ကုသိုလ်ပြုခြင်း"),
+            ("yein dance", "ယိမ်းအက"),
+            ("than gyat", "သံချပ်"),
+            ("Thagyamin", "သိကြားမင်း"),
+            ("satuditha", "စတုဒိသာ"),
+            ("thangyat", "သံချပ်"),
+            ("Sangkran", "သင်္ကြာန်"),
+            ("Sangkyan", "သင်္ကြန်"),
+            ("Ganesha", "ဂဏေရှ"),
+            ("Songkran", "ဆုန်ကရန်"),
+            ("Vaisakhi", "ဝေဆာခီ"),
+            ("Saṁkrānti", "သင်္ကြန္တိ"),
+            ("Sanskrit", "သက္ကတ"),
+            ("Pi Mai", "ပီမိုင်"),
+            ("almsgiving", "အလှူဒါန"),
+            ("alms-giving", "အလှူဒါန"),
+            ("padauk", "ပိတောက်"),
+            ("thabyay", "သပြေ"),
+            ("shihko", "ရှိခိုး"),
+            ("mandats", "မဏ္ဍပ်များ"),
+            ("mandat", "မဏ္ဍပ်"),
+            ("pandals", "မဏ္ဍပ်များ"),
+            ("pandal", "မဏ္ဍပ်"),
+            ("a-kyat", "အကြတ်"),
+            ("a-kyo", "အကြို"),
+            ("a-kya", "အကျ"),
+            ("a-tet", "အတက်"),
+            ("yein", "ယိမ်း"),
+            ("Arsi", "အာသီ")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Thadingyut labels (round 33, Wikipedia "Thadingyut
     # Festival" origins/celebrations/regional traditions):
     # spoken Burmese, voice only. Before the tofu/htamane
