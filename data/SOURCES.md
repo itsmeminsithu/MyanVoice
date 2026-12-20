@@ -262,3 +262,17 @@
   (ကဆုန်း, ညောင်ရေသွန်းပွဲး, ဗုဒနေ့) drove round-35 fixes.
   Sentence bank keeps only uncontested facts; religious narrative
   is framed as tradition, not asserted fact.
+- Tazaungdaing sentences/hard words (added 2026-12-20) adapted from
+  English Wikipedia "Tazaungdaing festival"
+  (https://en.wikipedia.org/wiki/Tazaungdaing_Festival), CC BY-SA —
+  celebrations (မသိုးသင်္ကန်း robe-weaving, Taunggyi balloons,
+  မယ်ဇလီဖူးသုပ်, ကျီးမနိုးပွဲ) and regional traditions
+  (ဆွမ်းဦးမျှောပွဲ, Dawei 28 Buddhas procession) sections, plus
+  Taunggyi balloon category names (စိန်နားပန်, ညမီးကြီး) from
+  public festival reporting. English labels (Festival of Lights,
+  Tazaungdine, Kathina season, matho thingan, Sulamani cetiya)
+  and chat spellings (မသိုသင်္ကန်း, မယ်ဇလီဖူးသုတ်, ကျီးမနိုးပွဲး,
+  စွမ်းဦးမျှောပွဲ) drove round-36 fixes; Yi Peng, Loy Krathong,
+  Il Poya, Bon Om Touk and Wan Ok Phansa are phonetic, pending
+  native-ear confirmation. Sentence bank keeps only uncontested
+  facts; religious narrative is framed as tradition, not fact.

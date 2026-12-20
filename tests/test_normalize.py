@@ -1413,6 +1413,40 @@ def test_kason_vesak_labels_and_months():
     assert normalize("ကဆုန်လပြည့်နေ့").voice == "ကဆုန်လပြည့်နေ့"
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
+
+def test_tazaungdaing_labels_and_variants():
+    # Round 36 (Tazaungdaing/Kathina): labels speak Burmese
+    # in voice text; screen keeps written form.
+    for written, spoken in [
+            ("full moon day of Tazaungmon", "တန်ဆောင်မုန်းလပြည့်နေ့"),
+            ("Tazaungdine Festival", "တန်ဆောင်တိုင်ပွဲတော်"),
+            ("Festival of Lights", "မီးထွန်းပွဲတော်"),
+            ("Kathina season", "ကထိန်ရာသီ"),
+            ("Kahtein", "ကထိန်"),
+            ("matho thingan", "မသိုးသင်္ကန်း"),
+            ("robe-weaving competition",
+             "မသိုးသင်္ကန်း ရက်လုပ်ပြိုင်ပွဲ"),
+            ("hot air balloons", "မီးပုံးပျံများ"),
+            ("Sulamani cetiya", "စုဠာမဏိစေတီ"),
+            ("mezali phu thoke", "မယ်ဇလီဖူးသုပ်"),
+            ("kyimano pwe", "ကျီးမနိုးပွဲ"),
+            ("swam oo hmyaw pwe", "ဆွမ်းဦးမျှောပွဲ"),
+            ("procession of the 28 Buddhas",
+             "နှစ်ကျိပ်ရှစ်ဆူ ဘုရားများ လှည့်လည်ပူဇော်ပွဲ"),
+            ("Seinnapan", "စိန်နားပန်"),
+            ("Nyameegyi", "ညမီးကြီး"),
+            ("မသိုသင်္ကန်း", "မသိုးသင်္ကန်း"),
+            ("မယ်ဇလီဖူးသုတ်", "မယ်ဇလီဖူးသုပ်"),
+            ("ကျီးမနိုးပွဲး", "ကျီးမနိုးပွဲ"),
+            ("စွမ်းဦးမျှောပွဲ", "ဆွမ်းဦးမျှောပွဲ"),
+            ("မီးပုံးပျံး", "မီးပုံးပျံ")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: standards unchanged, ပထမဆုံး continuous.
+    assert normalize("တန်ဆောင်တိုင်ပွဲတော်").voice == "တန်ဆောင်တိုင်ပွဲတော်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

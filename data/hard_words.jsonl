@@ -204,3 +204,9 @@
 {"text": "ဗုဒ္ဓနေ့မှာ ပရိတ်တော်များ ရွတ်ဖတ်ကြပါတယ်။", "must_say": "ဗုဒ္ဓနေ့", "must_not_say": ["ဗုဒနေ့"], "note": "buddha day, stacked ဗုဒ္ဓ"}
 {"text": "သပြေခက်နဲ့ နံ့သာရေကို ဆောင်လာကြပါတယ်။", "must_say": "သပြေခက်", "must_not_say": [], "note": "thabye sprigs"}
 {"text": "တန်ခူးရေကုန် ကဆုန်ရေခန်း ဖြစ်ပါတယ်။", "must_say": "ကဆုန်ရေခန်း", "must_not_say": ["ကဆုန်းရေခန်း"], "note": "proverb tagu/kason"}
+{"text": "မသိုးသင်္ကန်းကို ညလုံးပေါက် ရက်လုပ်ကြပါတယ်။", "must_say": "မသိုးသင်္ကန်း", "must_not_say": ["မသိုသင်္ကန်း"], "note": "matho thingan, kinzi"}
+{"text": "ကထိန်ရာသီမှာ သင်္ကန်းများ လှူဒါန်းကြပါတယ်။", "must_say": "ကထိန်ရာသီ", "must_not_say": ["ကထိန်းရာသီ"], "note": "kathina season"}
+{"text": "မယ်ဇလီဖူးသုပ်ကို စားကြပါတယ်။", "must_say": "မယ်ဇလီဖူးသုပ်", "must_not_say": ["မယ်ဇလီဖူးသုတ်"], "note": "mezali phu thoke"}
+{"text": "ကျီးမနိုးပွဲမှာ လူငယ်တွေ နောက်ပြောင်ကြပါတယ်။", "must_say": "ကျီးမနိုးပွဲ", "must_not_say": ["ကျီးမနိုးပွဲး"], "note": "kyimano pwe"}
+{"text": "ဆွမ်းဦးမျှောပွဲမှာ မြေအိုးခွက်တွေ မျှောကြပါတယ်။", "must_say": "ဆွမ်းဦးမျှောပွဲ", "must_not_say": ["စွမ်းဦးမျှောပွဲ"], "note": "swam oo hmyaw pwe"}
+{"text": "စုဠာမဏိစေတီကို ရည်စူးပြီး မီးပုံးပျံ လွှတ်ကြပါတယ်။", "must_say": "စုဠာမဏိစေတီ", "must_not_say": [], "note": "sulamani cetiya, stacked? no, ဠ"}

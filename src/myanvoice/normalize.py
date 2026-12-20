@@ -364,6 +364,19 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ညောင်ရေသွန်းပွဲး": "ညောင်ရေသွန်းပွဲ",
     "ဗုဒနေ့": "ဗုဒ္ဓနေ့",
     "မဟာဗောဒိ": "မဟာဗောဓိ",
+    # Tazaungdaing chat spellings (round 36): spare visarga on
+    # ကျီးမနိုးပွဲ / မီးပုံးပျံ, dropped visarga in မသိုသင်္ကန်း,
+    # သုတ် for သုပ်, စွမ်း for ဆွမ်း (contextual), ကထိန်း
+    # with spare visarga in compounds.
+    "မသိုသင်္ကန်း": "မသိုးသင်္ကန်း",
+    "မယ်ဇလီဖူးသုတ်": "မယ်ဇလီဖူးသုပ်",
+    "ဆွမ်းဦးမျှောပွဲး": "ဆွမ်းဦးမျှောပွဲ",
+    "စွမ်းဦးမျှောပွဲ": "ဆွမ်းဦးမျှောပွဲ",
+    "ကျီးမနိုးပွဲး": "ကျီးမနိုးပွဲ",
+    "ကထိန်းသင်္ကန်း": "ကထိန်သင်္ကန်း",
+    "ကထိန်းရာသီ": "ကထိန်ရာသီ",
+    "ကထိန်းပွဲ": "ကထိန်ပွဲ",
+    "မီးပုံးပျံး": "မီးပုံးပျံ",
 }
 
 
@@ -627,6 +640,82 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Tazaungdaing labels (round 36, Wikipedia "Tazaungdaing
+    # festival" celebrations/regional traditions + Taunggyi
+    # balloon categories): spoken Burmese, voice only. Before
+    # the Kason block so compounds win over bare month names.
+    # Yi Peng, Loy Krathong, Il Poya, Bon Om Touk and Wan Ok
+    # Phansa are phonetic, pending native-ear confirmation.
+    # Bare generics stay Latin.
+    for loan, word in [
+            ("procession of the 28 Buddhas",
+             "နှစ်ကျိပ်ရှစ်ဆူ ဘုရားများ လှည့်လည်ပူဇော်ပွဲ"),
+            ("full moon day of Tazaungmon", "တန်ဆောင်မုန်းလပြည့်နေ့"),
+            ("Full Moon of Tazaungmon", "တန်ဆောင်မုန်းလပြည့်နေ့"),
+            ("firework-launching competition",
+             "မီးရှူးမီးပန်း လွှတ်တင်ပြိုင်ပွဲ"),
+            ("robe-weaving competitions",
+             "မသိုးသင်္ကန်း ရက်လုပ်ပြိုင်ပွဲများ"),
+            ("robe weaving competitions",
+             "မသိုးသင်္ကန်း ရက်လုပ်ပြိုင်ပွဲများ"),
+            ("robe-weaving competition",
+             "မသိုးသင်္ကန်း ရက်လုပ်ပြိုင်ပွဲ"),
+            ("robe weaving competition",
+             "မသိုးသင်္ကန်း ရက်လုပ်ပြိုင်ပွဲ"),
+            ("Tazaungdine Festival", "တန်ဆောင်တိုင်ပွဲတော်"),
+            ("Festival of Lights", "မီးထွန်းပွဲတော်"),
+            ("fireworks competition", "မီးရှူးမီးပန်း ပြိုင်ပွဲ"),
+            ("Kathina robe procession", "ကထိန်လှည့်လည်ပွဲ"),
+            ("Siamese cassia buds", "မယ်ဇလီဖူးများ"),
+            ("yellow monk robes", "သင်္ကန်းဝါများ"),
+            ("Vessantara Festival", "ဝေဿန္တရာပွဲတော်"),
+            ("lantern procession", "မီးပုံးလှည့်လည်ပွဲ"),
+            ("earthenware bowls", "မြေအိုးခွက်များ"),
+            ("swam oo hmyaw pwe", "ဆွမ်းဦးမျှောပွဲ"),
+            ("mezali phu thoke", "မယ်ဇလီဖူးသုပ်"),
+            ("hot air balloons", "မီးပုံးပျံများ"),
+            ("hot-air balloons", "မီးပုံးပျံများ"),
+            ("figure balloons", "ရုပ်ပုံမီးပုံးပျံများ"),
+            ("Kathina offerings", "ကထိန်အလှူများ"),
+            ("Sulamani cetiya", "စုဠာမဏိစေတီ"),
+            ("Culamani cetiya", "စုဠာမဏိစေတီ"),
+            ("Kattika festival", "ကြတ္တိကာပွဲတော်"),
+            ("Kathina season", "ကထိန်ရာသီ"),
+            ("evil spirits", "မကောင်းဆိုးဝါးများ"),
+            ("hot air balloon", "မီးပုံးပျံ"),
+            ("hot-air balloon", "မီးပုံးပျံ"),
+            ("figure balloon", "ရုပ်ပုံမီးပုံးပျံ"),
+            ("Siamese cassia", "မယ်ဇလီ"),
+            ("matho thingan", "မသိုးသင်္ကန်း"),
+            ("kyimano pwe", "ကျီးမနိုးပွဲ"),
+            ("Yama Zatdaw", "ရာမဇာတ်တော်"),
+            ("Wan Ok Phansa", "ဝမ်အောက်ဖန်ဆာ"),
+            ("Bon Om Touk", "ဘွန်အုမ်တုက်"),
+            ("Bon Om Tuk", "ဘွန်အုမ်တုက်"),
+            ("Loy Krathong", "လွိုင်ကရထောင်"),
+            ("Loi Krathong", "လွိုင်ကရထောင်"),
+            ("Kathina robe", "ကထိန်သင်္ကန်း"),
+            ("monk robes", "သင်္ကန်းများ"),
+            ("28 Buddhas", "နှစ်ကျိပ်ရှစ်ဆူ ဘုရားများ"),
+            ("Tazaungdine", "တန်ဆောင်တိုင်"),
+            ("Vessantara", "ဝေဿန္တရာ"),
+            ("Seinnaban", "စိန်နားပန်"),
+            ("Seinnapan", "စိန်နားပန်"),
+            ("Nyameegyi", "ညမီးကြီး"),
+            ("Nya Mee Gyi", "ညမီးကြီး"),
+            ("Kyaikkhami", "ကျိုက်ခမီ"),
+            ("Tavatimsa", "တာဝတိံသာ"),
+            ("Tavitisma", "တာဝတိံသာ"),
+            ("Tāvatiṃsa", "တာဝတိံသာ"),
+            ("Sulamani", "စုဠာမဏိ"),
+            ("Culamani", "စုဠာမဏိ"),
+            ("Kattika", "ကြတ္တိကာ"),
+            ("Kahtein", "ကထိန်"),
+            ("Gotami", "ဂေါတမီ"),
+            ("Yi Peng", "ယီပိန်း"),
+            ("Il Poya", "အီလ်ပိုယာ"),
+            ("Maya", "မာယာ")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Kason / Vesak labels + Burmese month names (round 35,
     # Myanmar Digital News Kason article + Wikipedia "List of
     # Burmese traditional festivals"): spoken Burmese, voice
