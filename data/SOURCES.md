@@ -347,3 +347,15 @@
   Pavarana Day, Nirvana market, Libra, lotus flower) and
   chat spellings (သီတင်ကျွတ်, သီတင်းကျွတ်ပွဲး,
   သီတင်းကျွတ် လပြည့်နေ့) drove round-40 fixes.
+- Tabaung full moon sentences/hard words (added 2026-12-22,
+  round 41) adapted from Burmese Wikipedia
+  "တပေါင်းလပြည့်နေ့"
+  (https://my.wikipedia.org/wiki/တပေါင်းလပြည့်နေ့, CC BY-SA):
+  ပြည်တော်ဝင်ခရီး, ကာဠုဒါယီ, သဲပုံစေတီပွဲတော်,
+  ရွှေတိဂုံဘုရားပွဲတော် (tradition-framed), ဆောင်းအကုန်
+  နွေအကူး. English labels (Full Moon Day of Tabaung,
+  Magha Puja, Sand Pagoda Festival, Natdaw, Alaungdaw
+  Kathapa, Shwesettaw Festival) and chat spellings
+  (တပေါင်း လပြည့်နေ့, တပေါင်းလပြည့်နေ့း, သဲပုံ
+  စေတီပွဲတော်) drove round-41 fixes; English "Tabaung"
+  now speaks voiced တဘောင်း like Burmese input.

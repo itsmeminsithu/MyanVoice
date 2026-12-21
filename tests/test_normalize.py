@@ -1402,7 +1402,7 @@ def test_kason_vesak_labels_and_months():
             ("Kason", "ကဆုန်"),
             ("Waso", "ဝါဆို"),
             ("Tawthalin", "တော်သလင်း"),
-            ("Tabaung", "တပေါင်း"),
+            ("Tabaung", "တဘောင်း"),
             ("ကဆုန်းလပြည့်", "ကဆုန်လပြည့်"),
             ("ညောင်ရေသွန်းပွဲး", "ညောင်ရေသွန်းပွဲ"),
             ("ဗုဒနေ့", "ဗုဒ္ဓနေ့")]:
@@ -1681,6 +1681,57 @@ def test_thadingyut_lighting_labels_and_variants():
     assert normalize("Thadingyut").voice == "သီတင်းကျွတ်"
     assert normalize("Tawthalin").voice == "တော်သလင်း"
     assert normalize("Wagaung").voice == "ဝါခေါင်"
+
+
+
+def test_tabaung_full_moon_labels_and_variants():
+    # Round 41 (Burmese Wikipedia တပေါင်းလပြည့်နေ့):
+    # Tabaung labels were split/Latin or unvoiced
+    # (တပေါင်း from English vs တဘောင်း from Burmese),
+    # Magha Puja / Sand Pagoda / Natdaw left Latin,
+    # Shwedagon festival half-converted; chat spellings
+    # split compounds / spare visarga.
+    for written, spoken in [
+            ("Full Moon Day of Tabaung",
+             "တဘောင်းလပြည့်နေ့"),
+            ("full moon of Tabaung", "တဘောင်းလပြည့်နေ့"),
+            ("Tabaung full moon day", "တဘောင်းလပြည့်နေ့"),
+            ("Tabaung Festival", "တဘောင်းပွဲတော်"),
+            ("Tabaung Pagoda Festival",
+             "တဘောင်းဘုရားပွဲတော်"),
+            ("Tabaung", "တဘောင်း"),
+            ("Shwedagon Pagoda Festival",
+             "ရွှေတိဂုံဘုရားပွဲတော်"),
+            ("Shwedagon festival", "ရွှေတိဂုံဘုရားပွဲတော်"),
+            ("Sand Pagoda Festival", "သဲပုံစေတီပွဲတော်"),
+            ("sand pagodas", "သဲပုံစေတီများ"),
+            ("Magha Puja Day", "မာဃပူဇာနေ့"),
+            ("Magha Puja", "မာဃပူဇာ"),
+            ("Alaungdaw Kathapa Festival",
+             "အလောင်းတော်ကဿပဘုရားပွဲတော်"),
+            ("Shwesettaw Festival",
+             "ရွှေစက်တော်ဘုရားပွဲတော်"),
+            ("Full Moon Day of Natdaw", "နတ်တော်လပြည့်နေ့"),
+            ("Natdaw", "နတ်တော်"),
+            ("တပေါင်း လပြည့်နေ့", "တဘောင်းလပြည့်နေ့"),
+            ("တပေါင်းလ ပြည့်နေ့", "တဘောင်းလပြည့်နေ့"),
+            ("တပေါင်းလပြည့်နေ့း", "တဘောင်းလပြည့်နေ့"),
+            ("တပေါင်းပွဲး", "တဘောင်းပွဲ"),
+            ("သဲပုံ စေတီပွဲတော်", "သဲပုံစေတီပွဲတော်"),
+            ("ရွှေတိဂုံ ဘုရားပွဲတော်",
+             "ရွှေတိဂုံဘုရားပွဲတော်")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: Burmese standard speaks voiced, joined;
+    # ပထမဆုံး continuous; bare months still spoken.
+    assert normalize("တပေါင်းလပြည့်နေ့").voice == \
+        "တဘောင်းလပြည့်နေ့"
+    assert normalize("သဲပုံစေတီပွဲတော်").voice == \
+        "သဲပုံစေတီပွဲတော်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Thadingyut").voice == "သီတင်းကျွတ်"
+    assert normalize("Nadaw").voice == "နတ်တော်"
 
 
 if __name__ == "__main__":

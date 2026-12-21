@@ -442,6 +442,20 @@ SPELLING_VARIANTS: dict[str, str] = {
     "အဘိဓမ္မာ အခါတော်နေ့": "အဘိဓမ္မာအခါတော်နေ့",
     "သီတင်းကျွတ်ပွဲး": "သီတင်းကျွတ်ပွဲ",
     "သီတင်ကျွတ်": "သီတင်းကျွတ်",
+    # Tabaung full moon chat spellings (round 41): split
+    # compounds (တပေါင်း လပြည့်နေ့, တပေါင်းလ ပြည့်နေ့,
+    # သဲပုံ စေတီပွဲတော်, ရွှေတိဂုံ ဘုရားပွဲတော်), spare
+    # visarga in တပေါင်းလပြည့်နေ့း / တပေါင်းပွဲး. The
+    # တပေါင် -> တဘောင် voicing below then speaks the
+    # joined standard as တဘောင်း... like bare တပေါင်း.
+    "တပေါင်းလပြည့်နေ့း": "တပေါင်းလပြည့်နေ့",
+    "တပေါင်း လပြည့်နေ့": "တပေါင်းလပြည့်နေ့",
+    "တပေါင်းလ ပြည့်နေ့": "တပေါင်းလပြည့်နေ့",
+    "သဲပုံ စေတီပွဲတော်": "သဲပုံစေတီပွဲတော်",
+    "ရွှေတိဂုံ ဘုရားပွဲတော်": "ရွှေတိဂုံဘုရားပွဲတော်",
+    "ရွှေတိဂုံ ဘုရားပွဲ": "ရွှေတိဂုံဘုရားပွဲ",
+    "သဲပုံ စေတီ": "သဲပုံစေတီ",
+    "တပေါင်းပွဲး": "တပေါင်းပွဲ",
 }
 
 
@@ -708,6 +722,44 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Tabaung full moon labels (round 41, Burmese
+    # Wikipedia "တပေါင်းလပြည့်နေ့" + English Wikipedia
+    # "Tabaung"): spoken Burmese, voice only. Before the
+    # Thadingyut block so compounds win over bare month
+    # names / "Festival" / "Day". တပေါင်း speaks voiced
+    # တဘောင်း, same as Burmese input (တပေါင် -> တဘောင်
+    # variant); English labels must not resurrect the
+    # unvoiced spelling. Alt romanisation Natdaw claimed
+    # here too. Bare generics stay Latin.
+    for loan, word in [
+            ("Full Moon Day of Tabaung",
+             "တဘောင်းလပြည့်နေ့"),
+            ("Tabaung Full Moon Day",
+             "တဘောင်းလပြည့်နေ့"),
+            ("Full Moon of Tabaung",
+             "တဘောင်းလပြည့်နေ့"),
+            ("Tabaung Pagoda Festival",
+             "တဘောင်းဘုရားပွဲတော်"),
+            ("Shwedagon Pagoda Festival",
+             "ရွှေတိဂုံဘုရားပွဲတော်"),
+            ("Shwedagon festival",
+             "ရွှေတိဂုံဘုရားပွဲတော်"),
+            ("Alaungdaw Kathapa Festival",
+             "အလောင်းတော်ကဿပဘုရားပွဲတော်"),
+            ("Shwesettaw Festival",
+             "ရွှေစက်တော်ဘုရားပွဲတော်"),
+            ("Sand Pagoda Festival", "သဲပုံစေတီပွဲတော်"),
+            ("sand pagoda festival", "သဲပုံစေတီပွဲတော်"),
+            ("Full Moon Day of Natdaw", "နတ်တော်လပြည့်နေ့"),
+            ("Natdaw Full Moon Day", "နတ်တော်လပြည့်နေ့"),
+            ("Tabaung Festival", "တဘောင်းပွဲတော်"),
+            ("Magha Puja Day", "မာဃပူဇာနေ့"),
+            ("sand pagodas", "သဲပုံစေတီများ"),
+            ("sand pagoda", "သဲပုံစေတီ"),
+            ("Alaungdaw Kathapa", "အလောင်းတော်ကဿပ"),
+            ("Magha Puja", "မာဃပူဇာ"),
+            ("Natdaw", "နတ်တော်")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Thadingyut / lighting festival labels (round 40,
     # Burmese Wikipedia "သီတင်းကျွတ်ပွဲတော်" + English
     # Wikipedia "Thadingyut festival"): spoken Burmese,
@@ -1147,7 +1199,7 @@ def _voice_text(text: str) -> str:
             ("Tazaungmon", "တန်ဆောင်မုန်း"),
             ("Nadaw", "နတ်တော်"),
             ("Pyatho", "ပြာသို"),
-            ("Tabaung", "တပေါင်း")]:
+            ("Tabaung", "တဘောင်း")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Thingyan labels (round 34, Wikipedia "Thingyan"
     # names/origins/days/customs/regional sections): spoken

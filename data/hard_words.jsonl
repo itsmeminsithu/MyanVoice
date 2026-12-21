@@ -233,3 +233,8 @@
 {"text": "မီးပုံးပျံတွေ ကောင်းကင်မှာ ပျံတက်သွားပါတယ်။", "must_say": "မီးပုံးပျံ", "must_not_say": ["မီးပုံးပျံး"], "note": "mi pone pyan fire balloon"}
 {"text": "ပဝါရဏာနေ့မှာ ရဟန်းတော်တွေ စုဝေးကြပါတယ်။", "must_say": "ပဝါရဏာ", "must_not_say": ["ပဝါရဏား"], "note": "pavarana invitation"}
 {"text": "သန္တုဿိတနတ်သားအကြောင်း ဖတ်ခဲ့ရပါတယ်။", "must_say": "သန္တုဿိတ", "must_not_say": ["သန္တုဿိတး"], "note": "santusita deva"}
+{"text": "တပေါင်းလပြည့်နေ့မှာ ဘုရားပွဲတော် ကျင်းပကြပါတယ်။", "must_say": "တဘောင်းလပြည့်နေ့", "must_not_say": ["တပေါင်းလပြည့်နေ့", "တဘောင်းလပြည့်နေ့း"], "note": "tabaung full moon day, voiced baung"}
+{"text": "သဲပုံစေတီပွဲတော်ကို ရှေးခေတ်က ကျင်းပခဲ့ကြပါတယ်။", "must_say": "သဲပုံစေတီပွဲတော်", "must_not_say": ["သဲပုံစေတီပွဲတော်း"], "note": "sand pagoda festival"}
+{"text": "ကာဠုဒါယီမထေရ်အကြောင်း ဖတ်ခဲ့ရပါတယ်။", "must_say": "ကာဠုဒါယီ", "must_not_say": ["ကာဠုဒါယီး"], "note": "kaludayi thera"}
+{"text": "ရွှေတိဂုံဘုရားပွဲတော်မှာ လူတွေ စည်ကားပါတယ်။", "must_say": "ရွှေတိဂုံဘုရားပွဲတော်", "must_not_say": ["ရွှေတိဂုံဘုရားပွဲတော်း"], "note": "shwedagon pagoda festival"}
+{"text": "အလောင်းတော်ကဿပဘုရားပွဲတော်ကို သွားကြပါတယ်။", "must_say": "အလောင်းတော်ကဿပ", "must_not_say": ["အလောင်းတော်ကဿပး"], "note": "alaungdaw kathapa"}
