@@ -313,3 +313,13 @@
   amoenum is phonetic, pending native-ear confirmation.
   Sentence bank keeps only uncontested facts; religious
   narrative is framed as tradition, not asserted fact.
+- OpenSLR SLR80 Burmese speech corpus (downloaded 2026-12-21):
+  https://www.openslr.org/80, archive `my_mm_female.zip`
+  (948,181,015 bytes, sha256
+  a7cdcaa5e06864e02fa18fc0fe9595feadf332d6a63aadc01ce51a24969a2708),
+  CC BY-SA 4.0, copyright 2018-2019 Google, Inc. Female-only release:
+  2,530 utterances, 20 anonymized speakers, 48 kHz; 2,527 usable clips
+  / 4.11 h after filtering (3 clipped). Cite Oo et al. 2020, LREC,
+  https://aclanthology.org/2020.lrec-1.777. Audio and derived
+  manifests are gitignored, never committed; share-alike duties for
+  any released checkpoint are in docs/TRAINING.md.

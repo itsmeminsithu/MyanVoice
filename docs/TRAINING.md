@@ -66,3 +66,69 @@ This repo's text pipeline and dataset tools run on CPU anywhere.
 - HF account itsmeminsithu created 2026-12-14; Gradio/Docker Spaces now
   require paid PRO, so live Space is Static (Studio panel):
   https://huggingface.co/spaces/itsmeminsithu/MyanVoice
+
+## OpenSLR SLR80 bootstrap data (verified 2026-12-21)
+
+Primary source: https://www.openslr.org/80 — "Crowdsourced high-quality
+Burmese speech data set", licence **CC BY-SA 4.0** (Attribution-ShareAlike
+4.0 International), copyright 2018–2019 Google, Inc., manually quality
+checked (errors possible). Cite Oo et al. 2020 (LREC, aclanthology
+2020.lrec-1.777) in publications.
+
+Measured locally from `my_mm_female.zip` (948,181,015 bytes, sha256
+`a7cdcaa5e06864e02fa18fc0fe9595feadf332d6a63aadc01ce51a24969a2708`):
+only the **female** recordings are released (no male archive). Flat
+layout: 2,530 wav files + `line_index.tsv` (FileID without extension
+<TAB> transcription) + `LICENSE`. 20 anonymized female speakers
+(`bur_<speaker>_<id>.wav`, 29–290 clips each), 48 kHz mono, transcripts
+20–135 chars, no digits or Latin letters in transcripts.
+
+`scripts/prepare_openslr80.py` filters duration 1–20 s, clipping
+(peak ≥ 0.999), near-silence and leftover digits in normalized voice
+text, then makes a deterministic **speaker-disjoint** split:
+
+```bash
+python scripts/prepare_openslr80.py \
+  --data-dir data/raw/slr80/extracted --out-dir data
+# usable 2527 clips, 4.11 h, speakers 20, rates [48000]
+# train 2353 (3.84 h) / val 174 (0.27 h, speakers 4632, 9762)
+# skipped: 3 clipping, everything else 0
+```
+
+Manifests (`data/train.jsonl`, `data/val.jsonl`) and audio stay
+gitignored — never commit them. 4.11 h of multi-speaker female read
+speech is a real bootstrap for Burmese pronunciation adaptation
+(v0.3-stage size), but it is not energetic documentary narration and
+covers no male/elderly/child voices; consented narration recording is
+still needed for those.
+
+### Licence obligations (be precise)
+
+- CC BY-SA 4.0 requires attribution (Google, Inc. / Oo et al. 2020 /
+  OpenSLR SLR80), a licence link, and indicating changes.
+- Share-alike: adapted material must be distributed under CC BY-SA 4.0.
+  Whether trained model weights are "adapted material" is not settled
+  law; the safe course is to release any checkpoint trained on SLR80
+  under **CC BY-SA 4.0** with attribution, and not to claim MIT/Apache
+  terms for those weights. Repo code stays MIT; VoxCPM2 base stays
+  Apache-2.0. Redistributed manifests/transcripts derived from SLR80
+  are likewise share-alike.
+
+### GPU reality check (checked 2026-12-21)
+
+VoxCPM2 LoRA needs ~20 GB VRAM (upstream figure above). Free tiers give
+16 GB **per card**: Kaggle T4×2 (two separate 16 GB cards, ~30 GPU-h/week,
+phone verification for GPU/internet) and Colab free single T4 (not
+guaranteed). Two 16 GB cards do not pool into one 32 GB device for a
+single training process, so free tier is **below** the recorded LoRA
+requirement. Options, in order:
+
+1. Try Kaggle T4 with reduced memory: batch 1 + higher grad accumulation,
+   LoRA r=32, gradient checkpointing / 8-bit optimizer if the upstream
+   trainer supports them. May OOM; unproven until run.
+2. Rent a 24 GB+ GPU (RTX 4090 / A100) for a few hours — user pays and
+   chooses; never paid for him.
+3. HF PRO / paid Spaces GPU — only if the user chooses to subscribe.
+
+Blocker needing the user: a Kaggle account (phone-verified) to run the
+free attempt, or his choice of a paid GPU. No trained weights exist yet.
