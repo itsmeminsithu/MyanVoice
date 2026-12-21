@@ -222,3 +222,9 @@
 {"text": "ခတ္တာပန်းဟာ ဝါခေါင်လမှာ ပွင့်ပါတယ်။", "must_say": "ခတ္တာပန်း", "must_not_say": ["ခတ်တာပန်း"], "note": "khat-tar, stacked တ္တ"}
 {"text": "ပဒေသာပင်ကို ဘုန်းကြီးကျောင်းမှာ ထားရှိပါတယ်။", "must_say": "ပဒေသာပင်", "must_not_say": ["ပဒေသပင်"], "note": "padeithabin tree of plenty"}
 {"text": "ဝါးကျည်တောက်ထဲမှာ စာရေးတံတွေ ထည့်ထားပါတယ်။", "must_say": "ဝါးကျည်တောက်", "must_not_say": ["ဝါးကျည်တောက််"], "note": "wa kyi-tauk lot container"}
+{"text": "ဂရုဓမ္မအခါတော်နေ့မှာ သီလစောင့်ထိန်းကြပါတယ်။", "must_say": "ဂရုဓမ္မအခါတော်နေ့", "must_not_say": ["ဂရုဓမ္မာ အခါတော်နေ့"], "note": "garudhamma day, stacked မ္မ continuous"}
+{"text": "တော်သလင်းလမှာ လှေပြိုင်ပွဲ ကျင်းပပါတယ်။", "must_say": "လှေပြိုင်ပွဲ", "must_not_say": ["လှေပြိုင်ပွဲး"], "note": "regatta, medial လှေ + ပြိုင်"}
+{"text": "ရင်းမာပန်းတွေ ပွင့်နေပါတယ်။", "must_say": "ရင်းမာပန်း", "must_not_say": ["ယင်းမာပန်း"], "note": "yinmar flower, ရ not ယ"}
+{"text": "သင်ဖြူးခင်းထားသလို မြစ်ရေ ငြိမ်သက်နေပါတယ်။", "must_say": "သင်ဖြူးခင်း", "must_not_say": ["သင်ဖြူးခင်း်"], "note": "thin phyu khin woven mat proverb"}
+{"text": "ကန်သင်းကျိုးအောင် မိုး ရွာခဲ့ပါတယ်။", "must_say": "ကန်သင်းကျိုး", "must_not_say": ["ကန်သင်းကျိုး်"], "note": "kan thin kyo embankment breaks"}
+{"text": "တောင်သမန်အင်းမှာ လှေပြိုင်ပွဲ ကျင်းပပါတယ်။", "must_say": "တောင်သမန်အင်း", "must_not_say": ["တောင်သမန်အင်းး"], "note": "taungthaman lake"}

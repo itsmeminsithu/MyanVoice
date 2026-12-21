@@ -1592,6 +1592,52 @@ def test_wagaung_metta_labels_and_variants():
     assert normalize("Wagaung").voice == "ဝါခေါင်"
     assert normalize("Waso").voice == "ဝါဆို"
 
+
+def test_tawthalin_regatta_labels_and_variants():
+    # Round 39 (Burmese Wikipedia လှေပြိုင်ပွဲ + festival list):
+    # Tawthalin full moon / Garudhamma Day / regatta labels
+    # were Latin or half-converted ("လပြည့်နေ့ of တော်သလင်း",
+    # "Regatta ပွဲတော်", "ပြည် Gyi တနင်္လာနေ့ barge" — bare Mon
+    # ate the barge name); chat spellings split/long-vowel.
+    for written, spoken in [
+            ("Full Moon Day of Tawthalin", "တော်သလင်းလပြည့်နေ့"),
+            ("full moon of Tawthalin", "တော်သလင်းလပြည့်နေ့"),
+            ("Garudhamma Day", "ဂရုဓမ္မအခါတော်နေ့"),
+            ("Garudhamma A Kha Daw Nay", "ဂရုဓမ္မအခါတော်နေ့"),
+            ("Tawthalin Regatta Festival", "တော်သလင်း လှေပြိုင်ပွဲတော်"),
+            ("Tawthalin Boat Racing Festival", "တော်သလင်း လှေပြိုင်ပွဲတော်"),
+            ("Regatta Festival", "လှေပြိုင်ပွဲတော်"),
+            ("boat rowing competitions", "လှေလှော်ပြိုင်ပွဲများ"),
+            ("royal regatta", "ဘုရင့်လှေပြိုင်ပွဲ"),
+            ("royal barge", "ဖောင်တော်"),
+            ("Pyi Gyi Mon barge", "ပြည်ကြီးမွန် ဖောင်တော်"),
+            ("Yinmar flower", "ရင်းမာပန်း"),
+            ("Five Precepts", "ငါးပါးသီလ"),
+            ("Virgo", "ကန်ရာသီ"),
+            ("Kanya", "ကန်ရာသီ"),
+            ("Taungthaman Boe Boe Gyi Festival",
+             "တောင်သမန် ဘိုးဘိုးကြီးပွဲတော်"),
+            ("Boe Boe Gyi", "ဘိုးဘိုးကြီး"),
+            ("PhaungdawU", "ဖောင်တော်ဦး"),
+            ("King Thibaw", "သီပေါမင်းကြီး"),
+            ("Tawthalin Nay Puzun Thay", "တော်သလင်းနေ ပုစွန်သေ"),
+            ("တော်သလင်းလ ပြည့်နေ့", "တော်သလင်းလပြည့်နေ့"),
+            ("ဂရုဓမ္မာ အခါတော်နေ့", "ဂရုဓမ္မအခါတော်နေ့"),
+            ("ဂရုဓမ္မ အခါတော်နေ့", "ဂရုဓမ္မအခါတော်နေ့"),
+            ("လှေပြိုင်ပွဲး", "လှေပြိုင်ပွဲ"),
+            ("လှေပြိုင် ပွဲ", "လှေပြိုင်ပွဲ"),
+            ("ယင်းမာပန်း", "ရင်းမာပန်း")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: standards unchanged, ပထမဆုံး continuous,
+    # bare Tawthalin / Wagaung month names still spoken.
+    assert normalize("တော်သလင်းလပြည့်နေ့").voice == "တော်သလင်းလပြည့်နေ့"
+    assert normalize("ဂရုဓမ္မအခါတော်နေ့").voice == "ဂရုဓမ္မအခါတော်နေ့"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Tawthalin").voice == "တော်သလင်း"
+    assert normalize("Wagaung").voice == "ဝါခေါင်"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

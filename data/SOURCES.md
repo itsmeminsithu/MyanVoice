@@ -323,3 +323,15 @@
   https://aclanthology.org/2020.lrec-1.777. Audio and derived
   manifests are gitignored, never committed; share-alike duties for
   any released checkpoint are in docs/TRAINING.md.
+- Tawthalin / regatta sentences/hard words (added 2026-12-21,
+  round 39) adapted from Burmese Wikipedia "လှေပြိုင်ပွဲ"
+  (https://my.wikipedia.org/wiki/လှေပြိုင်ပွဲ, CC BY-SA) and
+  English Wikipedia "List of Burmese traditional festivals"
+  (CC BY-SA): တော်သလင်း လှေပြိုင်ပွဲ, ကန်ရာသီ, ဂရုဓမ္မအခါတော်နေ့,
+  ငါးပါးသီလ, ရင်းမာပန်း, တောင်သမန်အင်း. Proverbs
+  (တော်သလင်း မြစ်တွင်း သင်ဖြူးခင်း / တော်သလင်းနေ ပုစွန်သေ /
+  တော်သလင်းမိုး ကန်သင်းကျိုး) are traditional sayings (public
+  domain). English labels (Full Moon Day of Tawthalin,
+  Garudhamma Day, Regatta Festival, Pyi Gyi Mon barge) and
+  chat spellings (ဂရုဓမ္မာ အခါတော်နေ့, လှေပြိုင်ပွဲး,
+  ယင်းမာပန်း) drove round-39 fixes.

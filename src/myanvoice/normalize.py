@@ -417,6 +417,18 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ပဒေသပင်": "ပဒေသာပင်",
     "ဆွမ်းအုတ်ပ်": "ဆွမ်းအုပ်",
     "ခတ်တာပန်း": "ခတ္တာပန်း",
+    # Tawthalin / regatta chat spellings (round 39): long
+    # vowel + split in ဂရုဓမ္မာ အခါတော်နေ့, split compound
+    # ဂရုဓမ္မ အခါတော်နေ့ / လှေပြိုင် ပွဲ, spare visarga in
+    # လှေပြိုင်ပွဲး, ယ for ရ in ယင်းမာပန်း, split month
+    # compound တော်သလင်းလ ပြည့်နေ့.
+    "တော်သလင်းလ ပြည့်နေ့": "တော်သလင်းလပြည့်နေ့",
+    "ဂရုဓမ္မာ အခါတော်နေ့": "ဂရုဓမ္မအခါတော်နေ့",
+    "ဂရုဓမ္မ အခါတော်နေ့": "ဂရုဓမ္မအခါတော်နေ့",
+    "ဂရုဓမ္မာနေ့": "ဂရုဓမ္မနေ့",
+    "လှေပြိုင်ပွဲး": "လှေပြိုင်ပွဲ",
+    "လှေပြိုင် ပွဲ": "လှေပြိုင်ပွဲ",
+    "ယင်းမာပန်း": "ရင်းမာပန်း",
 }
 
 
@@ -683,6 +695,59 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Tawthalin / regatta labels (round 39, Burmese
+    # Wikipedia "လှေပြိုင်ပွဲ" + English Wikipedia "List of
+    # Burmese traditional festivals"): spoken Burmese, voice
+    # only. Before the Wagaung block so compounds win over
+    # bare month names / "Festival". Pyi Gyi Mon claimed
+    # before bare "Mon" (Monday) can eat it. Bare generics
+    # stay Latin.
+    for loan, word in [
+            ("Full Moon Day of Tawthalin", "တော်သလင်းလပြည့်နေ့"),
+            ("full moon day of Tawthalin", "တော်သလင်းလပြည့်နေ့"),
+            ("Tawthalin Full Moon Day", "တော်သလင်းလပြည့်နေ့"),
+            ("Full Moon of Tawthalin", "တော်သလင်းလပြည့်နေ့"),
+            ("full moon of Tawthalin", "တော်သလင်းလပြည့်နေ့"),
+            ("Garudhamma A Kha Daw Nay", "ဂရုဓမ္မအခါတော်နေ့"),
+            ("Tawthalin Boat Racing Festival", "တော်သလင်း လှေပြိုင်ပွဲတော်"),
+            ("Tawthalin Regatta Festival", "တော်သလင်း လှေပြိုင်ပွဲတော်"),
+            ("Taungthaman Boe Boe Gyi Festival",
+             "တောင်သမန် ဘိုးဘိုးကြီးပွဲတော်"),
+            ("boat rowing competitions", "လှေလှော်ပြိုင်ပွဲများ"),
+            ("boat racing competitions", "လှေပြိုင်ပွဲများ"),
+            ("boat racing competition", "လှေပြိုင်ပွဲ"),
+            ("boat rowing competition", "လှေလှော်ပြိုင်ပွဲ"),
+            ("Phaung Daw Oo Festival", "ဖောင်တော်ဦးပွဲတော်"),
+            ("PhaungdawU Festival", "ဖောင်တော်ဦးပွဲတော်"),
+            ("Pyi Gyi Mon barge", "ပြည်ကြီးမွန် ဖောင်တော်"),
+            ("paddy-field embankments", "ကန်သင်းများ"),
+            ("paddy field embankments", "ကန်သင်းများ"),
+            ("Tawthalin Nay Puzun Thay", "တော်သလင်းနေ ပုစွန်သေ"),
+            ("Tawthalin Moe Kan Thin Kyo", "တော်သလင်းမိုး ကန်သင်းကျိုး"),
+            ("Garudhamma Day", "ဂရုဓမ္မအခါတော်နေ့"),
+            ("Regatta Festival", "လှေပြိုင်ပွဲတော်"),
+            ("regatta festival", "လှေပြိုင်ပွဲတော်"),
+            ("boat racing festival", "လှေပြိုင်ပွဲတော်"),
+            ("Boat Racing Festival", "လှေပြိုင်ပွဲတော်"),
+            ("royal regattas", "ဘုရင့်လှေပြိုင်ပွဲများ"),
+            ("royal regatta", "ဘုရင့်လှေပြိုင်ပွဲ"),
+            ("royal barge", "ဖောင်တော်"),
+            ("Yinmar flowers", "ရင်းမာပန်းများ"),
+            ("yinmar flowers", "ရင်းမာပန်းများ"),
+            ("Yinmar flower", "ရင်းမာပန်း"),
+            ("yinmar flower", "ရင်းမာပန်း"),
+            ("freshwater prawns", "ရေချိုပုစွန်များ"),
+            ("freshwater prawn", "ရေချိုပုစွန်"),
+            ("Taungthaman Lake", "တောင်သမန်အင်း"),
+            ("Boe Boe Gyi", "ဘိုးဘိုးကြီး"),
+            ("King Thibaw", "သီပေါမင်းကြီး"),
+            ("Thibaw Min", "သီပေါမင်း"),
+            ("PhaungdawU", "ဖောင်တော်ဦး"),
+            ("Garudhamma", "ဂရုဓမ္မ"),
+            ("Yinmar", "ရင်းမာ"),
+            ("Virgo", "ကန်ရာသီ"),
+            ("Kanya", "ကန်ရာသီ")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Wagaung / Metta Day labels (round 38, Myanmar Digital
     # News "Wakhaung, the month of casting lots festival" +
     # Wikipedia "List of Burmese traditional festivals"):
