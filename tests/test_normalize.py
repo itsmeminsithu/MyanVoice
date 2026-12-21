@@ -1447,6 +1447,151 @@ def test_tazaungdaing_labels_and_variants():
     assert normalize("တန်ဆောင်တိုင်ပွဲတော်").voice == "တန်ဆောင်တိုင်ပွဲတော်"
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
+
+def test_waso_dhammacakka_labels_and_variants():
+    # Round 37 (Waso/Dhammacakka): labels speak Burmese in
+    # voice text; screen keeps written form.
+    for written, spoken in [
+            ("Full Moon Day of Waso", "ဝါဆိုလပြည့်နေ့"),
+            ("full moon day of Waso", "ဝါဆိုလပြည့်နေ့"),
+            ("Dhammacakka Day", "ဓမ္မစကြာနေ့"),
+            ("Dhammacakya Day", "ဓမ္မစကြာနေ့"),
+            ("Dhammasekya Day", "ဓမ္မစကြာနေ့"),
+            ("Dhammasetkya Day", "ဓမ္မစကြာနေ့"),
+            ("Dhammacakka Pavattana Sutta",
+             "ဓမ္မစက္ကပဝတ္တနသုတ်"),
+            ("Four Noble Truths", "သစ္စာလေးပါး"),
+            ("Noble Eightfold Path", "မဂ္ဂင်ရှစ်ပါး"),
+            ("Buddhist Lent", "ဝါတွင်း"),
+            ("Vassa retreat", "ဝါတွင်း"),
+            ("Robe Offering Festival",
+             "ဝါဆိုသင်္ကန်းကပ်လှူပွဲ"),
+            ("Waso robe offering", "ဝါဆိုသင်္ကန်းကပ်လှူပွဲ"),
+            ("ordination festival", "ရဟန်းခံပွဲတော်"),
+            ("shinbyu ceremonies", "ရှင်ပြုပွဲ"),
+            ("Myat Lay flower", "မြတ်လေးပန်း"),
+            ("Purima Wa", "ပုရိမဝါ"),
+            ("Pyitsima Wa", "ပစ္ဆိမဝါ"),
+            ("wa pan", "ဝါပန်"),
+            ("wa kyo", "ဝါကျိုး"),
+            ("Wa-htat year", "ဝါထပ်နှစ်"),
+            ("first Waso", "ပထမဝါဆို"),
+            ("second Waso", "ဒုတိယဝါဆို"),
+            ("Kataka", "ကရကဋ်"),
+            ("Kondanna", "ကောဏ္ဍည"),
+            ("five ascetics", "ပဉ္စဝဂ္ဂီ ငါးဦး"),
+            ("Deer Park", "မိဂဒါဝုန်"),
+            ("Kapilavatsu", "ကပိလဝတ်"),
+            ("Prince Siddhartha", "သိဒ္ဓတ္ထမင်းသား"),
+            ("Queen Maha Maya", "မဟာမာယာမိဖုရား"),
+            ("King Suddhodana", "သုဒ္ဓေါဒနမင်းကြီး"),
+            ("Sawutti", "သာဝတ္ထိ"),
+            ("Prince Rahula", "ရာဟုလာမင်းသား"),
+            ("Sanghamitta", "သင်္ဃမိတ္တာ"),
+            ("King Asoka", "အသောကမင်းကြီး"),
+            ("Tipitaka", "တိပိဋက"),
+            ("Pariyatti", "ပရိယတ္တိ"),
+            ("Vinaya", "ဝိနည်း"),
+            ("Upasampada", "ဥပသမ္ပဒါ"),
+            ("Sangha", "သံဃာ"),
+            ("Hluttaw", "လွှတ်တော်"),
+            ("eight priestly utensils", "ပရိက္ခရာရှစ်ပါး"),
+            ("Kamma Vaca", "ကမ္မဝါစာ"),
+            ("Ehi Bhikkhu", "ဧဟိဘိက္ခု"),
+            ("Bodhisatta", "ဘုရားအလောင်း"),
+            ("Theravada Buddhism", "ထေရဝါဒဗုဒ္ဓဘာသာ"),
+            ("ဝါဆိုလပြည့်နေ့", "ဝါဆိုလပြည့်နေ့"),
+            ("ဓမ္မစကျာနေ့", "ဓမ္မစကြာနေ့"),
+            ("ဝါဆိုသက်န်း", "ဝါဆိုသင်္ကန်း"),
+            ("ပစ္စဝဂ္ဂီ", "ပဉ္စဝဂ္ဂီ"),
+            ("ကောန္ဒည", "ကောဏ္ဍည"),
+            ("မိဂဒါဝုံ", "မိဂဒါဝုန်"),
+            ("ပစ္စိမဝါ", "ပစ္ဆိမဝါ"),
+            ("မဂ္ဂင်္ရှစ်ပါး", "မဂ္ဂင်ရှစ်ပါး"),
+            ("သစ္စာလေးပါ", "သစ္စာလေးပါး"),
+            ("ရှင်ပြုပွဲး", "ရှင်ပြုပွဲ"),
+            ("ဝါဆိုးသင်္ကန်း", "ဝါဆိုသင်္ကန်း")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: standards unchanged, ပထမဆုံး continuous,
+    # bare Maya still မာယာ (round 36), bare Waso ဝါဆို.
+    assert normalize("ဝါဆိုလပြည့်နေ့").voice == "ဝါဆိုလပြည့်နေ့"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Maya").voice == "မာယာ"
+    assert normalize("Waso").voice == "ဝါဆို"
+
+
+def test_wagaung_metta_labels_and_variants():
+    # Round 38: Wagaung / Metta Day / casting-lots labels
+    # (Myanmar Digital News "Wakhaung" + Wikipedia festival
+    # list) spoken in Burmese, voice only; chat spellings
+    # normalised in voice, screen keeps the writing.
+    for written, spoken in [
+            ("Full Moon Day of Wagaung", "ဝါခေါင်လပြည့်နေ့"),
+            ("Full moon of Wakhaung", "ဝါခေါင်လပြည့်နေ့"),
+            ("Wagaung full moon day", "ဝါခေါင်လပြည့်နေ့"),
+            ("Metta Day", "မေတ္တာနေ့"),
+            ("Metta A Kha Daw Nay", "မေတ္တာအခါတော်နေ့"),
+            ("Day of Loving-Kindness", "မေတ္တာနေ့"),
+            ("Metta Sutta", "မေတ္တာသုတ်"),
+            ("Drawing Lots Festival", "စာရေးတံမဲပွဲတော်"),
+            ("Casting Lots Festival", "စာရေးတံမဲပွဲတော်"),
+            ("Sayey Tan Pwe", "စာရေးတံမဲပွဲ"),
+            ("Sayetanme Festival", "စာရေးတံမဲပွဲတော်"),
+            ("Sar Ye Tan Mei", "စာရေးတံမဲပွဲ"),
+            ("Salaka-bhat", "သလာကဘတ်"),
+            ("Sangha-bhat", "သံဃာဘတ်"),
+            ("Uddesa-bhat", "ဥဒ္ဒေသဘတ်"),
+            ("Nimantana-bhat", "နိမန္တနဘတ်"),
+            ("Pakkhika-bhat", "ပက္ခိကဘတ်"),
+            ("Uposathika-bhat", "ဥပေါသထိကဘတ်"),
+            ("Patipadika-bhat", "ပါဋိပဒိကဘတ်"),
+            ("Bhattuddesaka", "ဘတ္တုဒ္ဒေသက"),
+            ("Padeithabin", "ပဒေသာပင်"),
+            ("tree of plenty", "ပဒေသာပင်"),
+            ("hswan ok", "ဆွမ်းအုပ်"),
+            ("wa kyi-tauk", "ဝါးကျည်တောက်"),
+            ("Simha", "သိဟ်"),
+            ("Nan Kala", "နံကာလ"),
+            ("khat-tar flower", "ခတ္တာပန်း"),
+            ("land lily", "ခတ္တာပန်း"),
+            ("Hpou Sha", "ဖုဿ"),
+            ("Tharawun", "သရဝဏ်"),
+            ("King Thihathu", "သီဟသူမင်းကြီး"),
+            ("Pinya dynasty", "ပင်းယခေတ်"),
+            ("King Thalun", "သာလွန်မင်းကြီး"),
+            ("Nyaung Yan dynasty", "ညောင်ရမ်းခေတ်"),
+            ("Shwe Umin Sayadaw", "ရွှေဥမင်ဆရာတော်"),
+            ("King Bagyidaw", "ဘကြီးတော်မင်းကြီး"),
+            ("Ga ma wa thi", "ဂါမဝါသီ"),
+            ("Arin nja wa thi", "အရညဝါသီ"),
+            ("village monks", "ဂါမဝါသီ ရဟန်းများ"),
+            ("forest monks", "အရညဝါသီ ရဟန်းများ"),
+            ("Taungbyone Festival", "တောင်ပြုန်းပွဲတော်"),
+            ("nat festival", "နတ်ပွဲတော်"),
+            ("waxing moon", "လဆန်း"),
+            ("waning moon", "လဆုတ်"),
+            ("Wakhaung", "ဝါခေါင်"),
+            ("ဝါခေါင်လပြည့်နေ့", "ဝါခေါင်လပြည့်နေ့"),
+            ("မေတ္တာ အခါတော်နေ့", "မေတ္တာအခါတော်နေ့"),
+            ("စာရေးတံမဲပွဲး", "စာရေးတံမဲပွဲ"),
+            ("မေတ္တာသုတ္တ", "မေတ္တာသုတ်"),
+            ("သံဃဘတ်", "သံဃာဘတ်"),
+            ("ပဒေသပင်", "ပဒေသာပင်"),
+            ("ဆွမ်းအုတ်ပ်", "ဆွမ်းအုပ်"),
+            ("ခတ်တာပန်း", "ခတ္တာပန်း")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: standards unchanged, ပထမဆုံး continuous,
+    # bare Wagaung / Waso month names still spoken.
+    assert normalize("ဝါခေါင်လပြည့်နေ့").voice == "ဝါခေါင်လပြည့်နေ့"
+    assert normalize("မေတ္တာအခါတော်နေ့").voice == "မေတ္တာအခါတော်နေ့"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Wagaung").voice == "ဝါခေါင်"
+    assert normalize("Waso").voice == "ဝါဆို"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

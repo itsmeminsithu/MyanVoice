@@ -276,3 +276,40 @@
   Il Poya, Bon Om Touk and Wan Ok Phansa are phonetic, pending
   native-ear confirmation. Sentence bank keeps only uncontested
   facts; religious narrative is framed as tradition, not fact.
+- Waso/Dhammacakka sentences/hard words (added 2026-12-21)
+  adapted from Myanmar Digital News "Waso, the Month of
+  Ordination Festival"
+  (https://mdn.gov.mm/en/waso-month-ordination-festival-0)
+  and English Wikipedia "List of Burmese traditional
+  festivals"
+  (https://en.wikipedia.org/wiki/List_of_Burmese_traditional_festivals),
+  CC BY-SA — Waso full moon / Dhammacakka Day, Buddhist
+  Lent (ဝါတွင်း), robe offering, ordination, မြတ်လေးပန်း,
+  ပုရိမဝါ/ပစ္ဆိမဝါ, ဝါပန်/ဝါကျိုး, ဝါထပ်နှစ်, ပဉ္စဝဂ္ဂီ
+  names and places. English labels (Full Moon Day of Waso,
+  Dhammacakka/Dhammasekya Day, Four Noble Truths, Buddhist
+  Lent, Robe Offering Festival, Deer Park) and chat
+  spellings (ဝါဆိုလပြည့်နေ့, ဓမ္မစကျာနေ့, ဝါဆိုသက်န်း,
+  ပစ္စဝဂ္ဂီ, ကောန္ဒည) drove round-37 fixes; Jasminum
+  grandiflorum is phonetic, pending native-ear confirmation.
+  Sentence bank keeps only uncontested facts; religious
+  narrative is framed as tradition, not asserted fact.
+- Wagaung/Metta Day sentences/hard words (added 2026-12-21)
+  adapted from Myanmar Digital News "Wakhaung, the month of
+  casting lots festival"
+  (https://mdn.gov.mm/en/wakhaung-month-casting-lots-festival)
+  and English Wikipedia "List of Burmese traditional
+  festivals"
+  (https://en.wikipedia.org/wiki/List_of_Burmese_traditional_festivals),
+  CC BY-SA — Wagaung full moon / မေတ္တာအခါတော်နေ့,
+  စာရေးတံမဲပွဲ, မေတ္တာသုတ်, သလာကဘတ် and the other six
+  bhat modes, ပဒေသာပင်, ဆွမ်းအုပ်, ဝါးကျည်တောက်,
+  ခတ္တာပန်း, နံကာလ, သိဟ်, တောင်ပြုန်းပွဲ. English labels
+  (Full Moon Day of Wagaung/Wakhaung, Metta Day, Drawing/
+  Casting Lots Festival, Sayey Tan Pwe, Salaka-bhat,
+  Padeithabin, hswan ok) and chat spellings
+  (ဝါခေါင်လပြည့်နေ့, မေတ္တာ အခါတော်နေ့, စာရေးတံမဲပွဲး,
+  မေတ္တာသုတ္တ, ခတ်တာပန်း) drove round-38 fixes; Crinum
+  amoenum is phonetic, pending native-ear confirmation.
+  Sentence bank keeps only uncontested facts; religious
+  narrative is framed as tradition, not asserted fact.

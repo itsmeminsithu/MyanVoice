@@ -210,3 +210,15 @@
 {"text": "ကျီးမနိုးပွဲမှာ လူငယ်တွေ နောက်ပြောင်ကြပါတယ်။", "must_say": "ကျီးမနိုးပွဲ", "must_not_say": ["ကျီးမနိုးပွဲး"], "note": "kyimano pwe"}
 {"text": "ဆွမ်းဦးမျှောပွဲမှာ မြေအိုးခွက်တွေ မျှောကြပါတယ်။", "must_say": "ဆွမ်းဦးမျှောပွဲ", "must_not_say": ["စွမ်းဦးမျှောပွဲ"], "note": "swam oo hmyaw pwe"}
 {"text": "စုဠာမဏိစေတီကို ရည်စူးပြီး မီးပုံးပျံ လွှတ်ကြပါတယ်။", "must_say": "စုဠာမဏိစေတီ", "must_not_say": [], "note": "sulamani cetiya, stacked? no, ဠ"}
+{"text": "ဓမ္မစကြာနေ့ကို ဝါဆိုလပြည့်နေ့မှာ ကျင်းပကြပါတယ်။", "must_say": "ဓမ္မစကြာနေ့", "must_not_say": ["ဓမ္မစကျာနေ့"], "note": "dhammacakka day, stacked ဓမ္မ + medial ြ"}
+{"text": "ဝါဆိုသင်္ကန်းကို သံဃာတော်တွေကို လှူဒါန်းကြပါတယ်။", "must_say": "ဝါဆိုသင်္ကန်း", "must_not_say": ["ဝါဆိုသက်န်း"], "note": "waso robe, kinzi"}
+{"text": "ပဉ္စဝဂ္ဂီ ငါးဦးကို တရားဦး ဟောကြားခဲ့ပါတယ်။", "must_say": "ပဉ္စဝဂ္ဂီ", "must_not_say": ["ပစ္စဝဂ္ဂီ"], "note": "pancavaggi, stacked ဉ္စ/ဂ္ဂ"}
+{"text": "အရှင်ကောဏ္ဍညဟာ ပထမဆုံး ရဟန်း ဖြစ်ပါတယ်။", "must_say": "ကောဏ္ဍည", "must_not_say": ["ကောန္ဒည"], "note": "kondanna, stacked ဏ္ဍ"}
+{"text": "မိဂဒါဝုန်မှာ တရားဦး ဟောကြားခဲ့တယ်လို့ ဆိုပါတယ်။", "must_say": "မိဂဒါဝုန်", "must_not_say": ["မိဂဒါဝုံ"], "note": "migadawun deer park"}
+{"text": "ပစ္ဆိမဝါဟာ ဝါခေါင်လမှာ စတင်ပါတယ်။", "must_say": "ပစ္ဆိမဝါ", "must_not_say": ["ပစ္စိမဝါ"], "note": "pyitsima wa, stacked စ္ဆ"}
+{"text": "မေတ္တာအခါတော်နေ့မှာ မေတ္တာသုတ် ရွတ်ဆိုကြပါတယ်။", "must_say": "မေတ္တာအခါတော်နေ့", "must_not_say": ["မေတ္တာ အခါတော်နေ့"], "note": "metta day, continuous"}
+{"text": "စာရေးတံမဲပွဲမှာ သံဃာတော်တွေကို ဆွမ်းကပ်လှူကြပါတယ်။", "must_say": "စာရေးတံမဲပွဲ", "must_not_say": ["စာရေးတံမဲပွဲး"], "note": "casting lots festival"}
+{"text": "သလာကဘတ်ဟာ မဲနှိုက်ရွေးချယ်တဲ့ ဆွမ်း ဖြစ်ပါတယ်။", "must_say": "သလာကဘတ်", "must_not_say": ["သလာက ဘတ်"], "note": "salaka-bhat"}
+{"text": "ခတ္တာပန်းဟာ ဝါခေါင်လမှာ ပွင့်ပါတယ်။", "must_say": "ခတ္တာပန်း", "must_not_say": ["ခတ်တာပန်း"], "note": "khat-tar, stacked တ္တ"}
+{"text": "ပဒေသာပင်ကို ဘုန်းကြီးကျောင်းမှာ ထားရှိပါတယ်။", "must_say": "ပဒေသာပင်", "must_not_say": ["ပဒေသပင်"], "note": "padeithabin tree of plenty"}
+{"text": "ဝါးကျည်တောက်ထဲမှာ စာရေးတံတွေ ထည့်ထားပါတယ်။", "must_say": "ဝါးကျည်တောက်", "must_not_say": ["ဝါးကျည်တောက််"], "note": "wa kyi-tauk lot container"}
