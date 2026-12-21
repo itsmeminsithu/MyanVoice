@@ -1309,7 +1309,7 @@ def test_thadingyut_labels_and_variants():
     for written, spoken in [
             ("Thadingyut Festival", "သီတင်းကျွတ်ပွဲတော်"),
             ("Thadingyut", "သီတင်းကျွတ်"),
-            ("full moon day of Thadingyut", "သီတင်းကျွတ် လပြည့်နေ့"),
+            ("full moon day of Thadingyut", "သီတင်းကျွတ်လပြည့်နေ့"),
             ("Lighting Festival", "မီးထွန်းပွဲတော်"),
             ("Buddhist Rains Retreat", "ဝါတွင်း"),
             ("Vassa", "ဝါတွင်း"), ("Abhidhamma", "အဘိဓမ္မာ"),
@@ -1637,6 +1637,51 @@ def test_tawthalin_regatta_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
     assert normalize("Tawthalin").voice == "တော်သလင်း"
     assert normalize("Wagaung").voice == "ဝါခေါင်"
+
+
+def test_thadingyut_lighting_labels_and_variants():
+    # Round 40 (Burmese Wikipedia သီတင်းကျွတ်ပွဲတော်):
+    # Thadingyut full moon was split/missing လ or Latin,
+    # alt romanisation Thadinkyut half-converted
+    # ("Thadinkyut ပွဲတော်"), Abhidhamma/Pavarana Day and
+    # Nirvana market left "Day"/Latin; chat spellings
+    # dropped visarga / split compounds / spare visarga.
+    for written, spoken in [
+            ("Full Moon Day of Thadingyut",
+             "သီတင်းကျွတ်လပြည့်နေ့"),
+            ("full moon of Thadingyut", "သီတင်းကျွတ်လပြည့်နေ့"),
+            ("Thadingyut full moon day", "သီတင်းကျွတ်လပြည့်နေ့"),
+            ("Thadingyut Lighting Festival",
+             "သီတင်းကျွတ်မီးထွန်းပွဲတော်"),
+            ("Thadinkyut Festival", "သီတင်းကျွတ်ပွဲတော်"),
+            ("Thadinkyut", "သီတင်းကျွတ်"),
+            ("Thadingyut eve", "သီတင်းကျွတ်အဖိတ်နေ့"),
+            ("Abhidhamma Day", "အဘိဓမ္မာအခါတော်နေ့"),
+            ("Abhidhamma A Kha Daw Nay", "အဘိဓမ္မာအခါတော်နေ့"),
+            ("Pavarana Day", "ပဝါရဏာနေ့"),
+            ("Nirvana market", "နိဗ္ဗာန်ဈေး"),
+            ("Nirvana bazaars", "နိဗ္ဗာန်ဈေးများ"),
+            ("lotus flower", "ကြာပန်း"),
+            ("Libra", "တူရာသီ"),
+            ("သီတင်ကျွတ်", "သီတင်းကျွတ်"),
+            ("သီတင်းကျွတ်ပွဲး", "သီတင်းကျွတ်ပွဲ"),
+            ("သီတင်းကျွတ် လပြည့်နေ့", "သီတင်းကျွတ်လပြည့်နေ့"),
+            ("သီတင်းကျွတ်လ ပြည့်နေ့", "သီတင်းကျွတ်လပြည့်နေ့"),
+            ("အဘိဓမ္မာ အခါတော်နေ့", "အဘိဓမ္မာအခါတော်နေ့"),
+            ("သီတင်းကျွတ်လပြည့်နေ့း", "သီတင်းကျွတ်လပြည့်နေ့"),
+            ("အဘိဓမ္မာအခါတော်နေ့း", "အဘိဓမ္မာအခါတော်နေ့")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: standards unchanged, ပထမဆုံး continuous,
+    # bare Thadingyut / Tawthalin / Wagaung still spoken.
+    assert normalize("သီတင်းကျွတ်လပြည့်နေ့").voice == "သီတင်းကျွတ်လပြည့်နေ့"
+    assert normalize("အဘိဓမ္မာအခါတော်နေ့").voice == "အဘိဓမ္မာအခါတော်နေ့"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Thadingyut").voice == "သီတင်းကျွတ်"
+    assert normalize("Tawthalin").voice == "တော်သလင်း"
+    assert normalize("Wagaung").voice == "ဝါခေါင်"
+
 
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare

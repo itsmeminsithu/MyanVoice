@@ -335,3 +335,15 @@
   Garudhamma Day, Regatta Festival, Pyi Gyi Mon barge) and
   chat spellings (ဂရုဓမ္မာ အခါတော်နေ့, လှေပြိုင်ပွဲး,
   ယင်းမာပန်း) drove round-39 fixes.
+- Thadingyut / lighting festival sentences/hard words (added
+  2026-12-21, round 40) adapted from Burmese Wikipedia
+  "သီတင်းကျွတ်ပွဲတော်"
+  (https://my.wikipedia.org/wiki/သီတင်းကျွတ်ပွဲတော်, CC BY-SA):
+  အဘိဓမ္မာအခါတော်နေ့, အဖိတ်နေ့, နိဗ္ဗာန်ဈေး, မီးပုံးပျံ,
+  တာဝတိံသာ (tradition-framed), ကြာပန်း, တူရာသီ. Proverb
+  ရာသီမသိ ပန်းနှင့်ညှိ from Burmese Wikipedia (CC BY-SA),
+  traditional saying (public domain). English labels
+  (Thadinkyut, full moon of Thadingyut, Abhidhamma Day,
+  Pavarana Day, Nirvana market, Libra, lotus flower) and
+  chat spellings (သီတင်ကျွတ်, သီတင်းကျွတ်ပွဲး,
+  သီတင်းကျွတ် လပြည့်နေ့) drove round-40 fixes.

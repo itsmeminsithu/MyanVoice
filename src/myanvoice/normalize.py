@@ -429,6 +429,19 @@ SPELLING_VARIANTS: dict[str, str] = {
     "လှေပြိုင်ပွဲး": "လှေပြိုင်ပွဲ",
     "လှေပြိုင် ပွဲ": "လှေပြိုင်ပွဲ",
     "ယင်းမာပန်း": "ရင်းမာပန်း",
+    # Thadingyut / lighting festival chat spellings (round
+    # 40): dropped visarga in သီတင်ကျွတ်, split compounds
+    # (သီတင်းကျွတ် လပြည့်နေ့, သီတင်းကျွတ်လ ပြည့်နေ့,
+    # အဘိဓမ္မာ အခါတော်နေ့), spare visarga in
+    # သီတင်းကျွတ်ပွဲး / သီတင်းကျွတ်လပြည့်နေ့း /
+    # အဘိဓမ္မာအခါတော်နေ့း.
+    "သီတင်းကျွတ်လပြည့်နေ့း": "သီတင်းကျွတ်လပြည့်နေ့",
+    "အဘိဓမ္မာအခါတော်နေ့း": "အဘိဓမ္မာအခါတော်နေ့",
+    "သီတင်းကျွတ် လပြည့်နေ့": "သီတင်းကျွတ်လပြည့်နေ့",
+    "သီတင်းကျွတ်လ ပြည့်နေ့": "သီတင်းကျွတ်လပြည့်နေ့",
+    "အဘိဓမ္မာ အခါတော်နေ့": "အဘိဓမ္မာအခါတော်နေ့",
+    "သီတင်းကျွတ်ပွဲး": "သီတင်းကျွတ်ပွဲ",
+    "သီတင်ကျွတ်": "သီတင်းကျွတ်",
 }
 
 
@@ -695,6 +708,37 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Thadingyut / lighting festival labels (round 40,
+    # Burmese Wikipedia "သီတင်းကျွတ်ပွဲတော်" + English
+    # Wikipedia "Thadingyut festival"): spoken Burmese,
+    # voice only. Before the Tawthalin block so compounds
+    # win over bare month names / "Festival" / "Day".
+    # Alt romanisation Thadinkyut claimed here too. Bare
+    # generics stay Latin.
+    for loan, word in [
+            ("Full Moon Day of Thadingyut",
+             "သီတင်းကျွတ်လပြည့်နေ့"),
+            ("Thadingyut Full Moon Day",
+             "သီတင်းကျွတ်လပြည့်နေ့"),
+            ("Full Moon of Thadingyut",
+             "သီတင်းကျွတ်လပြည့်နေ့"),
+            ("Thadingyut Lighting Festival",
+             "သီတင်းကျွတ်မီးထွန်းပွဲတော်"),
+            ("Abhidhamma A Kha Daw Nay",
+             "အဘိဓမ္မာအခါတော်နေ့"),
+            ("Thadinkyut Festival", "သီတင်းကျွတ်ပွဲတော်"),
+            ("Thadingyut eve", "သီတင်းကျွတ်အဖိတ်နေ့"),
+            ("Abhidhamma Day", "အဘိဓမ္မာအခါတော်နေ့"),
+            ("Pavarana Day", "ပဝါရဏာနေ့"),
+            ("Nirvana markets", "နိဗ္ဗာန်ဈေးများ"),
+            ("Nirvana bazaars", "နိဗ္ဗာန်ဈေးများ"),
+            ("Nirvana market", "နိဗ္ဗာန်ဈေး"),
+            ("Nirvana bazaar", "နိဗ္ဗာန်ဈေး"),
+            ("lotus flowers", "ကြာပန်းများ"),
+            ("lotus flower", "ကြာပန်း"),
+            ("Thadinkyut", "သီတင်းကျွတ်"),
+            ("Libra", "တူရာသီ")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Tawthalin / regatta labels (round 39, Burmese
     # Wikipedia "လှေပြိုင်ပွဲ" + English Wikipedia "List of
     # Burmese traditional festivals"): spoken Burmese, voice
