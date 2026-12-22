@@ -370,3 +370,18 @@
   elderly writers homage ceremony, Natdaw festival) and
   chat spellings (စာဆိုတော် နေ့, စာဆိုတော်နေ့း,
   အမျိုသားစာပေဆု) drove round-42 fixes.
+- Kason / Nyaung Ye Thun sentences/hard words (added
+  2026-12-22, round 43) adapted from Burmese Wikipedia
+  "ညောင်ရေသွန်းပွဲ"
+  (https://my.wikipedia.org/wiki/ညောင်ရေသွန်းပွဲ, CC BY-SA):
+  ကဆုန်လပြည့်နေ့, ဗုဒ္ဓနေ့, ဗောဓိညောင်ပင်,
+  ပရိနိဗ္ဗာန်, ဥပုသ်သီတင်း, စတုဒီသာ, အိုးစည်
+  ဒိုးပတ်, proverbs တန်ခူးကဆုန် ဆွေ့ဆွေ့ခုန် and
+  ကဆုန်နယုန် လေရူးသုန်. English labels (Bodhi Tree
+  Watering Festival, Bo Tree Festival, Buddha Purnima,
+  Wesak, Visakha Bucha Day, Buddha's Birthday, Kason
+  Day) and spellings (ညောင်ရေသွင်းပွဲ as written on
+  Wikipedia itself, ညောင် ရေသွန်းပွဲ, ကဆုန်
+  လပြည့်နေ့, ဗုဒ္ဓနေ့း) drove round-43 fixes; the
+  month + လပြည့်နေ့ split-join now covers all twelve
+  Myanmar months.

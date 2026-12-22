@@ -1779,6 +1779,55 @@ def test_natdaw_literature_day_labels_and_variants():
     assert normalize("Tabaung").voice == "တဘောင်း"
 
 
+
+def test_kason_buddha_day_labels_and_variants():
+    # Round 43 (Burmese Wikipedia "ညောင်ရေသွန်းပွဲ"):
+    # English labels left Latin or half-converted, split
+    # Burmese compounds, spare visarga, Wikipedia's own
+    # ညောင်ရေသွင်းပွဲ, and the month + လပြည့်နေ့
+    # split-join completed for all twelve months.
+    for written, spoken in [
+            ("Bodhi Tree Watering Festival",
+             "ညောင်ရေသွန်းပွဲတော်"),
+            ("Watering the Bodhi Tree festival",
+             "ညောင်ရေသွန်းပွဲတော်"),
+            ("Bo Tree Festival", "ညောင်ရေသွန်းပွဲတော်"),
+            ("Visakha Bucha Day", "ဗုဒ္ဓနေ့"),
+            ("Buddha Purnima", "ဗုဒ္ဓနေ့"),
+            ("Buddha's Birthday", "ဗုဒ္ဓနေ့"),
+            ("Wesak Day", "ဗုဒ္ဓနေ့"),
+            ("Wesak", "ဗုဒ္ဓနေ့"),
+            ("Kason Day", "ကဆုန်လပြည့်နေ့"),
+            ("ညောင်ရေသွင်းပွဲတော်", "ညောင်ရေသွန်းပွဲတော်"),
+            ("ညောင်ရေသွင်းပွဲ", "ညောင်ရေသွန်းပွဲ"),
+            ("ညောင် ရေသွန်းပွဲ", "ညောင်ရေသွန်းပွဲ"),
+            ("ညောင်ရေ သွန်းပွဲ", "ညောင်ရေသွန်းပွဲ"),
+            ("ကဆုန်လပြည့်နေ့း", "ကဆုန်လပြည့်နေ့"),
+            ("ကဆုန် လပြည့်နေ့", "ကဆုန်လပြည့်နေ့"),
+            ("ကဆုန်လ ပြည့်နေ့", "ကဆုန်လပြည့်နေ့"),
+            ("ကဆုန်လပြည့် နေ့", "ကဆုန်လပြည့်နေ့"),
+            ("ဗုဒ္ဓနေ့း", "ဗုဒ္ဓနေ့"),
+            ("ဗုဒ္ဓ နေ့", "ဗုဒ္ဓနေ့"),
+            ("ဗောဓိ ညောင်ပင်", "ဗောဓိညောင်ပင်"),
+            ("ဗောဓိညောင် ပင်", "ဗောဓိညောင်ပင်"),
+            ("တန်ဆောင်မုန်း လပြည့်နေ့",
+             "တန်ဆောင်မုန်းလပြည့်နေ့"),
+            ("ဝါဆို လပြည့်နေ့", "ဝါဆိုလပြည့်နေ့"),
+            ("နတ်တော်လပြည့်နေ့း", "နတ်တော်လပြည့်နေ့"),
+            ("တပို့တွဲ လပြည့်နေ့", "တပို့တွဲလပြည့်နေ့")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: Burmese standard unchanged; ပထမဆုံး
+    # continuous; round-35 labels still spoken.
+    assert normalize("ညောင်ရေသွန်းပွဲ").voice == \
+        "ညောင်ရေသွန်းပွဲ"
+    assert normalize("ကဆုန်လပြည့်နေ့").voice == \
+        "ကဆုန်လပြည့်နေ့"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Buddha Day").voice == "ဗုဒ္ဓနေ့"
+    assert normalize("Kason").voice == "ကဆုန်"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
