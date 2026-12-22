@@ -245,3 +245,6 @@
 {"text": "သက်ကြီးစာဆိုတော်ပူဇော်ပွဲမှာ ကန်တော့ကြပါတယ်။", "must_say": "သက်ကြီးစာဆိုတော်ပူဇော်ပွဲ", "must_not_say": ["သက်ကြီး စာဆိုတော် ပူဇော်ပွဲ"], "note": "elderly writers homage"}
 {"text": "ပရိနိဗ္ဗာန် စံဝင်တော်မူခဲ့တဲ့နေ့ဟာ ကဆုန်လပြည့်နေ့ ဖြစ်ပါတယ်။", "must_say": "ပရိနိဗ္ဗာန်", "must_not_say": ["ပရိနိဗန်"], "note": "parinibbana"}
 {"text": "ဥပုသ်သီတင်း ဆောက်တည်ကြပါတယ်။", "must_say": "ဥပုသ်သီတင်း", "must_not_say": ["ဥပုဒ်သီတင်း"], "note": "uposatha observance"}
+{"text": "တိပိဋကဓရ ဆရာတော်ကြီးကို ကန်တော့ကြပါတယ်။", "must_say": "တိပိဋကဓရ", "must_not_say": ["တိပိဋက ဓရ"], "note": "Tipitakadhara bearer"}
+{"text": "မဟာပါသာဏဂူဟာတွင် စာမေးပွဲ ကျင်းပပါတယ်။", "must_say": "မဟာပါသာဏဂူဟာ", "must_not_say": ["မဟာပါသာဏ ဂူဟာ"], "note": "Mahapasana Guha cave"}
+{"text": "ဓမ္မဘဏ္ဍာဂါရိက ဘွဲ့တော်ကို ဆက်ကပ်ပါတယ်။", "must_say": "ဓမ္မဘဏ္ဍာဂါရိက", "must_not_say": ["ဓမ္မဘတစ်"], "note": "Dhammabhandagarika, U+1091 variant"}

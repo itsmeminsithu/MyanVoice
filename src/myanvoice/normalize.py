@@ -520,6 +520,34 @@ SPELLING_VARIANTS: dict[str, str] = {
     "တပို့တွဲလပြည့်နေ့း": "တပို့တွဲလပြည့်နေ့",
     "တပို့တွဲ လပြည့်နေ့": "တပို့တွဲလပြည့်နေ့",
     "တပို့တွဲလ ပြည့်နေ့": "တပို့တွဲလပြည့်နေ့",
+    # Nayon / Tipitaka exam chat spellings (round 44,
+    # Burmese Wikipedia "စာပြန်တော်ပွဲ"): split
+    # compounds (စာပြန် တော်ပွဲ, စာပြန်တော် ပွဲ,
+    # စာပြန် ပွဲ, ပထမပြန် စာမေးပွဲ, တိပိဋက ဓရ,
+    # တိပိဋက ကောဝိဒ, ပိဋကတ် သုံးပုံ, မဟာပါသာဏ
+    # ဂူဟာ, ပရိယတ္တိ သာသနာ), spare visarga in
+    # စာပြန်တော်ပွဲး / ပထမပြန်စာမေးပွဲး, Wikipedia's
+    # own သာသာနာ for standard သာသနာ, and ဘ႑ာ
+    # where U+1091 (Shan digit one, used as the
+    # stacked ṇḍ ligature in Pali loans) was read as
+    # the number တစ်: ဓမ္မဘ႑ာဂါရိက must speak
+    # ဓမ္မဘဏ္ဍာဂါရိက, never ဓမ္မဘတစ် ာဂါရိက.
+    "ဓမ္မဘ႑ာဂါရိက": "ဓမ္မဘဏ္ဍာဂါရိက",
+    "ဘ႑ာ": "ဘဏ္ဍာ",
+    "စာပြန်တော်ပွဲး": "စာပြန်တော်ပွဲ",
+    "စာပြန် တော်ပွဲ": "စာပြန်တော်ပွဲ",
+    "စာပြန်တော် ပွဲ": "စာပြန်တော်ပွဲ",
+    "စာပြန်ပွဲး": "စာပြန်ပွဲ",
+    "စာပြန် ပွဲ": "စာပြန်ပွဲ",
+    "ပထမပြန်စာမေးပွဲး": "ပထမပြန်စာမေးပွဲ",
+    "ပထမပြန် စာမေးပွဲ": "ပထမပြန်စာမေးပွဲ",
+    "တိပိဋက ဓရ": "တိပိဋကဓရ",
+    "တိပိဋက ကောဝိဒ": "တိပိဋကကောဝိဒ",
+    "ပိဋကတ် သုံးပုံ": "ပိဋကတ်သုံးပုံ",
+    "မဟာပါသာဏ ဂူဟာ": "မဟာပါသာဏဂူဟာ",
+    "ပရိယတ္တိ သာသာနာ": "ပရိယတ္တိသာသနာ",
+    "ပရိယတ္တိ သာသနာ": "ပရိယတ္တိသာသနာ",
+    "သာသာနာ": "သာသနာ",
 }
 
 
@@ -786,6 +814,50 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Nayon / Tipitaka exam labels (round 44, Burmese
+    # Wikipedia "စာပြန်တော်ပွဲ" + English Wikipedia
+    # "Tipitakadhara Tipitakakovida Selection
+    # Examinations"): spoken Burmese, voice only.
+    # Before the Kason block and the older bare
+    # "Tipitaka" / "Vinaya" / month rules so compounds
+    # win. Bare generics stay Latin.
+    for loan, word in [
+            ("Tipitakadhara Tipitakakovida Selection "
+             "Examinations",
+             "တိပိဋကဓရ တိပိဋကကောဝိဒ ရွေးချယ်ရေး "
+             "စာမေးပွဲများ"),
+            ("Tipitakadhara Tipitakakovida Selection "
+             "Examination",
+             "တိပိဋကဓရ တိပိဋကကောဝိဒ ရွေးချယ်ရေး "
+             "စာမေးပွဲ"),
+            ("Tipitakadhara Dhammabhandagarika",
+             "တိပိဋကဓရ ဓမ္မဘဏ္ဍာဂါရိက"),
+            ("Nayon Tipitaka Festival",
+             "နယုန်လ စာပြန်တော်ပွဲ"),
+            ("Tipitaka Festival", "ပိဋကတ်စာပြန်ပွဲ"),
+            ("Full Moon Day of Nayon", "နယုန်လပြည့်နေ့"),
+            ("full moon day of Nayon", "နယုန်လပြည့်နေ့"),
+            ("Mahapasana Guha Cave", "မဟာပါသာဏဂူဟာ"),
+            ("Maha Pasana Cave", "မဟာပါသာဏဂူဟာ"),
+            ("Mahapasana Guha", "မဟာပါသာဏဂူဟာ"),
+            ("Vinaya Pitaka", "ဝိနယပိဋကတ်"),
+            ("Suttanta Pitaka", "သုတ္တန်ပိဋကတ်"),
+            ("Sutta Pitaka", "သုတ္တန်ပိဋကတ်"),
+            ("Abhidhamma Pitaka", "အဘိဓမ္မာပိဋကတ်"),
+            ("Abhidharma Pitaka", "အဘိဓမ္မာပိဋကတ်"),
+            ("the Three Baskets", "ပိဋကတ်သုံးပုံ"),
+            ("Pali Canon", "ပိဋကတ်တော်"),
+            ("Tipitakakovida", "တိပိဋကကောဝိဒ"),
+            ("Tipitakakawida", "တိပိဋကကောဝိဒ"),
+            ("Tipitakadhara", "တိပိဋကဓရ"),
+            ("Dhammabhandagarika", "ဓမ္မဘဏ္ဍာဂါရိက"),
+            ("Dhammacariya", "ဓမ္မာစရိယ"),
+            ("Pathamagyi", "ပထမကြီး"),
+            ("Pathamalat", "ပထမလတ်"),
+            ("Pathamange", "ပထမငယ်"),
+            ("Tripitaka", "တိပိဋက"),
+            ("Kaba Aye", "ကမ္ဘာအေး")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Kason / Buddha Day labels (round 43, Burmese
     # Wikipedia "ညောင်ရေသွန်းပွဲ" + English festival
     # guides): spoken Burmese, voice only. Before the

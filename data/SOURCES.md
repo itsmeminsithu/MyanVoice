@@ -385,3 +385,21 @@
   လပြည့်နေ့, ဗုဒ္ဓနေ့း) drove round-43 fixes; the
   month + လပြည့်နေ့ split-join now covers all twelve
   Myanmar months.
+- Nayon / Tipitaka exam sentences/hard words (added
+  2026-12-22, round 44) adapted from Burmese Wikipedia
+  "စာပြန်တော်ပွဲ"
+  (https://my.wikipedia.org/wiki/စာပြန်တော်ပွဲ, CC BY-SA)
+  and English Wikipedia "Tipitakadhara Tipitakakovida
+  Selection Examinations" (CC BY-SA): နယုန်လ
+  စာပြန်တော်ပွဲ, ပထမပြန်စာမေးပွဲ, အင်းဝပြည့်ရှင်
+  သာလွန်မင်း, ပရိယတ္တိသာသနာ, တိပိဋကဓရ,
+  တိပိဋကကောဝိဒ, ပိဋကတ်သုံးပုံ, ဝိနယပိဋကတ်,
+  သုတ္တန်ပိဋကတ်, အဘိဓမ္မာပိဋကတ်, ကမ္ဘာအေး
+  မဟာပါသာဏဂူဟာ, အာဂုံဆောင်. English labels
+  (Nayon Tipitaka Festival, Tipitakadhara,
+  Tipitakakovida, Vinaya/Sutta/Abhidhamma Pitaka,
+  Pali Canon, Pathamagyi, Dhammacariya, Kaba Aye,
+  Mahapasana Guha) and spellings (စာပြန် တော်ပွဲ,
+  ပထမပြန်စာမေးပွဲး, သာသာနာ as written on Wikipedia
+  itself, ဓမ္မဘ႑ာဂါရိက with U+1091) drove round-44
+  fixes.

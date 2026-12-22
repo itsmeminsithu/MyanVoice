@@ -1828,6 +1828,63 @@ def test_kason_buddha_day_labels_and_variants():
     assert normalize("Buddha Day").voice == "ဗုဒ္ဓနေ့"
     assert normalize("Kason").voice == "ကဆုန်"
 
+def test_nayon_tipitaka_exam_labels_and_variants():
+    # Round 44 (Burmese Wikipedia "စာပြန်တော်ပွဲ" +
+    # English Wikipedia Tipitakadhara examinations):
+    # English labels left Latin or half-converted
+    # (Vinaya Pitaka -> ဝိနည်း Pitaka), split Burmese
+    # compounds, spare visarga, Wikipedia's own
+    # သာသာနာ, and ဘ႑ာ (U+1091 Shan digit one as
+    # stacked ṇḍ) read as the number တစ်.
+    for written, spoken in [
+            ("Tipitakadhara Tipitakakovida Selection "
+             "Examinations",
+             "တိပိဋကဓရ တိပိဋကကောဝိဒ ရွေးချယ်ရေး "
+             "စာမေးပွဲများ"),
+            ("Tipitakadhara Dhammabhandagarika",
+             "တိပိဋကဓရ ဓမ္မဘဏ္ဍာဂါရိက"),
+            ("Nayon Tipitaka Festival",
+             "နယုန်လ စာပြန်တော်ပွဲ"),
+            ("Tipitaka Festival", "ပိဋကတ်စာပြန်ပွဲ"),
+            ("full moon day of Nayon", "နယုန်လပြည့်နေ့"),
+            ("Mahapasana Guha Cave", "မဟာပါသာဏဂူဟာ"),
+            ("Vinaya Pitaka", "ဝိနယပိဋကတ်"),
+            ("Sutta Pitaka", "သုတ္တန်ပိဋကတ်"),
+            ("Abhidhamma Pitaka", "အဘိဓမ္မာပိဋကတ်"),
+            ("the Three Baskets", "ပိဋကတ်သုံးပုံ"),
+            ("Pali Canon", "ပိဋကတ်တော်"),
+            ("Tipitakakovida", "တိပိဋကကောဝိဒ"),
+            ("Tipitakadhara", "တိပိဋကဓရ"),
+            ("Dhammacariya", "ဓမ္မာစရိယ"),
+            ("Pathamagyi", "ပထမကြီး"),
+            ("Tripitaka", "တိပိဋက"),
+            ("Kaba Aye", "ကမ္ဘာအေး"),
+            ("ဓမ္မဘ႑ာဂါရိက", "ဓမ္မဘဏ္ဍာဂါရိက"),
+            ("စာပြန်တော်ပွဲး", "စာပြန်တော်ပွဲ"),
+            ("စာပြန် တော်ပွဲ", "စာပြန်တော်ပွဲ"),
+            ("စာပြန်တော် ပွဲ", "စာပြန်တော်ပွဲ"),
+            ("စာပြန် ပွဲ", "စာပြန်ပွဲ"),
+            ("ပထမပြန်စာမေးပွဲး", "ပထမပြန်စာမေးပွဲ"),
+            ("ပထမပြန် စာမေးပွဲ", "ပထမပြန်စာမေးပွဲ"),
+            ("တိပိဋက ဓရ", "တိပိဋကဓရ"),
+            ("တိပိဋက ကောဝိဒ", "တိပိဋကကောဝိဒ"),
+            ("ပိဋကတ် သုံးပုံ", "ပိဋကတ်သုံးပုံ"),
+            ("မဟာပါသာဏ ဂူဟာ", "မဟာပါသာဏဂူဟာ"),
+            ("ပရိယတ္တိ သာသာနာ", "ပရိယတ္တိသာသနာ"),
+            ("သာသာနာ", "သာသနာ")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: Burmese standard unchanged; ပထမဆုံး
+    # continuous; older bare labels still spoken.
+    assert normalize("စာပြန်တော်ပွဲ").voice == \
+        "စာပြန်တော်ပွဲ"
+    assert normalize("တိပိဋကဓရ").voice == "တိပိဋကဓရ"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Tipitaka").voice == "တိပိဋက"
+    assert normalize("Nayon").voice == "နယုန်"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
