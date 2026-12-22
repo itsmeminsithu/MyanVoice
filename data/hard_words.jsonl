@@ -248,3 +248,6 @@
 {"text": "တိပိဋကဓရ ဆရာတော်ကြီးကို ကန်တော့ကြပါတယ်။", "must_say": "တိပိဋကဓရ", "must_not_say": ["တိပိဋက ဓရ"], "note": "Tipitakadhara bearer"}
 {"text": "မဟာပါသာဏဂူဟာတွင် စာမေးပွဲ ကျင်းပပါတယ်။", "must_say": "မဟာပါသာဏဂူဟာ", "must_not_say": ["မဟာပါသာဏ ဂူဟာ"], "note": "Mahapasana Guha cave"}
 {"text": "ဓမ္မဘဏ္ဍာဂါရိက ဘွဲ့တော်ကို ဆက်ကပ်ပါတယ်။", "must_say": "ဓမ္မဘဏ္ဍာဂါရိက", "must_not_say": ["ဓမ္မဘတစ်"], "note": "Dhammabhandagarika, U+1091 variant"}
+{"text": "မြင်းခင်းသဘင်ပွဲတော်ကို ပြာသိုလတွင် ကျင်းပပါတယ်။", "must_say": "မြင်းခင်းသဘင်", "must_not_say": ["မြင်ခင်းသဘင်", "မြင်းခင်း သဘင်"], "note": "Pyatho cavalry festival"}
+{"text": "အာနန္ဒာဘုရားပွဲတော်မှာ ဘုရားဖူးတွေ စည်ကားပါတယ်။", "must_say": "အာနန္ဒာဘုရားပွဲတော်", "must_not_say": ["အာနန္ဒာ ဘုရားပွဲတော်"], "note": "Ananda Temple Festival, stacked nda"}
+{"text": "ကချင်မနောပွဲတော်ကို နှစ်သစ်ကူးအချိန်မှာ ကျင်းပပါတယ်။", "must_say": "ကချင်မနောပွဲတော်", "must_not_say": ["ကချင် မနောပွဲတော်"], "note": "Kachin Manaw Festival"}

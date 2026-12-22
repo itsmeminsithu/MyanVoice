@@ -1249,7 +1249,7 @@ def test_htamane_labels_and_variants():
             ("Htamane Festival", "ထမနဲထိုးပွဲတော်"),
             ("Glutinous Rice Festival", "ထမနဲထိုးပွဲတော်"),
             ("Tabodwe", "တပို့တွဲ"),
-            ("full moon day of Tabodwe", "တပို့တွဲ လပြည့်နေ့"),
+            ("full moon day of Tabodwe", "တပို့တွဲလပြည့်နေ့"),
             ("nga cheik", "ငချိတ်"),
             ("groundnut oil", "မြေပဲဆီ"),
             ("sesame seeds", "နှမ်းစေ့"),
@@ -1883,6 +1883,71 @@ def test_nayon_tipitaka_exam_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
     assert normalize("Tipitaka").voice == "တိပိဋက"
     assert normalize("Nayon").voice == "နယုန်"
+
+
+def test_pyatho_cavalry_ananda_manaw_labels_and_variants():
+    # Round 45 (Burmese Wikipedia "မြင်းခင်းသဘင်" +
+    # "အာနန္ဒာဘုရား", English festival lists): Pyatho
+    # cavalry / Ananda / Kachin Manaw labels speak
+    # Burmese, voice only; screen unchanged. Also the
+    # last full-moon-of-month gaps (Tagu / Nadaw /
+    # Pyatho left "of" Latin, Tabodwe split).
+    for written, spoken in [
+            ("Pyatho Cavalry Festival",
+             "ပြာသိုလ မြင်းခင်းသဘင်ပွဲတော်"),
+            ("Cavalry Festival", "မြင်းခင်းသဘင်ပွဲတော်"),
+            ("Horse Festival", "မြင်းခင်းသဘင်ပွဲတော်"),
+            ("Ananda Temple Festival",
+             "အာနန္ဒာဘုရားပွဲတော်"),
+            ("Ananda Pagoda Festival",
+             "အာနန္ဒာဘုရားပွဲတော်"),
+            ("Kachin Manaw Festival", "ကချင်မနောပွဲတော်"),
+            ("Kachin Manau Festival", "ကချင်မနောပွဲတော်"),
+            ("Manaw Festival", "မနောပွဲတော်"),
+            ("Manau Festival", "မနောပွဲတော်"),
+            ("Kachin New Year", "ကချင်နှစ်သစ်ကူး"),
+            ("full moon day of Pyatho", "ပြာသိုလပြည့်နေ့"),
+            ("full moon day of Tagu", "တန်ခူးလပြည့်နေ့"),
+            ("full moon day of Nadaw", "နတ်တော်လပြည့်နေ့"),
+            ("full moon day of Tabodwe", "တပို့တွဲလပြည့်နေ့"),
+            ("Ananda Temple", "အာနန္ဒာဘုရား"),
+            ("Ananda", "အာနန္ဒာ"),
+            ("Kachin", "ကချင်"),
+            ("Manaw", "မနော"),
+            # Split compounds, spare visarga, and
+            # Wikipedia's own မြင်ခင်း / ခြီးမြှင့်.
+            ("မြင်းခင်း သဘင်", "မြင်းခင်းသဘင်"),
+            ("မြင်းခင်းသဘင်ပွဲး", "မြင်းခင်းသဘင်ပွဲ"),
+            ("မြင်ခင်းသဘင်", "မြင်းခင်းသဘင်"),
+            ("မြင်ခင်းစက်သွင်းသဘင်တော်ပွဲ",
+             "မြင်းခင်းစက်သွင်းသဘင်တော်ပွဲ"),
+            ("မြင်းခင်းစက်သွင်း ပွဲ",
+             "မြင်းခင်းစက်သွင်းပွဲ"),
+            ("မြင်းခင်း စက်သွင်းပွဲ",
+             "မြင်းခင်းစက်သွင်းပွဲ"),
+            ("အာနန္ဒာ ဘုရားပွဲတော်",
+             "အာနန္ဒာဘုရားပွဲတော်"),
+            ("အာနန္ဒာဘုရားပွဲတော်း",
+             "အာနန္ဒာဘုရားပွဲတော်"),
+            ("ကချင် မနောပွဲတော်", "ကချင်မနောပွဲတော်"),
+            ("မနော ပွဲတော်", "မနောပွဲတော်"),
+            ("မနောပွဲတော်း", "မနောပွဲတော်"),
+            ("လှံလျင် ပစ်", "လှံလျင်ပစ်"),
+            ("မြင်းစီးချင်း ထိုး", "မြင်းစီးချင်းထိုး"),
+            ("ဗျူဟာ သဘင်", "ဗျူဟာသဘင်"),
+            ("ခြီးမြှင့်", "ချီးမြှင့်")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: Burmese standard unchanged; ပထမဆုံး
+    # continuous; older bare labels still spoken.
+    assert normalize("မြင်းခင်းသဘင်").voice == \
+        "မြင်းခင်းသဘင်"
+    assert normalize("အာနန္ဒာဘုရားပွဲတော်").voice == \
+        "အာနန္ဒာဘုရားပွဲတော်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Tipitaka").voice == "တိပိဋက"
+    assert normalize("Pyatho").voice == "ပြာသို"
 
 
 if __name__ == "__main__":

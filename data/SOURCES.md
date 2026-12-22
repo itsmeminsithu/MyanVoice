@@ -403,3 +403,22 @@
   ပထမပြန်စာမေးပွဲး, သာသာနာ as written on Wikipedia
   itself, ဓမ္မဘ႑ာဂါရိက with U+1091) drove round-44
   fixes.
+- Pyatho cavalry / Ananda / Manaw sentences/hard words
+  (added 2026-12-23, round 45) adapted from Burmese
+  Wikipedia "မြင်းခင်းသဘင်"
+  (https://my.wikipedia.org/wiki/မြင်းခင်းသဘင်,
+  CC BY-SA) and "အာနန္ဒာဘုရား"
+  (https://my.wikipedia.org/wiki/အာနန္ဒာဘုရား,
+  CC BY-SA), English Wikipedia festival lists
+  (Cavalry Festival, Ananda Temple Festival, Kachin
+  Manaw Festival): ပြာသိုလ မြင်းခင်းသဘင်,
+  မြင်းခင်းစက်သွင်းပွဲ, လှံလျင်ပစ်,
+  မြင်းစီးချင်းထိုး, ဗျူဟာသဘင်, ကျန်စစ်သားမင်း,
+  မနောတိုင်, မနောကွင်း. English labels (Cavalry/Horse
+  Festival, Ananda Temple/Pagoda Festival, Kachin
+  Manaw/Manau Festival, Kachin New Year) and spellings
+  (မြင်းခင်း သဘင်, မြင်းခင်းသဘင်ပွဲး, မြင်ခင်း
+  and ခြီးမြှင့် as written on Wikipedia itself,
+  အာနန္ဒာ ဘုရားပွဲတော်, မနော ပွဲတော်) drove
+  round-45 fixes; full moon day of Tagu/Nadaw/Pyatho/
+  Tabodwe gaps closed too.

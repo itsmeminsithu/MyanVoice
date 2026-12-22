@@ -548,6 +548,44 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ပရိယတ္တိ သာသာနာ": "ပရိယတ္တိသာသနာ",
     "ပရိယတ္တိ သာသနာ": "ပရိယတ္တိသာသနာ",
     "သာသာနာ": "သာသနာ",
+    # Pyatho cavalry / Ananda / Manaw chat spellings
+    # (round 45, Burmese Wikipedia "မြင်းခင်းသဘင်" +
+    # "အာနန္ဒာဘုရား"): split compounds (မြင်းခင်း
+    # သဘင်, မြင်းခင်းစက်သွင်း ပွဲ, အာနန္ဒာ
+    # ဘုရားပွဲတော်, မနော ပွဲတော်, လှံလျင် ပစ်,
+    # ဗျူဟာ သဘင်), spare visarga in
+    # မြင်းခင်းသဘင်ပွဲး / အာနန္ဒာဘုရားပွဲတော်း /
+    # မနောပွဲတော်း, Wikipedia's own မြင်ခင်း
+    # (missing း) and ခြီးမြှင့် for standard
+    # မြင်းခင်း / ချီးမြှင့်.
+    "မြင်ခင်းစက်သွင်းသဘင်တော်ပွဲ":
+        "မြင်းခင်းစက်သွင်းသဘင်တော်ပွဲ",
+    "မြင်ခင်းစက်သွင်း": "မြင်းခင်းစက်သွင်း",
+    "မြင်ခင်းသဘင်": "မြင်းခင်းသဘင်",
+    "မြင်းခင်းစက်သွင်း ပွဲ": "မြင်းခင်းစက်သွင်းပွဲ",
+    "မြင်းခင်း စက်သွင်းသဘင်": "မြင်းခင်းစက်သွင်းသဘင်",
+    "မြင်းခင်း စက်သွင်းပွဲ": "မြင်းခင်းစက်သွင်းပွဲ",
+    "မြင်းခင်းစက် သွင်းပွဲ": "မြင်းခင်းစက်သွင်းပွဲ",
+    "မြင်းခင်းသဘင်ပွဲး": "မြင်းခင်းသဘင်ပွဲ",
+    "မြင်းခင်း သဘင်": "မြင်းခင်းသဘင်",
+    "မြင်းခင်းပွဲတော်း": "မြင်းခင်းပွဲတော်",
+    "မြင်းခင်း ပွဲတော်": "မြင်းခင်းပွဲတော်",
+    "မြင်းခင်း ပွဲ": "မြင်းခင်းပွဲ",
+    "အာနန္ဒာဘုရားပွဲတော်း": "အာနန္ဒာဘုရားပွဲတော်",
+    "အာနန္ဒာ ဘုရားပွဲတော်": "အာနန္ဒာဘုရားပွဲတော်",
+    "အာနန္ဒာဘုရား ပွဲတော်": "အာနန္ဒာဘုရားပွဲတော်",
+    "အာနန္ဒာ ဘုရား": "အာနန္ဒာဘုရား",
+    "ကချင်မနောပွဲတော်း": "ကချင်မနောပွဲတော်",
+    "ကချင် မနောပွဲတော်": "ကချင်မနောပွဲတော်",
+    "ကချင်မနော ပွဲတော်": "ကချင်မနောပွဲတော်",
+    "မနောပွဲတော်း": "မနောပွဲတော်",
+    "မနော ပွဲတော်": "မနောပွဲတော်",
+    "မနော တိုင်": "မနောတိုင်",
+    "မနော ကွင်း": "မနောကွင်း",
+    "မြင်းစီးချင်း ထိုး": "မြင်းစီးချင်းထိုး",
+    "လှံလျင် ပစ်": "လှံလျင်ပစ်",
+    "ဗျူဟာ သဘင်": "ဗျူဟာသဘင်",
+    "ခြီးမြှင့်": "ချီးမြှင့်",
 }
 
 
@@ -814,6 +852,53 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Pyatho cavalry / Ananda / Manaw labels (round 45,
+    # Burmese Wikipedia "မြင်းခင်းသဘင်" +
+    # "အာနန္ဒာဘုရား", English Wikipedia festival
+    # lists): spoken Burmese, voice only. Before the
+    # Nayon block and the older bare month / "Festival"
+    # rules so compounds win. Also closes the last
+    # full-moon-of-month gaps (Tagu / Nadaw / Pyatho
+    # left "of" Latin, Tabodwe split). Bare generics
+    # stay Latin.
+    for loan, word in [
+            ("Pyatho Cavalry Festival",
+             "ပြာသိုလ မြင်းခင်းသဘင်ပွဲတော်"),
+            ("Cavalry Festival", "မြင်းခင်းသဘင်ပွဲတော်"),
+            ("Horse Festival", "မြင်းခင်းသဘင်ပွဲတော်"),
+            ("Ananda Temple Festival",
+             "အာနန္ဒာဘုရားပွဲတော်"),
+            ("Ananda Pagoda Festival",
+             "အာနန္ဒာဘုရားပွဲတော်"),
+            ("Kachin Manaw Festival", "ကချင်မနောပွဲတော်"),
+            ("Kachin Manau Festival", "ကချင်မနောပွဲတော်"),
+            ("Manaw Festival", "မနောပွဲတော်"),
+            ("Manau Festival", "မနောပွဲတော်"),
+            ("Kachin New Year", "ကချင်နှစ်သစ်ကူး"),
+            # Before bare "Kachin" so the older longyi
+            # compound stays joined (ကချင်လုံချည်).
+            ("Kachin longyi", "ကချင်လုံချည်"),
+            ("Full Moon Day of Pyatho", "ပြာသိုလပြည့်နေ့"),
+            ("full moon day of Pyatho", "ပြာသိုလပြည့်နေ့"),
+            ("full moon of Pyatho", "ပြာသိုလပြည့်နေ့"),
+            ("Full Moon Day of Tagu", "တန်ခူးလပြည့်နေ့"),
+            ("full moon day of Tagu", "တန်ခူးလပြည့်နေ့"),
+            ("full moon of Tagu", "တန်ခူးလပြည့်နေ့"),
+            ("Full Moon Day of Nadaw", "နတ်တော်လပြည့်နေ့"),
+            ("full moon day of Nadaw", "နတ်တော်လပြည့်နေ့"),
+            ("full moon of Nadaw", "နတ်တော်လပြည့်နေ့"),
+            ("Full Moon Day of Tabodwe",
+             "တပို့တွဲလပြည့်နေ့"),
+            ("full moon day of Tabodwe",
+             "တပို့တွဲလပြည့်နေ့"),
+            ("full moon of Tabodwe", "တပို့တွဲလပြည့်နေ့"),
+            ("Ananda Temple", "အာနန္ဒာဘုရား"),
+            ("Ananda Pagoda", "အာနန္ဒာဘုရား"),
+            ("Ananda", "အာနန္ဒာ"),
+            ("Kachin", "ကချင်"),
+            ("Manaw", "မနော"),
+            ("Manau", "မနော")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Nayon / Tipitaka exam labels (round 44, Burmese
     # Wikipedia "စာပြန်တော်ပွဲ" + English Wikipedia
     # "Tipitakadhara Tipitakakovida Selection
