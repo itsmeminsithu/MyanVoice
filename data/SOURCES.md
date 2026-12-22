@@ -359,3 +359,14 @@
   (တပေါင်း လပြည့်နေ့, တပေါင်းလပြည့်နေ့း, သဲပုံ
   စေတီပွဲတော်) drove round-41 fixes; English "Tabaung"
   now speaks voiced တဘောင်း like Burmese input.
+- Natdaw / National Literature Day sentences/hard words
+  (added 2026-12-22, round 42) adapted from Burmese
+  Wikipedia "စာဆိုတော်နေ့"
+  (https://my.wikipedia.org/wiki/စာဆိုတော်နေ့, CC BY-SA):
+  နတ်တော်လဆန်းတစ်ရက်, စလေဦးပုည, ဝိဇယပြဇာတ်,
+  သက်ကြီးစာဆိုတော်ပူဇော်ပွဲ, အမျိုးသားစာပေဆု,
+  စာပေဗိမာန်, စာပေဟောပြောပွဲ. English labels (National
+  Literature Day, Sarso Daw Day, Sarpay Beikman,
+  elderly writers homage ceremony, Natdaw festival) and
+  chat spellings (စာဆိုတော် နေ့, စာဆိုတော်နေ့း,
+  အမျိုသားစာပေဆု) drove round-42 fixes.

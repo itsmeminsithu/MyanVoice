@@ -1734,6 +1734,51 @@ def test_tabaung_full_moon_labels_and_variants():
     assert normalize("Nadaw").voice == "နတ်တော်"
 
 
+def test_natdaw_literature_day_labels_and_variants():
+    # Round 42 (Burmese Wikipedia "စာဆိုတော်နေ့"): English
+    # literature labels and chat spellings speak joined
+    # Burmese, voice only; screen keeps the written form.
+    for written, spoken in [
+            ("National Literature Day", "စာဆိုတော်နေ့"),
+            ("Literature Day", "စာဆိုတော်နေ့"),
+            ("Myanmar Literature Day", "စာဆိုတော်နေ့"),
+            ("National Literary Day", "စာဆိုတော်နေ့"),
+            ("Sarso Daw Day", "စာဆိုတော်နေ့"),
+            ("Sar So Daw Day", "စာဆိုတော်နေ့"),
+            ("Sarsodaw Day", "စာဆိုတော်နေ့"),
+            ("Sarso Daw", "စာဆိုတော်"),
+            ("Myanmar National Literature Award",
+             "အမျိုးသားစာပေဆု"),
+            ("National Literature Awards",
+             "အမျိုးသားစာပေဆုများ"),
+            ("Sarpay Beikman Manuscript Awards",
+             "စာပေဗိမာန်စာမူဆုများ"),
+            ("Sarpay Beikman", "စာပေဗိမာန်"),
+            ("elderly writers homage ceremony",
+             "သက်ကြီးစာဆိုတော်ပူဇော်ပွဲ"),
+            ("Natdaw festival", "နတ်တော်ပွဲတော်"),
+            ("စာဆိုတော်နေ့း", "စာဆိုတော်နေ့"),
+            ("စာဆိုတော် နေ့", "စာဆိုတော်နေ့"),
+            ("စာဆို တော်နေ့", "စာဆိုတော်နေ့"),
+            ("အမျိုးသား စာပေဆု", "အမျိုးသားစာပေဆု"),
+            ("အမျိုသားစာပေဆု", "အမျိုးသားစာပေဆု"),
+            ("စာပေ ဗိမာန်", "စာပေဗိမာန်"),
+            ("သက်ကြီး စာဆိုတော် ပူဇော်ပွဲ",
+             "သက်ကြီးစာဆိုတော်ပူဇော်ပွဲ"),
+            ("စာပေဟောပြောပွဲး", "စာပေဟောပြောပွဲ")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: Burmese standard unchanged; ပထမဆုံး
+    # continuous; bare Natdaw / Tabaung still spoken.
+    assert normalize("စာဆိုတော်နေ့").voice == "စာဆိုတော်နေ့"
+    assert normalize("အမျိုးသားစာပေဆု").voice == \
+        "အမျိုးသားစာပေဆု"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Natdaw").voice == "နတ်တော်"
+    assert normalize("Tabaung").voice == "တဘောင်း"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

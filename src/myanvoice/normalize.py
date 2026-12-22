@@ -456,6 +456,21 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ရွှေတိဂုံ ဘုရားပွဲ": "ရွှေတိဂုံဘုရားပွဲ",
     "သဲပုံ စေတီ": "သဲပုံစေတီ",
     "တပေါင်းပွဲး": "တပေါင်းပွဲ",
+    # Natdaw / National Literature Day chat spellings
+    # (round 42): split compounds (စာဆိုတော် နေ့,
+    # စာဆို တော်နေ့, အမျိုးသား စာပေဆု, စာပေ ဗိမာန်,
+    # သက်ကြီး စာဆိုတော် ပူဇော်ပွဲ), spare visarga in
+    # စာဆိုတော်နေ့း / စာပေဟောပြောပွဲး, dropped visarga
+    # in အမျိုသားစာပေဆု (seen on Burmese Wikipedia).
+    "သက်ကြီး စာဆိုတော် ပူဇော်ပွဲ":
+        "သက်ကြီးစာဆိုတော်ပူဇော်ပွဲ",
+    "အမျိုးသား စာပေဆု": "အမျိုးသားစာပေဆု",
+    "အမျိုသားစာပေဆု": "အမျိုးသားစာပေဆု",
+    "စာဆိုတော်နေ့း": "စာဆိုတော်နေ့",
+    "စာဆိုတော် နေ့": "စာဆိုတော်နေ့",
+    "စာဆို တော်နေ့": "စာဆိုတော်နေ့",
+    "စာပေဟောပြောပွဲး": "စာပေဟောပြောပွဲ",
+    "စာပေ ဗိမာန်": "စာပေဗိမာန်",
 }
 
 
@@ -722,6 +737,41 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Natdaw / National Literature Day labels (round 42,
+    # Burmese Wikipedia "စာဆိုတော်နေ့" + English Wikipedia
+    # "National Literature Day"): spoken Burmese, voice
+    # only. Before the Tabaung block so compounds win over
+    # bare "Natdaw" / "Myanmar" / "Day" / "Awards". Bare
+    # generics stay Latin.
+    for loan, word in [
+            ("Myanmar National Literature Awards",
+             "အမျိုးသားစာပေဆုများ"),
+            ("Myanmar National Literature Award",
+             "အမျိုးသားစာပေဆု"),
+            ("National Literature Awards",
+             "အမျိုးသားစာပေဆုများ"),
+            ("National Literature Award",
+             "အမျိုးသားစာပေဆု"),
+            ("Sarpay Beikman Manuscript Awards",
+             "စာပေဗိမာန်စာမူဆုများ"),
+            ("Sarpay Beikman Manuscript Award",
+             "စာပေဗိမာန်စာမူဆု"),
+            ("elderly writers homage ceremony",
+             "သက်ကြီးစာဆိုတော်ပူဇော်ပွဲ"),
+            ("homage ceremony for elderly writers",
+             "သက်ကြီးစာဆိုတော်ပူဇော်ပွဲ"),
+            ("National Literature Day", "စာဆိုတော်နေ့"),
+            ("Myanmar Literature Day", "စာဆိုတော်နေ့"),
+            ("National Literary Day", "စာဆိုတော်နေ့"),
+            ("Sarpay Beikman", "စာပေဗိမာန်"),
+            ("Literature Day", "စာဆိုတော်နေ့"),
+            ("Sarso Daw Day", "စာဆိုတော်နေ့"),
+            ("Sar So Daw Day", "စာဆိုတော်နေ့"),
+            ("Sarsodaw Day", "စာဆိုတော်နေ့"),
+            ("Natdaw festival", "နတ်တော်ပွဲတော်"),
+            ("Sarso Daw", "စာဆိုတော်"),
+            ("Sarsodaw", "စာဆိုတော်")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Tabaung full moon labels (round 41, Burmese
     # Wikipedia "တပေါင်းလပြည့်နေ့" + English Wikipedia
     # "Tabaung"): spoken Burmese, voice only. Before the
