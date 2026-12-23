@@ -2019,6 +2019,45 @@ def test_karen_new_year_labels_and_variants():
         "ကချင်နှစ်သစ်ကူး"
 
 
+
+def test_kathina_tazaungmon_labels_and_variants():
+    # Round 47: Burmese Wikipedia "တန်ဆောင်မုန်းလ" +
+    # English Wikipedia "Kathina". Voice only; screen
+    # keeps what was written.
+    for written, spoken in [
+            ("Kathina Festival", "ကထိန်ပွဲတော်"),
+            ("Kahtein festival", "ကထိန်ပွဲတော်"),
+            ("Kathein", "ကထိန်"),
+            ("Kathina robe offering",
+             "ကထိန်သင်္ကန်းကပ်လှူပွဲ"),
+            ("communal Kathina", "စုပေါင်းမဟာဘုံကထိန်"),
+            ("badaytha bin", "ပဒေသာပင်"),
+            ("money tree offering", "ပဒေသာပင် အလှူ"),
+            ("Tazaungmon full moon",
+             "တန်ဆောင်မုန်းလပြည့်နေ့"),
+            ("first waning day of Thadingyut",
+             "သီတင်းကျွတ်လပြည့်ကျော်တစ်ရက်နေ့"),
+            ("Nirvana market", "နိဗ္ဗာန်ဈေး"),
+            ("night of the thieves", "သူခိုးကြီးည"),
+            ("ကထိန် ပွဲတော်", "ကထိန်ပွဲတော်"),
+            ("ကထိန်ပွဲတော်း", "ကထိန်ပွဲတော်"),
+            ("မသိုး သင်္ကန်း", "မသိုးသင်္ကန်း"),
+            ("ပဒေသာ ပင်", "ပဒေသာပင်"),
+            ("မဟာဘုံ ကထိန်", "မဟာဘုံကထိန်"),
+            ("ပံ့သကူ ပစ်ပွဲ", "ပံ့သကူပစ်ပွဲ"),
+            ("တန်ဆောင်မှုန်းလ", "တန်ဆောင်မုန်းလ"),
+            ("တန်ဆောင်းမုန်းလ", "တန်ဆောင်မုန်းလ")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: standard Burmese unchanged; older Kathina
+    # labels and ပထမဆုံး still hold.
+    assert normalize("ကထိန်ပွဲတော်").voice == "ကထိန်ပွဲတော်"
+    assert normalize("Kathina season").voice == "ကထိန်ရာသီ"
+    assert normalize("matho thingan").voice == "မသိုးသင်္ကန်း"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

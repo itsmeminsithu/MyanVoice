@@ -438,3 +438,19 @@
   လပြာသိုဆန်း as written on Wikipedia itself) drove
   round-46 fixes. Note: Karen New Year is the first
   day of Pyatho, not Nadaw as some festival lists say.
+- Kathina / Tazaungmon sentences/hard words (added
+  2026-12-23, round 47) adapted from Burmese Wikipedia
+  "တန်ဆောင်မုန်းလ"
+  (https://my.wikipedia.org/wiki/တန်ဆောင်မုန်းလ,
+  CC BY-SA) and English Wikipedia "Kathina"
+  (https://en.wikipedia.org/wiki/Ka%E1%B9%ADhina,
+  CC BY-SA): ကထိန်သင်္ကန်းကပ်လှူပွဲ, ပဒေသာပင်,
+  စုပေါင်းမဟာဘုံကထိန်, မသိုးသင်္ကန်းရက်လှူပွဲ,
+  ပံ့သကူပစ်ပွဲ, ခဝဲပန်း, ကြတ္တိကာနက္ခတ်.
+  English labels (Kathina/Kahtein/Kathein Festival,
+  communal Kathina, badaytha bin, money tree,
+  Tazaungmon full moon, Nirvana market, night of the
+  thieves) and spellings (ကထိန် ပွဲတော်,
+  ကထိန်ပွဲတော်း, မသိုး သင်္ကန်း, ပဒေသာ ပင်,
+  တန်ဆောင်မှုန်း and တန်ဆောင်းမုန်း as written on
+  Wikipedia itself) drove round-47 fixes.

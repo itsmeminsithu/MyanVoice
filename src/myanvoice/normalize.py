@@ -611,6 +611,29 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ပြာသိုလဆန်း တစ်ရက်": "ပြာသိုလဆန်းတစ်ရက်",
     "ပြာသိုဆန်း တစ်ရက်": "ပြာသိုလဆန်းတစ်ရက်",
     "ကရင်တောင်သူ ရုပ်ကြီး": "ကရင်တောင်သူရုပ်ကြီး",
+    # Kathina / Tazaungmon chat spellings (round 47):
+    # split compounds, spare visarga, and Burmese
+    # Wikipedia's own တန်ဆောင်မှုန်း / တန်ဆောင်းမုန်း
+    # spellings for တန်ဆောင်မုန်း.
+    "ကထိန်သင်္ကန်းကပ်လှူပွဲး": "ကထိန်သင်္ကန်းကပ်လှူပွဲ",
+    "ကထိန်သင်္ကန်း ကပ်လှူပွဲ": "ကထိန်သင်္ကန်းကပ်လှူပွဲ",
+    "မသိုးသင်္ကန်းရက်လှူပွဲး": "မသိုးသင်္ကန်းရက်လှူပွဲ",
+    "မသိုးသင်္ကန်း ရက်လှူပွဲ": "မသိုးသင်္ကန်းရက်လှူပွဲ",
+    "စုပေါင်းမဟာဘုံ ကထိန်": "စုပေါင်းမဟာဘုံကထိန်",
+    "ကထိန်ပွဲတော်း": "ကထိန်ပွဲတော်",
+    "ကထိန် ပွဲတော်": "ကထိန်ပွဲတော်",
+    "ပံ့သကူပစ်ပွဲး": "ပံ့သကူပစ်ပွဲ",
+    "ပံ့သကူ ပစ်ပွဲ": "ပံ့သကူပစ်ပွဲ",
+    "မဟာဘုံ ကထိန်": "မဟာဘုံကထိန်",
+    "ကထိန်လျာ သင်္ကန်း": "ကထိန်လျာသင်္ကန်း",
+    "ကြတ္တိကာ နက္ခတ်": "ကြတ္တိကာနက္ခတ်",
+    "မသိုး သင်္ကန်း": "မသိုးသင်္ကန်း",
+    "ပဒေသာ ပင်": "ပဒေသာပင်",
+    "နိဗ္ဗာန် ဈေး": "နိဗ္ဗာန်ဈေး",
+    "ကျီးမနိုး ပွဲ": "ကျီးမနိုးပွဲ",
+    "သူခိုးကြီး ည": "သူခိုးကြီးည",
+    "တန်ဆောင်မှုန်း": "တန်ဆောင်မုန်း",
+    "တန်ဆောင်းမုန်း": "တန်ဆောင်မုန်း",
 }
 
 
@@ -878,6 +901,46 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Kathina / Tazaungmon labels (round 47, Burmese
+    # Wikipedia "တန်ဆောင်မုန်းလ" + English Wikipedia
+    # "Kathina"): spoken Burmese, voice only. Before the
+    # Karen / Tazaungdaing / Kason blocks so compounds
+    # win over bare Kathina / Tazaungmon / "Festival".
+    # Bare generics stay Latin.
+    for loan, word in [
+            ("first waning day of Thadingyut",
+             "သီတင်းကျွတ်လပြည့်ကျော်တစ်ရက်နေ့"),
+            ("Kathina robe offering ceremony",
+             "ကထိန်သင်္ကန်းကပ်လှူပွဲ"),
+            ("Kathina robe offering",
+             "ကထိန်သင်္ကန်းကပ်လှူပွဲ"),
+            ("Kahtein robe offering",
+             "ကထိန်သင်္ကန်းကပ်လှူပွဲ"),
+            ("communal Kathina offering",
+             "စုပေါင်းမဟာဘုံကထိန်"),
+            ("communal Kathina", "စုပေါင်းမဟာဘုံကထိန်"),
+            ("Maha Bon Kathina", "စုပေါင်းမဟာဘုံကထိန်"),
+            ("Tazaungmon full moon day",
+             "တန်ဆောင်မုန်းလပြည့်နေ့"),
+            ("Tazaungmon full moon",
+             "တန်ဆောင်မုန်းလပြည့်နေ့"),
+            ("carnival of the sleeping crows",
+             "ကျီးမနိုးပွဲ"),
+            ("night of the thieves", "သူခိုးကြီးည"),
+            ("Kathina Festival", "ကထိန်ပွဲတော်"),
+            ("Kahtein Festival", "ကထိန်ပွဲတော်"),
+            ("Kathein Festival", "ကထိန်ပွဲတော်"),
+            ("money tree offering", "ပဒေသာပင် အလှူ"),
+            ("Kahtein tree", "ပဒေသာပင်"),
+            ("Kathina tree", "ပဒေသာပင်"),
+            ("badaytha bin", "ပဒေသာပင်"),
+            ("padaytha bin", "ပဒေသာပင်"),
+            ("money tree", "ပဒေသာပင်"),
+            ("Nirvana market", "နိဗ္ဗာန်ဈေး"),
+            ("pansaku offering", "ပံ့သကူ အလှူ"),
+            ("Krittika", "ကြတ္တိကာ"),
+            ("Kathein", "ကထိန်")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Karen New Year labels (round 46, Burmese Wikipedia
     # "ကရင်နှစ်သစ်ကူးနေ့" + English Wikipedia "Karen New
     # Year"): spoken Burmese, voice only. Before the
