@@ -634,6 +634,32 @@ SPELLING_VARIANTS: dict[str, str] = {
     "သူခိုးကြီး ည": "သူခိုးကြီးည",
     "တန်ဆောင်မှုန်း": "တန်ဆောင်မုန်း",
     "တန်ဆောင်းမုန်း": "တန်ဆောင်မုန်း",
+    # Htamane / Tabodwe chat spellings (round 48): split
+    # compounds, spare visarga, and Burmese Wikipedia's
+    # own ထမင်းနှဲ / ထမနှဲ / နှမ်းမနဲ / မိးဖုန်းပွဲ /
+    # တပိုဝ်တွဲ spellings. ထမနဲ့ alone is left alone:
+    # it can be ထမနဲ + နဲ့ ("with htamane").
+    "ထမနဲပွဲတော်း": "ထမနဲပွဲတော်",
+    "ထမနဲထိုး ပြိုင်ပွဲ": "ထမနဲထိုးပြိုင်ပွဲ",
+    "ထမနဲ ထိုးပြိုင်ပွဲ": "ထမနဲထိုးပြိုင်ပွဲ",
+    "ထမနဲ ထိုးပွဲ": "ထမနဲထိုးပွဲ",
+    "ထမနဲ ပွဲ": "ထမနဲပွဲ",
+    "မီးဖုန်း သဘင်": "မီးဖုန်းသဘင်",
+    "မီးပုံ သဘင်": "မီးပုံသဘင်",
+    "မီးဖုန်း ပွဲ": "မီးဖုန်းပွဲ",
+    "မီးဖုံး ပွဲ": "မီးဖုံးပွဲ",
+    "မီးပုံ ပွဲ": "မီးပုံပွဲ",
+    "မိးဖုန်းပွဲ": "မီးဖုန်းပွဲ",
+    "ယာဂု ထမနဲ": "ယာဂုထမနဲ",
+    "ယာဂု ပွဲ": "ယာဂုပွဲ",
+    "မာဃ နက္ခတ်": "မာဃနက္ခတ်",
+    "ဧကာဒသမ လ": "ဧကာဒသမလ",
+    "ပေါက် ပန်း": "ပေါက်ပန်း",
+    "ကုံ ရာသီ": "ကုံရာသီ",
+    "ထမင်းနှဲ": "ထမနဲ",
+    "နှမ်းမနဲ": "ထမနဲ",
+    "ထမနှဲ": "ထမနဲ",
+    "တပိုဝ်တွဲ": "တပို့တွဲ",
 }
 
 
@@ -901,6 +927,28 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Htamane / Tabodwe labels (round 48, Burmese
+    # Wikipedia "ထမနဲပွဲ" + English Wikipedia "List of
+    # Burmese traditional festivals"): spoken Burmese,
+    # voice only. Before the Kathina block and the older
+    # round-31 htamane block so compounds win, and before
+    # the weekday rules so "Mon National Day" is မွန်,
+    # never တနင်္လာနေ့. Bare generics stay Latin.
+    for loan, word in [
+            ("Tabodwe full moon day", "တပို့တွဲလပြည့်နေ့"),
+            ("Tabodwe full moon", "တပို့တွဲလပြည့်နေ့"),
+            ("Mon National Day", "မွန်အမျိုးသားနေ့"),
+            ("htamane-making contests", "ထမနဲထိုးပြိုင်ပွဲများ"),
+            ("htamane-making contest", "ထမနဲထိုးပြိုင်ပွဲ"),
+            ("htamane competitions", "ထမနဲထိုးပြိုင်ပွဲများ"),
+            ("htamane competition", "ထမနဲထိုးပြိုင်ပွဲ"),
+            ("sticky rice festival", "ထမနဲပွဲတော်"),
+            ("Magha nakshatra", "မာဃနက္ခတ်"),
+            ("Butea monosperma", "ပေါက်ပင်"),
+            ("yagu festival", "ယာဂုပွဲ"),
+            ("pauk flower", "ပေါက်ပန်း"),
+            ("Aquarius", "ကုံရာသီ")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Kathina / Tazaungmon labels (round 47, Burmese
     # Wikipedia "တန်ဆောင်မုန်းလ" + English Wikipedia
     # "Kathina"): spoken Burmese, voice only. Before the

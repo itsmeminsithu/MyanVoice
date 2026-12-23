@@ -454,3 +454,18 @@
   ကထိန်ပွဲတော်း, မသိုး သင်္ကန်း, ပဒေသာ ပင်,
   တန်ဆောင်မှုန်း and တန်ဆောင်းမုန်း as written on
   Wikipedia itself) drove round-47 fixes.
+- Htamane / Tabodwe sentences/hard words (added
+  2026-12-23, round 48) adapted from Burmese Wikipedia
+  "ထမနဲပွဲ"
+  (https://my.wikipedia.org/wiki/ထမနဲပွဲ,
+  CC BY-SA) and English Wikipedia "List of Burmese
+  traditional festivals" (CC BY-SA): ထမနဲပွဲတော်,
+  တပို့တွဲလပြည့်နေ့, မီးဖုန်းသဘင်, ယာဂုထမနဲ,
+  ပေါက်ပန်း, မာဃနက္ခတ်, ကုံရာသီ, ဧကာဒသမလ.
+  English labels (Tabodwe full moon, sticky rice
+  festival, htamane competition, yagu festival,
+  Mon National Day, Magha nakshatra, pauk flower,
+  Butea monosperma, Aquarius) and spellings (ထမနဲ ပွဲ,
+  ထမနဲပွဲတော်း, ထမင်းနှဲ, ထမနှဲ, နှမ်းမနဲ,
+  မိးဖုန်းပွဲ and တပိုဝ်တွဲ as written on Wikipedia
+  itself) drove round-48 fixes.

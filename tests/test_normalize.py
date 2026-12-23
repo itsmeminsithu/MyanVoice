@@ -2058,6 +2058,53 @@ def test_kathina_tazaungmon_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+
+def test_htamane_tabodwe_labels_and_variants():
+    # Round 48 (Burmese Wikipedia "ထမနဲပွဲ"): English
+    # labels spoken, split compounds joined, Wikipedia's
+    # own ထမင်းနှဲ / ထမနှဲ / နှမ်းမနဲ / မိးဖုန်းပွဲ /
+    # တပိုဝ်တွဲ spellings standardized, voice only.
+    cases = {
+        "Tabodwe full moon day": "တပို့တွဲလပြည့်နေ့",
+        "Tabodwe full moon": "တပို့တွဲလပြည့်နေ့",
+        # မွန်, never the weekday တနင်္လာနေ့.
+        "Mon National Day": "မွန်အမျိုးသားနေ့",
+        "htamane competition": "ထမနဲထိုးပြိုင်ပွဲ",
+        "sticky rice festival": "ထမနဲပွဲတော်",
+        "yagu festival": "ယာဂုပွဲ",
+        "Magha nakshatra": "မာဃနက္ခတ်",
+        "pauk flower": "ပေါက်ပန်း",
+        "Butea monosperma": "ပေါက်ပင်",
+        "Aquarius": "ကုံရာသီ",
+        "ထမနဲ ပွဲ": "ထမနဲပွဲ",
+        "ထမနဲပွဲတော်း": "ထမနဲပွဲတော်",
+        "ထမနဲထိုး ပြိုင်ပွဲ": "ထမနဲထိုးပြိုင်ပွဲ",
+        "မီးပုံ ပွဲ": "မီးပုံပွဲ",
+        "မီးဖုန်း သဘင်": "မီးဖုန်းသဘင်",
+        "မိးဖုန်းပွဲ": "မီးဖုန်းပွဲ",
+        "ယာဂု ပွဲ": "ယာဂုပွဲ",
+        "မာဃ နက္ခတ်": "မာဃနက္ခတ်",
+        "ပေါက် ပန်း": "ပေါက်ပန်း",
+        "ဧကာဒသမ လ": "ဧကာဒသမလ",
+        "ထမင်းနှဲ": "ထမနဲ",
+        "နှမ်းမနဲ": "ထမနဲ",
+        "ထမနှဲ": "ထမနဲ",
+        "တပိုဝ်တွဲ": "တပို့တွဲ",
+    }
+    for written, spoken in cases.items():
+        result = normalize(written)
+        assert result.voice == spoken, (written, result.voice)
+        assert result.screen == written
+    # Guards: standard Burmese unchanged; ထမနဲ့ can be
+    # ထမနဲ + နဲ့ ("with htamane") and stays; older
+    # htamane/Kathina labels and ပထမဆုံး still hold.
+    assert normalize("ထမနဲပွဲတော်").voice == "ထမနဲပွဲတော်"
+    assert normalize("ထမနဲ့ လက်ဖက်").voice == "ထမနဲ့ လက်ဖက်"
+    assert normalize("Htamane Festival").voice == "ထမနဲထိုးပွဲတော်"
+    assert normalize("Kathina Festival").voice == "ကထိန်ပွဲတော်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

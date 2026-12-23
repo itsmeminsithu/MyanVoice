@@ -258,3 +258,7 @@
 {"text": "ပဒေသာပင်မှာ ပိုက်ဆံတွေ ချိတ်ထားပါတယ်။", "must_say": "ပဒေသာပင်", "must_not_say": ["ပဒေသာ ပင်"], "note": "badaytha bin, money tree"}
 {"text": "စုပေါင်းမဟာဘုံကထိန်မှာ လူတွေ စုပေါင်း လှူကြပါတယ်။", "must_say": "စုပေါင်းမဟာဘုံကထိန်", "must_not_say": ["စုပေါင်းမဟာဘုံ ကထိန်"], "note": "communal Kathina"}
 {"text": "ပံ့သကူပစ်ပွဲဟာ တန်ဆောင်မုန်းလရဲ့ ဓလေ့တစ်ခု ဖြစ်ပါတယ်။", "must_say": "ပံ့သကူပစ်ပွဲ", "must_not_say": ["ပံ့သကူ ပစ်ပွဲ", "တန်ဆောင်းမုန်း"], "note": "pansaku casting-away festival"}
+{"text": "ထမနဲပွဲတော်ကို တပို့တွဲလမှာ ကျင်းပပါတယ်။", "must_say": "ထမနဲပွဲတော်", "must_not_say": ["ထမနဲ ပွဲ", "ထမနဲပွဲတော်း"], "note": "Htamane festival"}
+{"text": "မီးဖုန်းသဘင်မှာ နံ့သာထင်းတွေ ရှို့ကြပါတယ်။", "must_say": "မီးဖုန်းသဘင်", "must_not_say": ["မီးဖုန်း သဘင်", "မိးဖုန်းပွဲ"], "note": "fire-offering ceremony, literary spelling"}
+{"text": "ယာဂုထမနဲကို သံဃာတော်တွေကို ကပ်လှူပါတယ်။", "must_say": "ယာဂုထမနဲ", "must_not_say": ["ယာဂု ထမနဲ", "ယာဂု ပွဲ"], "note": "yagu htamane offering"}
+{"text": "မာဃနက္ခတ်ဟာ တပို့တွဲလရဲ့ နက္ခတ် ဖြစ်ပါတယ်။", "must_say": "မာဃနက္ခတ်", "must_not_say": ["မာဃ နက္ခတ်"], "note": "Magha nakshatra"}
