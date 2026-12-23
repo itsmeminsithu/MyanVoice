@@ -1950,6 +1950,75 @@ def test_pyatho_cavalry_ananda_manaw_labels_and_variants():
     assert normalize("Pyatho").voice == "ပြာသို"
 
 
+
+def test_karen_new_year_labels_and_variants():
+    # Round 46 (Burmese Wikipedia "ကရင်နှစ်သစ်ကူးနေ့" +
+    # English Wikipedia "Karen New Year"): Karen/Kayin
+    # New Year, don/doe dance, bamboo dance labels speak
+    # Burmese, voice only; screen unchanged. Karen New
+    # Year falls on ပြာသိုလဆန်းတစ်ရက် (first day of
+    # Pyatho), not Nadaw.
+    for written, spoken in [
+            ("Karen National New Year Day",
+             "ကရင်အမျိုးသားနှစ်သစ်ကူးနေ့"),
+            ("Karen New Year Festival",
+             "ကရင်နှစ်သစ်ကူးပွဲတော်"),
+            ("Kayin New Year Festival",
+             "ကရင်နှစ်သစ်ကူးပွဲတော်"),
+            ("Karen New Year Day", "ကရင်နှစ်သစ်ကူးနေ့"),
+            ("Kayin New Year Day", "ကရင်နှစ်သစ်ကူးနေ့"),
+            ("Karen New Year", "ကရင်နှစ်သစ်ကူး"),
+            ("Kayin New Year", "ကရင်နှစ်သစ်ကူး"),
+            ("Karen National Day", "ကရင်အမျိုးသားနေ့"),
+            ("Karen Doe Dance Competition",
+             "ကရင်ဒုံးယိမ်းအက ပြိုင်ပွဲ"),
+            ("Karen Don Dance", "ကရင်ဒုံးယိမ်းအက"),
+            ("Doe Dance", "ဒုံးယိမ်းအက"),
+            ("Don Dance", "ဒုံးယိမ်းအက"),
+            ("Karen bamboo dance", "ကရင်ဝါးညှပ်အက"),
+            ("bamboo dance", "ဝါးညှပ်အက"),
+            ("Karen national flag",
+             "ကရင်အမျိုးသားအလံတော်"),
+            ("Karen national anthem",
+             "ကရင်အမျိုးသားသီချင်း"),
+            ("first day of Pyatho",
+             "ပြာသိုလဆန်းတစ်ရက်နေ့"),
+            ("Karen people", "ကရင်လူမျိုးများ"),
+            ("Phi Bu Yaw", "ဖိဖုယော်"),
+            ("Hpa-An", "ဘားအံ"),
+            ("Karen", "ကရင်"),
+            # Split compounds, spare visarga, ရ for ယ in
+            # ဒုံးရိမ်းအက, Wikipedia's လပြာသိုဆန်း order.
+            ("ကရင် နှစ်သစ်ကူး", "ကရင်နှစ်သစ်ကူး"),
+            ("ကရင်နှစ်သစ်ကူး ပွဲတော်",
+             "ကရင်နှစ်သစ်ကူးပွဲတော်"),
+            ("ကရင်နှစ်သစ်ကူးနေ့း", "ကရင်နှစ်သစ်ကူးနေ့"),
+            ("ကရင်အမျိုးသား နှစ်သစ်ကူးနေ့",
+             "ကရင်အမျိုးသားနှစ်သစ်ကူးနေ့"),
+            ("ဒုံးရိမ်းအက", "ဒုံးယိမ်းအက"),
+            ("ဒုံးယိမ်း အက", "ဒုံးယိမ်းအက"),
+            ("ဝါးညှပ် အက", "ဝါးညှပ်အက"),
+            ("ကောက်သစ်စား ပွဲ", "ကောက်သစ်စားပွဲ"),
+            ("လပြာသိုဆန်း", "ပြာသိုလဆန်း"),
+            ("ပြာသိုလဆန်း တစ်ရက်",
+             "ပြာသိုလဆန်းတစ်ရက်"),
+            ("ကရင်တောင်သူ ရုပ်ကြီး",
+             "ကရင်တောင်သူရုပ်ကြီး")]:
+        assert normalize(written).voice == spoken, (
+            written, normalize(written).voice)
+        assert normalize(written).screen == written
+    # Guards: Burmese standard unchanged; older Kayin
+    # compounds stay joined; ပထမဆုံး continuous.
+    assert normalize("ကရင်နှစ်သစ်ကူးနေ့").voice == \
+        "ကရင်နှစ်သစ်ကူးနေ့"
+    assert normalize("Kayin State").voice == "ကရင်ပြည်နယ်"
+    assert normalize("Kayin mohinga").voice == \
+        "ကရင်မုန့်ဟင်းခါး"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+    assert normalize("Kachin New Year").voice == \
+        "ကချင်နှစ်သစ်ကူး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

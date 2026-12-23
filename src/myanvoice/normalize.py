@@ -586,7 +586,33 @@ SPELLING_VARIANTS: dict[str, str] = {
     "လှံလျင် ပစ်": "လှံလျင်ပစ်",
     "ဗျူဟာ သဘင်": "ဗျူဟာသဘင်",
     "ခြီးမြှင့်": "ချီးမြှင့်",
+    # Karen New Year chat spellings (round 46): split
+    # compounds, spare visarga, ရ for ယ in ဒုံးရိမ်းအက
+    # (as written in English guides), and Wikipedia's own
+    # လပြာသိုဆန်း word order for ပြာသိုလဆန်း.
+    "ကရင်အမျိုးသားနှစ်သစ်ကူးနေ့း": "ကရင်အမျိုးသားနှစ်သစ်ကူးနေ့",
+    "ကရင်အမျိုးသား နှစ်သစ်ကူးနေ့": "ကရင်အမျိုးသားနှစ်သစ်ကူးနေ့",
+    "ကရင်နှစ်သစ်ကူးပွဲတော်း": "ကရင်နှစ်သစ်ကူးပွဲတော်",
+    "ကရင်နှစ်သစ်ကူးနေ့း": "ကရင်နှစ်သစ်ကူးနေ့",
+    "ကရင် နှစ်သစ်ကူးပွဲတော်": "ကရင်နှစ်သစ်ကူးပွဲတော်",
+    "ကရင်နှစ်သစ်ကူး ပွဲတော်": "ကရင်နှစ်သစ်ကူးပွဲတော်",
+    "ကရင် နှစ်သစ်ကူးနေ့": "ကရင်နှစ်သစ်ကူးနေ့",
+    "ကရင်နှစ်သစ်ကူး နေ့": "ကရင်နှစ်သစ်ကူးနေ့",
+    "ကရင် နှစ်သစ်ကူး": "ကရင်နှစ်သစ်ကူး",
+    "ကရင်အမျိုးသား အလံတော်": "ကရင်အမျိုးသားအလံတော်",
+    "ကရင်အမျိုးသား သီချင်း": "ကရင်အမျိုးသားသီချင်း",
+    "ဒုံးရိမ်းအက": "ဒုံးယိမ်းအက",
+    "ဒုံးရိမ်း အက": "ဒုံးယိမ်းအက",
+    "ဒုံးယိမ်း အက": "ဒုံးယိမ်းအက",
+    "ဝါးညှပ် အက": "ဝါးညှပ်အက",
+    "ကောက်သစ်စား ပွဲ": "ကောက်သစ်စားပွဲ",
+    "ကောက်သစ် စားပွဲ": "ကောက်သစ်စားပွဲ",
+    "လပြာသိုဆန်း": "ပြာသိုလဆန်း",
+    "ပြာသိုလဆန်း တစ်ရက်": "ပြာသိုလဆန်းတစ်ရက်",
+    "ပြာသိုဆန်း တစ်ရက်": "ပြာသိုလဆန်းတစ်ရက်",
+    "ကရင်တောင်သူ ရုပ်ကြီး": "ကရင်တောင်သူရုပ်ကြီး",
 }
+
 
 
 @dataclass(frozen=True)
@@ -852,6 +878,60 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Karen New Year labels (round 46, Burmese Wikipedia
+    # "ကရင်နှစ်သစ်ကူးနေ့" + English Wikipedia "Karen New
+    # Year"): spoken Burmese, voice only. Before the
+    # Pyatho block and the older bare "Kayin" / "New Year
+    # Day" rules so compounds win (Kayin State / mohinga
+    # listed here too, before bare Karen/Kayin). Bare
+    # generics stay Latin.
+    for loan, word in [
+            ("Karen National New Year Day",
+             "ကရင်အမျိုးသားနှစ်သစ်ကူးနေ့"),
+            ("Kayin National New Year Day",
+             "ကရင်အမျိုးသားနှစ်သစ်ကူးနေ့"),
+            ("Karen New Year Festival",
+             "ကရင်နှစ်သစ်ကူးပွဲတော်"),
+            ("Kayin New Year Festival",
+             "ကရင်နှစ်သစ်ကူးပွဲတော်"),
+            ("Karen New Year Day", "ကရင်နှစ်သစ်ကူးနေ့"),
+            ("Kayin New Year Day", "ကရင်နှစ်သစ်ကူးနေ့"),
+            ("Karen New Year", "ကရင်နှစ်သစ်ကူး"),
+            ("Kayin New Year", "ကရင်နှစ်သစ်ကူး"),
+            ("Karen National Day", "ကရင်အမျိုးသားနေ့"),
+            ("Karen Doe Dance Competition",
+             "ကရင်ဒုံးယိမ်းအက ပြိုင်ပွဲ"),
+            ("Karen Don Dance Competition",
+             "ကရင်ဒုံးယိမ်းအက ပြိုင်ပွဲ"),
+            ("Doe Dance Competition",
+             "ဒုံးယိမ်းအက ပြိုင်ပွဲ"),
+            ("Don Dance Competition",
+             "ဒုံးယိမ်းအက ပြိုင်ပွဲ"),
+            ("Karen Doe Dance", "ကရင်ဒုံးယိမ်းအက"),
+            ("Karen Don Dance", "ကရင်ဒုံးယိမ်းအက"),
+            ("Doe Dance", "ဒုံးယိမ်းအက"),
+            ("Don Dance", "ဒုံးယိမ်းအက"),
+            ("Karen bamboo dance", "ကရင်ဝါးညှပ်အက"),
+            ("bamboo dance", "ဝါးညှပ်အက"),
+            ("Karen national flag",
+             "ကရင်အမျိုးသားအလံတော်"),
+            ("Karen national anthem",
+             "ကရင်အမျိုးသားသီချင်း"),
+            ("first waxing day of Pyatho",
+             "ပြာသိုလဆန်းတစ်ရက်နေ့"),
+            ("first day of Pyatho",
+             "ပြာသိုလဆန်းတစ်ရက်နေ့"),
+            ("Karen people", "ကရင်လူမျိုးများ"),
+            ("Kayin mohinga", "ကရင်မုန့်ဟင်းခါး"),
+            ("Karen mohinga", "ကရင်မုန့်ဟင်းခါး"),
+            ("Kayin State", "ကရင်ပြည်နယ်"),
+            ("Karen State", "ကရင်ပြည်နယ်"),
+            ("Phi Bu Yaw", "ဖိဖုယော်"),
+            ("Hpa-An", "ဘားအံ"),
+            ("Hpa An", "ဘားအံ"),
+            ("Karen", "ကရင်"),
+            ("Kayin", "ကရင်")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Pyatho cavalry / Ananda / Manaw labels (round 45,
     # Burmese Wikipedia "မြင်းခင်းသဘင်" +
     # "အာနန္ဒာဘုရား", English Wikipedia festival

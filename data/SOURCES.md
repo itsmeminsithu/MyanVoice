@@ -422,3 +422,19 @@
   အာနန္ဒာ ဘုရားပွဲတော်, မနော ပွဲတော်) drove
   round-45 fixes; full moon day of Tagu/Nadaw/Pyatho/
   Tabodwe gaps closed too.
+- Karen New Year sentences/hard words (added
+  2026-12-23, round 46) adapted from Burmese Wikipedia
+  "ကရင်နှစ်သစ်ကူးနေ့"
+  (https://my.wikipedia.org/wiki/ကရင်နှစ်သစ်ကူးနေ့,
+  CC BY-SA) and English Wikipedia "Karen New Year"
+  (CC BY-SA): ပြာသိုလဆန်းတစ်ရက်, ဒုံးယိမ်းအက,
+  ဝါးညှပ်အက, ကောက်သစ်စားပွဲ, ဖိဖုယော်,
+  ပုန်းမကြည်, ကရင်တောင်သူရုပ်ကြီး,
+  ကရင်အမျိုးသားအလံတော်. English labels (Karen/Kayin
+  New Year, Karen National Day, Don/Doe Dance, bamboo
+  dance, Phi Bu Yaw, Hpa-An, first day of Pyatho) and
+  spellings (ကရင် နှစ်သစ်ကူး, ကရင်နှစ်သစ်ကူးနေ့း,
+  ဒုံးရိမ်းအက as written in English guides,
+  လပြာသိုဆန်း as written on Wikipedia itself) drove
+  round-46 fixes. Note: Karen New Year is the first
+  day of Pyatho, not Nadaw as some festival lists say.
