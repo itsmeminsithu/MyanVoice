@@ -469,3 +469,36 @@
   ထမနဲပွဲတော်း, ထမင်းနှဲ, ထမနှဲ, နှမ်းမနဲ,
   မိးဖုန်းပွဲ and တပိုဝ်တွဲ as written on Wikipedia
   itself) drove round-48 fixes.
+- Mount Popa sentences/hard words (added 2026-12-24,
+  round 49) adapted from Burmese Wikipedia
+  "ပုပ္ပါးတောင်"
+  (https://my.wikipedia.org/wiki/ပုပ္ပါးတောင်,
+  CC BY-SA) and English Wikipedia "Mount Popa"
+  (https://en.wikipedia.org/wiki/Mount_Popa,
+  CC BY-SA): ပုပ္ပါးတောင်, တောင်ကလပ်, တောင်မကြီး,
+  မင်းမဟာဂီရိနတ်မောင်နှမ, ပုပ္ပါးမယ်တော်, မယ်ဝဏ္ဏ,
+  ဗျတ္တ, စံကားပန်း, ပုပ္ပါးမျောက်လွှဲကျော်.
+  English labels (Mount/Mt Popa, Taung Kalat,
+  Taung Ma-gyi, MinMahagiri, Popa Medaw, Me Wunna,
+  Byatta, Popa langur, dormant volcano,
+  stratovolcano, nat worship center, Burma's Mount
+  Olympus, southeast of Bagan) and spellings
+  (ပုပ္ပား as written in the Burmese Wikipedia article
+  body, ပုပ္ပါး တောင်, တောင် ကလပ်) drove round-49
+  fixes.
+- Mrauk U sentences/hard words (added 2026-12-24,
+  round 50) adapted from Rakhine Wikipedia
+  "မြောက်ဦးမြို့"
+  (https://rki.wikipedia.org/wiki/မြောက်ဦးမြို့,
+  CC BY-SA) and English Wikipedia "Mrauk U"
+  (https://en.wikipedia.org/wiki/Mrauk_U, CC BY-SA)
+  and "Shite-thaung Temple" (CC BY-SA): မြောက်ဦး,
+  မင်းစောမွန်, ရှစ်သောင်းဘုရား, ထုက္ကန်သိမ်,
+  ကိုးသောင်းပုထိုး, အံတော်သိမ်, လေးမျက်နှာ,
+  ကုလားတန်မြစ်, ရခိုင်ရိုးမ. English labels (Mrauk U,
+  Kingdom of Arakan, Temple of 80,000 Images, Temple
+  of Victory, Htukkanthein, Andaw-thein, Min Saw Mon,
+  Kaladan River, Bay of Bengal, Sittwe) and spellings
+  (သျှစ်သောင်း and ထုက္ကံသိမ် as written on Rakhine
+  Wikipedia, မြောက် ဦး, ရှစ်သောင်း ဘုရား) drove
+  round-50 fixes.

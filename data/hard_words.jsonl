@@ -262,3 +262,11 @@
 {"text": "မီးဖုန်းသဘင်မှာ နံ့သာထင်းတွေ ရှို့ကြပါတယ်။", "must_say": "မီးဖုန်းသဘင်", "must_not_say": ["မီးဖုန်း သဘင်", "မိးဖုန်းပွဲ"], "note": "fire-offering ceremony, literary spelling"}
 {"text": "ယာဂုထမနဲကို သံဃာတော်တွေကို ကပ်လှူပါတယ်။", "must_say": "ယာဂုထမနဲ", "must_not_say": ["ယာဂု ထမနဲ", "ယာဂု ပွဲ"], "note": "yagu htamane offering"}
 {"text": "မာဃနက္ခတ်ဟာ တပို့တွဲလရဲ့ နက္ခတ် ဖြစ်ပါတယ်။", "must_say": "မာဃနက္ခတ်", "must_not_say": ["မာဃ နက္ခတ်"], "note": "Magha nakshatra"}
+{"text": "ပုပ္ပါးတောင်ဟာ နတ်တောင် ဖြစ်ပါတယ်။", "must_say": "ပုပ္ပါးတောင်", "must_not_say": ["ပုပ္ပားတောင်", "ပုပ္ပါး တောင်"], "note": "Mount Popa, stacked ပုပ္ပ"}
+{"text": "တောင်ကလပ်ကို လှေကားထစ်များဖြင့် တက်ရပါတယ်။", "must_say": "တောင်ကလပ်", "must_not_say": ["တောင် ကလပ်"], "note": "Taung Kalat pedestal hill"}
+{"text": "မင်းမဟာဂီရိနတ်မောင်နှမကို ပူဇော်ကြပါတယ်။", "must_say": "မင်းမဟာဂီရိနတ်မောင်နှမ", "must_not_say": ["မဟာဂီရိ နတ်မောင်နှမ"], "note": "Min Mahagiri nats"}
+{"text": "စံကားပန်းဟာ ပုပ္ပါးတောင်ရဲ့ အထိမ်းအမှတ် ပန်း ဖြစ်ပါတယ်။", "must_say": "စံကားပန်း", "must_not_say": ["စံကား ပန်း"], "note": "sagawa flower"}
+{"text": "မြောက်ဦးမြို့ဟာ ရခိုင်ပြည်နယ်မှာ ရှိပါတယ်။", "must_say": "မြောက်ဦး", "must_not_say": ["မြောက် ဦး"], "note": "Mrauk U, Rakhine/English Wikipedia CC BY-SA"}
+{"text": "ရှစ်သောင်းဘုရားဟာ မြောက်ဦးရဲ့ အထင်ရှားဆုံး ပုထိုး ဖြစ်ပါတယ်။", "must_say": "ရှစ်သောင်းဘုရား", "must_not_say": ["ရှစ်သောင်း ဘုရား", "သျှစ်သောင်း"], "note": "Shite-thaung Temple, Temple of 80,000 Images"}
+{"text": "ထုက္ကန်သိမ်ပုထိုးတော်ကြီးကို ကျောက်အုတ်များဖြင့် တည်ဆောက်ခဲ့ပါတယ်။", "must_say": "ထုက္ကန်သိမ်", "must_not_say": ["ထုက္ကံသိမ်"], "note": "Htukkanthein Temple, stacked က္က"}
+{"text": "မင်းစောမွန်ဟာ မြောက်ဦးကို တည်ထောင်ခဲ့တဲ့ ဘုရင် ဖြစ်ပါတယ်။", "must_say": "မင်းစောမွန်", "must_not_say": ["မင်းစော မွန်", "တနင်္လာနေ့"], "note": "Min Saw Mon, never Mon weekday"}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "myanvoice"
-version = "0.2.45"
+version = "0.2.47"
 description = "Open-source Burmese-only narration text-to-speech, fine-tuned from VoxCPM2"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -2105,6 +2105,111 @@ def test_htamane_tabodwe_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+
+def test_mount_popa_labels_and_variants():
+    # Round 49 (Burmese Wikipedia "ပုပ္ပါးတောင်"):
+    # English labels spoken, split compounds joined,
+    # Wikipedia body's own ပုပ္ပား standardized to
+    # ပုပ္ပါး, voice only.
+    cases = {
+        "Mount Popa": "ပုပ္ပါးတောင်",
+        "Mt Popa": "ပုပ္ပါးတောင်",
+        "Popa Mountain": "ပုပ္ပါးတောင်",
+        "Taung Kalat": "တောင်ကလပ်",
+        "Taung Ma-gyi": "တောင်မကြီး",
+        "Min Mahagiri": "မင်းမဟာဂီရိ",
+        "MinMahagiri": "မင်းမဟာဂီရိ",
+        "Mahagiri nats": "မဟာဂီရိနတ်မောင်နှမ",
+        "Popa Medaw": "ပုပ္ပါးမယ်တော်",
+        "Me Wunna": "မယ်ဝဏ္ဏ",
+        "Byatta": "ဗျတ္တ",
+        "Popa langur": "ပုပ္ပါးမျောက်လွှဲကျော်",
+        "dormant volcano": "မီးတောင်ဟောင်း",
+        "stratovolcano": "အလွှာလိုက်မီးတောင်",
+        "nat worship center": "နတ်ကိုးကွယ်မှုဗဟိုဌာန",
+        "Burma's Mount Olympus": "မြန်မာ့အိုလံပတ်စ်တောင်",
+        "southeast of Bagan": "ပုဂံမြို့၏ အရှေ့တောင်ဘက်",
+        "777 steps": "ခုနစ်ရာခုနစ်ဆယ့်ခုနစ် လှေကားထစ်",
+        "ပုပ္ပားတောင်": "ပုပ္ပါးတောင်",
+        "ပုပ္ပါး တောင်": "ပုပ္ပါးတောင်",
+        "ပုပ္ပါးတောင်း": "ပုပ္ပါးတောင်",
+        "တောင် ကလပ်": "တောင်ကလပ်",
+        "တောင် မကြီး": "တောင်မကြီး",
+        "မဟာဂီရိ နတ်မောင်နှမ": "မဟာဂီရိနတ်မောင်နှမ",
+        "စံကား ပန်း": "စံကားပန်း",
+        "နတ် တောင်": "နတ်တောင်",
+        "မီးတောင် ဟောင်း": "မီးတောင်ဟောင်း",
+        "တောင်တက် ပွဲ": "တောင်တက်ပွဲ",
+    }
+    for written, spoken in cases.items():
+        result = normalize(written)
+        assert result.voice == spoken, (written, result.voice)
+        assert result.screen == written
+    # Guards: standard Burmese unchanged; older labels
+    # and ပထမဆုံး still hold.
+    assert normalize("ပုပ္ပါးတောင်").voice == "ပုပ္ပါးတောင်"
+    assert normalize("Htamane Festival").voice == "ထမနဲထိုးပွဲတော်"
+    assert normalize("Mon National Day").voice == "မွန်အမျိုးသားနေ့"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
+
+def test_mrauk_u_labels_and_variants():
+    # Round 50 (Rakhine Wikipedia "မြောက်ဦးမြို့" +
+    # English Wikipedia "Mrauk U"): English labels
+    # spoken, split compounds joined, Rakhine
+    # သျှစ်သောင်း / ထုက္ကံသိမ် standardized, voice only.
+    # "Min Saw Mon" must never become တနင်္လာနေ့.
+    cases = {
+        "Mrauk U": "မြောက်ဦး",
+        "Mrauk-U": "မြောက်ဦး",
+        "Kingdom of Mrauk U": "မြောက်ဦးဘုရင့်နိုင်ငံတော်",
+        "Kingdom of Arakan": "ရခိုင်ဘုရင့်နိုင်ငံတော်",
+        "Arakanese": "ရခိုင်",
+        "Shite-thaung Temple": "ရှစ်သောင်းဘုရား",
+        "Shitthaung Temple": "ရှစ်သောင်းဘုရား",
+        "Temple of 80,000 Images": "ရှစ်သောင်းပုထိုးတော်ကြီး",
+        "Temple of Victory": "ရှစ်သောင်းပုထိုးတော်ကြီး",
+        "Htukkanthein Temple": "ထုက္ကန်သိမ်ပုထိုးတော်ကြီး",
+        "Htukkan Ordination Hall": "ထုက္ကန်သိမ်ပုထိုးတော်ကြီး",
+        "Koe-thaung Temple": "ကိုးသောင်းပုထိုးတော်ကြီး",
+        "Temple of 90,000 Images": "ကိုးသောင်းပုထိုးတော်ကြီး",
+        "Andaw-thein Temple": "အံတော်သိမ်ဘုရား",
+        "Le-myet-hna Temple": "လေးမျက်နှာဘုရား",
+        "Ratanabon Pagoda": "ရတနာပုံစေတီ",
+        "Five Man Pagodas": "မာန်ငါးဆူစေတီများ",
+        "Mingala Man Aung Pagoda": "မင်္ဂလာမာန်အောင်စေတီ",
+        "Sanda Muni Temple": "စန္ဒမုနိပုထိုး",
+        "Min Saw Mon": "မင်းစောမွန်",
+        "King Min Bin": "မင်းဗာကြီး",
+        "Min Phalaung": "မင်းဖလောင်း",
+        "Kaladan River": "ကုလားတန်မြစ်",
+        "Rakhine Yoma": "ရခိုင်ရိုးမ",
+        "Bay of Bengal": "ဘင်္ဂလားပင်လယ်အော်",
+        "Sittwe": "စစ်တွေ",
+        "second only to Bagan": "ပုဂံပြီးလျှင် ဒုတိယအများဆုံး",
+        "80,000 Buddha images": "ရှစ်သောင်း ဗုဒ္ဓဆင်းတုတော်များ",
+        "မြောက် ဦး": "မြောက်ဦး",
+        "မြောက်ဦး မြို့": "မြောက်ဦးမြို့",
+        "မြောက်ဦးမြို့း": "မြောက်ဦးမြို့",
+        "ရှစ်သောင်း ဘုရား": "ရှစ်သောင်းဘုရား",
+        "သျှစ်သောင်းပုထိုး": "ရှစ်သောင်းပုထိုး",
+        "ထုက္ကံသိမ်": "ထုက္ကန်သိမ်",
+        "ကိုးသောင်း ဘုရား": "ကိုးသောင်းဘုရား",
+        "အံတော် သိမ်": "အံတော်သိမ်",
+    }
+    for written, spoken in cases.items():
+        result = normalize(written)
+        assert result.voice == spoken, (written, result.voice)
+        assert result.screen == written
+    # Guards: standard Burmese unchanged; older labels
+    # and ပထမဆုံး still hold.
+    assert normalize("မြောက်ဦး").voice == "မြောက်ဦး"
+    assert normalize("Mount Popa").voice == "ပုပ္ပါးတောင်"
+    assert normalize("Mon National Day").voice == "မွန်အမျိုးသားနေ့"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
