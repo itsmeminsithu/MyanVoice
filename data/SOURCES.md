@@ -502,3 +502,15 @@
   (သျှစ်သောင်း and ထုက္ကံသိမ် as written on Rakhine
   Wikipedia, မြောက် ဦး, ရှစ်သောင်း ဘုရား) drove
   round-50 fixes.
+
+- Pyu ancient cities sentences/hard words (added 2026-12-24,
+  round 51) adapted from Burmese Wikipedia Pyu articles
+  (CC BY-SA) and UNESCO / English Wikipedia "Pyu Ancient
+  Cities" (CC BY-SA): သရေခေတ္တရာ, ဗိဿနိုး, ဟန်လင်း,
+  ဘောဘောကြီး, မှော်ဇာ, ပြည်, တောင်တွင်းကြီး.
+  English labels (Pyu Ancient Cities, Sri Ksetra,
+  Thayekhittaya, Beikthano, Halin/Halingyi, Bawbawgyi
+  Stupa, World Heritage Site, Myanmar's first World
+  Heritage site, city of Vishnu, Irrawaddy basin, dry
+  zone) and spellings (သရေခေတ္တရာ မြို့ဟောင်း, ဟလင်း,
+  သရေခေတ္တရားမြို့) drove round-51 fixes.

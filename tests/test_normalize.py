@@ -2210,6 +2210,44 @@ def test_mrauk_u_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_pyu_ancient_cities_labels_and_variants():
+    cases = {
+        "Pyu Ancient Cities": "ပျူမြို့ဟောင်းများ",
+        "Sri Ksetra": "သရေခေတ္တရာ",
+        "Thayekhittaya": "သရေခေတ္တရာ",
+        "Beikthano": "ဗိဿနိုး",
+        "Halin": "ဟန်လင်း",
+        "Halingyi": "ဟန်လင်း",
+        "Bawbawgyi Stupa": "ဘောဘောကြီးစေတီ",
+        "Hmawza": "မှော်ဇာ",
+        "Pyay": "ပြည်",
+        "Prome": "ပြည်",
+        "Taungdwingyi": "တောင်တွင်းကြီး",
+        "World Heritage Site": "ကမ္ဘာ့အမွေအနှစ်နေရာ",
+        "Myanmar's first World Heritage site":
+            "မြန်မာနိုင်ငံ၏ ပထမဆုံး ကမ္ဘာ့အမွေအနှစ်နေရာ",
+        "city of Vishnu": "ဗိဿနိုးမြို့",
+        "Pyu kingdoms": "ပျူဘုရင့်နိုင်ငံများ",
+        "Irrawaddy basin": "ဧရာဝတီမြစ်ဝှမ်း",
+        "dry zone": "အပူပိုင်းခြောက်သွေ့ဇုန်",
+        "သရေခေတ္တရာ မြို့ဟောင်း": "သရေခေတ္တရာမြို့ဟောင်း",
+        "ဗိဿနိုး မြို့ဟောင်း": "ဗိဿနိုးမြို့ဟောင်း",
+        "ဟန်လင်း မြို့ဟောင်း": "ဟန်လင်းမြို့ဟောင်း",
+        "ပျူ မြို့ဟောင်း": "ပျူမြို့ဟောင်း",
+        "ဘောဘောကြီး စေတီ": "ဘောဘောကြီးစေတီ",
+        "ဟလင်း": "ဟန်လင်း",
+        "သရေခေတ္တရားမြို့": "သရေခေတ္တရာမြို့",
+    }
+    for written, spoken in cases.items():
+        result = normalize(written)
+        assert result.voice == spoken, (written, result.voice)
+        assert result.screen == written
+    assert normalize("သရေခေတ္တရာ").voice == "သရေခေတ္တရာ"
+    assert normalize("Mrauk U").voice == "မြောက်ဦး"
+    assert normalize("Mount Popa").voice == "ပုပ္ပါးတောင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

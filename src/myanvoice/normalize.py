@@ -708,6 +708,27 @@ SPELLING_VARIANTS: dict[str, str] = {
     "မင်းစော မွန်": "မင်းစောမွန်",
     "ကုလားတန် မြစ်": "ကုလားတန်မြစ်",
     "ရခိုင် ရိုးမ": "ရခိုင်ရိုးမ",
+    # Pyu ancient cities (round 51): split compounds,
+    # spare visarga, and ဟလင်း standardized to ဟန်လင်း.
+    "သရေခေတ္တရာမြို့ဟောင်းး": "သရေခေတ္တရာမြို့ဟောင်း",
+    "သရေခေတ္တရာ မြို့ဟောင်း": "သရေခေတ္တရာမြို့ဟောင်း",
+    "သရေခေတ္တရာ မြို့": "သရေခေတ္တရာမြို့",
+    "သရေခေတ္တရားမြို့": "သရေခေတ္တရာမြို့",
+    "ဗိဿနိုးမြို့ဟောင်းး": "ဗိဿနိုးမြို့ဟောင်း",
+    "ဗိဿနိုး မြို့ဟောင်း": "ဗိဿနိုးမြို့ဟောင်း",
+    "ဗိဿနိုး မြို့": "ဗိဿနိုးမြို့",
+    "ဟန်လင်းမြို့ဟောင်းး": "ဟန်လင်းမြို့ဟောင်း",
+    "ဟန်လင်း မြို့ဟောင်း": "ဟန်လင်းမြို့ဟောင်း",
+    "ဟန်လင်း မြို့": "ဟန်လင်းမြို့",
+    "ပျူမြို့ဟောင်းများ": "ပျူမြို့ဟောင်းများ",
+    "ပျူ မြို့ဟောင်းများ": "ပျူမြို့ဟောင်းများ",
+    "ပျူ မြို့ဟောင်း": "ပျူမြို့ဟောင်း",
+    "ပျူ ခေတ်": "ပျူခေတ်",
+    "ဘောဘောကြီး စေတီ": "ဘောဘောကြီးစေတီ",
+    "ဘောဘောကြီး ဘုရား": "ဘောဘောကြီးဘုရား",
+    "ကမ္ဘာ့ အမွေအနှစ်": "ကမ္ဘာ့အမွေအနှစ်",
+    "ဟလင်းမြို့": "ဟန်လင်းမြို့",
+    "ဟလင်း": "ဟန်လင်း",
 }
 
 
@@ -904,7 +925,10 @@ def _voice_text(text: str) -> str:
     # Geography labels/names (Ayeyarwady article infobox + lead):
     # spoken Burmese, voice only. "delta" alone can be a brand or a
     # Greek letter, so it converts only as river delta / delta ဒေသ.
-    for loan, word in [("Irrawaddy delta", "ဧရာဝတီ မြစ်ဝကျွန်းပေါ်"),
+    for loan, word in [("Irrawaddy River basin", "ဧရာဝတီမြစ်ဝှမ်း"),
+                       ("Irrawaddy basin", "ဧရာဝတီမြစ်ဝှမ်း"),
+                       ("Ayeyarwady basin", "ဧရာဝတီမြစ်ဝှမ်း"),
+                       ("Irrawaddy delta", "ဧရာဝတီ မြစ်ဝကျွန်းပေါ်"),
                        ("Ayeyarwady delta", "ဧရာဝတီ မြစ်ဝကျွန်းပေါ်"),
                        ("Ayeyarwady", "ဧရာဝတီ"),
                        ("Irrawaddy", "အီရာဝဒီ"),
@@ -975,6 +999,67 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Pyu ancient cities labels (round 51, Burmese
+    # Wikipedia + UNESCO/English sources CC BY-SA):
+    # spoken Burmese, voice only. Before Mrauk U block
+    # so compounds win over bare Pyay / Bagan rules.
+    for loan, word in [
+            ("Myanmar's first World Heritage site",
+             "မြန်မာနိုင်ငံ၏ ပထမဆုံး ကမ္ဘာ့အမွေအနှစ်နေရာ"),
+            ("Myanmar's first World Heritage Site",
+             "မြန်မာနိုင်ငံ၏ ပထမဆုံး ကမ္ဘာ့အမွေအနှစ်နေရာ"),
+            ("Pyu Ancient Cities", "ပျူမြို့ဟောင်းများ"),
+            ("Pyu ancient cities", "ပျူမြို့ဟောင်းများ"),
+            ("ancient Pyu cities", "ပျူမြို့ဟောင်းများ"),
+            ("World Heritage Site", "ကမ္ဘာ့အမွေအနှစ်နေရာ"),
+            ("World Heritage site", "ကမ္ဘာ့အမွေအနှစ်နေရာ"),
+            ("World Heritage List", "ကမ္ဘာ့အမွေအနှစ်စာရင်း"),
+            ("Sri Ksetra Archaeological Museum",
+             "သရေခေတ္တရာရှေးဟောင်းသုတေသနပြတိုက်"),
+            ("Bawbawgyi Stupa", "ဘောဘောကြီးစေတီ"),
+            ("Bawbawgyi Pagoda", "ဘောဘောကြီးစေတီ"),
+            ("Payagyi Stupa", "ဘုရားကြီးစေတီ"),
+            ("Payama Stupa", "ဘုရားမာစေတီ"),
+            ("city of Vishnu", "ဗိဿနိုးမြို့"),
+            ("Vishnu City", "ဗိဿနိုးမြို့"),
+            ("Field of Good Fortune", "သရေခေတ္တရာ"),
+            ("Noble Field", "သရေခေတ္တရာ"),
+            ("Pyu kingdoms", "ပျူဘုရင့်နိုင်ငံများ"),
+            ("Pyu kingdom", "ပျူဘုရင့်နိုင်ငံ"),
+            ("Pyu city-states", "ပျူမြို့ပြနိုင်ငံများ"),
+            ("Pyu city-state", "ပျူမြို့ပြနိုင်ငံ"),
+            ("Pyu people", "ပျူလူမျိုးများ"),
+            ("Pyu civilisation", "ပျူယဉ်ကျေးမှု"),
+            ("Pyu civilization", "ပျူယဉ်ကျေးမှု"),
+            ("Irrawaddy basin", "ဧရာဝတီမြစ်ဝှမ်း"),
+            ("Ayeyarwady basin", "ဧရာဝတီမြစ်ဝှမ်း"),
+            ("Irrawaddy River basin", "ဧရာဝတီမြစ်ဝှမ်း"),
+            ("dry zone", "အပူပိုင်းခြောက်သွေ့ဇုန်"),
+            ("palace citadel", "နန်းတော်ဝင်း"),
+            ("palace citadels", "နန်းတော်ဝင်းများ"),
+            ("burial grounds", "သင်္ချိုင်းမြေများ"),
+            ("water management", "ရေစီမံခန့်ခွဲမှု"),
+            ("cylindrical stupa", "ဆလင်ဒါပုံစေတီ"),
+            ("brick stupa", "အုတ်စေတီ"),
+            ("brick stupas", "အုတ်စေတီများ"),
+            ("votive tablets", "ဆုတောင်းပြားများ"),
+            ("votive tablet", "ဆုတောင်းပြား"),
+            ("Thayekhittaya", "သရေခေတ္တရာ"),
+            ("Sri Ksetra", "သရေခေတ္တရာ"),
+            ("Beikthano", "ဗိဿနိုး"),
+            ("Halingyi", "ဟန်လင်း"),
+            ("Halin", "ဟန်လင်း"),
+            ("Bawbawgyi", "ဘောဘောကြီး"),
+            ("Payagyi", "ဘုရားကြီး"),
+            ("Payama", "ဘုရားမာ"),
+            ("Hmawza", "မှော်ဇာ"),
+            ("Khin Ba", "ခင်ဘ"),
+            ("Pan Htwar", "ပန်ထွာ"),
+            ("Taungdwingyi", "တောင်တွင်းကြီး"),
+            ("Pyay", "ပြည်"),
+            ("Prome", "ပြည်"),
+            ("Pyu", "ပျူ")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Mrauk U labels (round 50, Rakhine Wikipedia
     # "မြောက်ဦးမြို့" + English Wikipedia "Mrauk U" /
     # "Shite-thaung Temple"): spoken Burmese, voice only.

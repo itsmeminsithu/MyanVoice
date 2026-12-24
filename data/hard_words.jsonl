@@ -270,3 +270,7 @@
 {"text": "ရှစ်သောင်းဘုရားဟာ မြောက်ဦးရဲ့ အထင်ရှားဆုံး ပုထိုး ဖြစ်ပါတယ်။", "must_say": "ရှစ်သောင်းဘုရား", "must_not_say": ["ရှစ်သောင်း ဘုရား", "သျှစ်သောင်း"], "note": "Shite-thaung Temple, Temple of 80,000 Images"}
 {"text": "ထုက္ကန်သိမ်ပုထိုးတော်ကြီးကို ကျောက်အုတ်များဖြင့် တည်ဆောက်ခဲ့ပါတယ်။", "must_say": "ထုက္ကန်သိမ်", "must_not_say": ["ထုက္ကံသိမ်"], "note": "Htukkanthein Temple, stacked က္က"}
 {"text": "မင်းစောမွန်ဟာ မြောက်ဦးကို တည်ထောင်ခဲ့တဲ့ ဘုရင် ဖြစ်ပါတယ်။", "must_say": "မင်းစောမွန်", "must_not_say": ["မင်းစော မွန်", "တနင်္လာနေ့"], "note": "Min Saw Mon, never Mon weekday"}
+{"text": "သရေခေတ္တရာမြို့ဟောင်းဟာ ပြည်မြို့အနီးမှာ ရှိပါတယ်။", "must_say": "သရေခေတ္တရာ", "must_not_say": ["သရေခေတ္တရာ မြို့", "Sri Ksetra"], "note": "Sri Ksetra / Thayekhittaya, stacked တ္တ"}
+{"text": "ဗိဿနိုးမြို့ဟောင်းဟာ ပျူမြို့ဟောင်း ဖြစ်ပါတယ်။", "must_say": "ဗိဿနိုး", "must_not_say": ["ဗိဿနိုး မြို့", "Beikthano"], "note": "Beikthano, stacked ဿ"}
+{"text": "ဘောဘောကြီးစေတီဟာ အုတ်စေတီ ဖြစ်ပါတယ်။", "must_say": "ဘောဘောကြီး", "must_not_say": ["ဘောဘောကြီး စေတီ", "Bawbawgyi"], "note": "Bawbawgyi Stupa"}
+{"text": "ဟန်လင်းမြို့ဟောင်းဟာ စစ်ကိုင်းတိုင်းမှာ ရှိပါတယ်။", "must_say": "ဟန်လင်း", "must_not_say": ["ဟလင်း", "Halin"], "note": "Halin / Halingyi"}
