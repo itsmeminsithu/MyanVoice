@@ -274,3 +274,7 @@
 {"text": "ဗိဿနိုးမြို့ဟောင်းဟာ ပျူမြို့ဟောင်း ဖြစ်ပါတယ်။", "must_say": "ဗိဿနိုး", "must_not_say": ["ဗိဿနိုး မြို့", "Beikthano"], "note": "Beikthano, stacked ဿ"}
 {"text": "ဘောဘောကြီးစေတီဟာ အုတ်စေတီ ဖြစ်ပါတယ်။", "must_say": "ဘောဘောကြီး", "must_not_say": ["ဘောဘောကြီး စေတီ", "Bawbawgyi"], "note": "Bawbawgyi Stupa"}
 {"text": "ဟန်လင်းမြို့ဟောင်းဟာ စစ်ကိုင်းတိုင်းမှာ ရှိပါတယ်။", "must_say": "ဟန်လင်း", "must_not_say": ["ဟလင်း", "Halin"], "note": "Halin / Halingyi"}
+{"text": "ခါကာဘိုရာဇီတောင်ဟာ ကချင်ပြည်နယ်မှာ ရှိပါတယ်။", "must_say": "ခါကာဘိုရာဇီ", "must_not_say": ["ခါကာဘိုရာဇီ တောင်", "Hkakabo Razi"], "note": "Hkakabo Razi, highest mountain"}
+{"text": "ဂမ်လန်ရာဇီတောင်ဟာ အနီးမှာ ရှိပါတယ်။", "must_say": "ဂမ်လန်ရာဇီ", "must_not_say": ["ဂမ်လန် ရာဇီ", "Gamlang Razi"], "note": "Gamlang Razi rival peak"}
+{"text": "ဟိမဝန္တာတောင်တန်းဟာ ရှည်လျားပါတယ်။", "must_say": "ဟိမဝန္တာ", "must_not_say": ["ဟိမဝန္တာ တောင်တန်း", "Himalayas"], "note": "Himalayas, stacked န္တ"}
+{"text": "ပူတာအိုမြို့ဟာ မြောက်ပိုင်းမှာ ရှိပါတယ်။", "must_say": "ပူတာအို", "must_not_say": ["ပူတာအို မြို့", "Putao"], "note": "Putao, Kachin State"}

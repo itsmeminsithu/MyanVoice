@@ -2248,6 +2248,47 @@ def test_pyu_ancient_cities_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+
+def test_hkakabo_razi_labels_and_variants():
+    cases = {
+        "Hkakabo Razi": "ခါကာဘိုရာဇီ",
+        "Khakaborazi National Park": "ခါကာဘိုရာဇီအမျိုးသားဥယျာဉ်",
+        "Gamlang Razi": "ဂမ်လန်ရာဇီ",
+        "Dindaw Razi": "ဒင်းဒေါရာဇီ",
+        "Takashi Ozaki": "တကာရှိအိုဇာကီ",
+        "Nyima Gyaltsen": "ညီမာဂျယ်လ်ဆင်",
+        "Frank Kingdon-Ward": "ဖရန့်ကင်းဒန်ဝါဒ်",
+        "Kachin State": "ကချင်ပြည်နယ်",
+        "Putao District": "ပူတာအိုခရိုင်",
+        "Nogmung Township": "နောင်မွန်းမြို့နယ်",
+        "Himalayas": "ဟိမဝန္တာတောင်တန်း",
+        "Southeast Asia": "အရှေ့တောင်အာရှ",
+        "Myanmar's highest mountain":
+            "မြန်မာနိုင်ငံ၏ အမြင့်ဆုံးတောင်",
+        "highest mountain in Southeast Asia":
+            "အရှေ့တောင်အာရှတွင် အမြင့်ဆုံးတောင်",
+        "first ascent": "ပထမဆုံးတက်ရောက်မှု",
+        "Mount Victoria": "နတ်မတောင်",
+        "Saramati": "စာရာမေတိ",
+        "ခါကာဘိုရာဇီ တောင်": "ခါကာဘိုရာဇီတောင်",
+        "ခါခါဘိုရာဇီ": "ခါကာဘိုရာဇီ",
+        "ခါကာဘိုရာဇီး": "ခါကာဘိုရာဇီ",
+        "ကချင် ပြည်နယ်": "ကချင်ပြည်နယ်",
+        "ပူတာအို မြို့": "ပူတာအိုမြို့",
+        "အရှေ့တောင် အာရှ": "အရှေ့တောင်အာရှ",
+    }
+    for written, spoken in cases.items():
+        result = normalize(written)
+        assert result.voice == spoken, (written, result.voice)
+        assert result.screen == written
+    assert normalize("ခါကာဘိုရာဇီ").voice == "ခါကာဘိုရာဇီ"
+    assert normalize("Kachin Manaw Festival").voice == \
+        "ကချင်မနောပွဲတော်"
+    assert normalize("Pyu Ancient Cities").voice == \
+        "ပျူမြို့ဟောင်းများ"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

@@ -729,6 +729,21 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ကမ္ဘာ့ အမွေအနှစ်": "ကမ္ဘာ့အမွေအနှစ်",
     "ဟလင်းမြို့": "ဟန်လင်းမြို့",
     "ဟလင်း": "ဟန်လင်း",
+    # Hkakabo Razi (round 52): split compounds, spare
+    # visarga, and ခါခါဘိုရာဇီ standardized.
+    "ခါကာဘိုရာဇီတောင်း": "ခါကာဘိုရာဇီတောင်",
+    "ခါကာဘိုရာဇီ တောင်": "ခါကာဘိုရာဇီတောင်",
+    "ခါကာဘိုရာဇီး": "ခါကာဘိုရာဇီ",
+    "ခါခါဘိုရာဇီ": "ခါကာဘိုရာဇီ",
+    "ဂမ်လန် ရာဇီ": "ဂမ်လန်ရာဇီ",
+    "ဒင်းဒေါ ရာဇီ": "ဒင်းဒေါရာဇီ",
+    "ပူတာအို မြို့": "ပူတာအိုမြို့",
+    "နောင်မွန်း မြို့နယ်": "နောင်မွန်းမြို့နယ်",
+    "ကချင် ပြည်နယ်": "ကချင်ပြည်နယ်",
+    "ဟိမဝန္တာ တောင်တန်း": "ဟိမဝန္တာတောင်တန်း",
+    "အရှေ့တောင် အာရှ": "အရှေ့တောင်အာရှ",
+    "စာရာမေတိ တောင်": "စာရာမေတိတောင်",
+    "ဇွဲကပင် တောင်": "ဇွဲကပင်တောင်",
 }
 
 
@@ -999,6 +1014,57 @@ def _voice_text(text: str) -> str:
     text = _sub(r"\buse within\s+(\d+)\s+months?\b",
                   lambda m: (number_to_burmese(int(m.group(1)))
                              + " လအတွင်း သုံးပါ"), text, flags=re.I)
+    # Hkakabo Razi labels (round 52, Burmese Wikipedia
+    # mountain list + English Wikipedia "Hkakabo Razi",
+    # CC BY-SA): spoken Burmese, voice only. Before Pyu
+    # block so compounds win over bare Kachin / Asia.
+    for loan, word in [
+            ("highest mountain in Southeast Asia",
+             "အရှေ့တောင်အာရှတွင် အမြင့်ဆုံးတောင်"),
+            ("highest peak in Southeast Asia",
+             "အရှေ့တောင်အာရှတွင် အမြင့်ဆုံးတောင်ထိပ်"),
+            ("Myanmar's highest mountain",
+             "မြန်မာနိုင်ငံ၏ အမြင့်ဆုံးတောင်"),
+            ("Myanmar's highest peak",
+             "မြန်မာနိုင်ငံ၏ အမြင့်ဆုံးတောင်ထိပ်"),
+            ("Hkakabo Razi National Park",
+             "ခါကာဘိုရာဇီအမျိုးသားဥယျာဉ်"),
+            ("Khakaborazi National Park",
+             "ခါကာဘိုရာဇီအမျိုးသားဥယျာဉ်"),
+            ("Hkakabo Razi Landscape",
+             "ခါကာဘိုရာဇီရှုခင်းဒေသ"),
+            ("Greater Himalayan mountain system",
+             "ဟိမဝန္တာတောင်တန်းစနစ်ကြီး"),
+            ("Greater Himalayas", "ဟိမဝန္တာတောင်တန်းကြီး"),
+            ("Greater Himalaya", "ဟိမဝန္တာတောင်တန်းကြီး"),
+            ("Burmese Himalayas", "မြန်မာ့ဟိမဝန္တာ"),
+            ("Frank Kingdon-Ward", "ဖရန့်ကင်းဒန်ဝါဒ်"),
+            ("Kingdon-Ward", "ကင်းဒန်ဝါဒ်"),
+            ("Takashi Ozaki", "တကာရှိအိုဇာကီ"),
+            ("Nyima Gyaltsen", "ညီမာဂျယ်လ်ဆင်"),
+            ("Nyama Gyaltsen", "ညီမာဂျယ်လ်ဆင်"),
+            ("Putao District", "ပူတာအိုခရိုင်"),
+            ("Nogmung Township", "နောင်မွန်းမြို့နယ်"),
+            ("Naungmun Township", "နောင်မွန်းမြို့နယ်"),
+            ("Kachin State", "ကချင်ပြည်နယ်"),
+            ("Southeast Asia", "အရှေ့တောင်အာရှ"),
+            ("South East Asia", "အရှေ့တောင်အာရှ"),
+            ("first ascent", "ပထမဆုံးတက်ရောက်မှု"),
+            ("Hkakabo Razi", "ခါကာဘိုရာဇီ"),
+            ("Hkakbo Razi", "ခါကာဘိုရာဇီ"),
+            ("Khakaborazi", "ခါကာဘိုရာဇီ"),
+            ("Gamlang Razi", "ဂမ်လန်ရာဇီ"),
+            ("Dindaw Razi", "ဒင်းဒေါရာဇီ"),
+            ("Nat Ma Taung", "နတ်မတောင်"),
+            ("Mount Victoria", "နတ်မတောင်"),
+            ("Saramati", "စာရာမေတိ"),
+            ("Zwegabin", "ဇွဲကပင်"),
+            ("Himalayas", "ဟိမဝန္တာတောင်တန်း"),
+            ("Himalaya", "ဟိမဝန္တာ"),
+            ("Nogmung", "နောင်မွန်း"),
+            ("Naungmun", "နောင်မွန်း"),
+            ("Putao", "ပူတာအို")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Pyu ancient cities labels (round 51, Burmese
     # Wikipedia + UNESCO/English sources CC BY-SA):
     # spoken Burmese, voice only. Before Mrauk U block

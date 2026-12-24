@@ -514,3 +514,17 @@
   Heritage site, city of Vishnu, Irrawaddy basin, dry
   zone) and spellings (သရေခေတ္တရာ မြို့ဟောင်း, ဟလင်း,
   သရေခေတ္တရားမြို့) drove round-51 fixes.
+
+- Hkakabo Razi sentences/hard words (added 2026-12-24,
+  round 52) adapted from Burmese Wikipedia
+  "မြန်မာနိုင်ငံရှိ တောင်များစာရင်း" (CC BY-SA) and
+  English Wikipedia "Hkakabo Razi" (CC BY-SA):
+  ခါကာဘိုရာဇီ, ဂမ်လန်ရာဇီ, ဒင်းဒေါရာဇီ,
+  စာရာမေတိ, ကချင်ပြည်နယ်, ပူတာအို, နောင်မွန်း,
+  ဟိမဝန္တာ. English labels (Hkakabo Razi,
+  Khakaborazi National Park, Gamlang Razi, Takashi
+  Ozaki, Nyima Gyaltsen, Frank Kingdon-Ward, Kachin
+  State, Putao, Nogmung, Himalayas, Southeast Asia,
+  Myanmar's highest mountain, first ascent) and
+  spellings (ခါကာဘိုရာဇီ တောင်, ခါခါဘိုရာဇီ,
+  ကချင် ပြည်နယ်) drove round-52 fixes.
