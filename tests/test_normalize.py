@@ -2537,6 +2537,82 @@ def test_hpa_an_labels_and_variants():
     assert normalize("Pyin U Lwin").voice == "ပြင်ဦးလွင်"
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
+
+def test_mawlamyine_labels_and_variants():
+    # Round 57: Mawlamyine / မော်လမြိုင် labels and
+    # split compounds (Burmese + English Wikipedia,
+    # CC BY-SA). Voice only; screen unchanged.
+    cases = {
+        "Mawlamyaing": "မော်လမြိုင်",
+        "Moulmein": "မော်လမြိုင်",
+        "old Moulmein pagoda": "မော်လမြိုင်ဘုရားဟောင်း",
+        "Mawlamyine District": "မော်လမြိုင်ခရိုင်",
+        "Mawlamyine Township": "မော်လမြိုင်မြို့နယ်",
+        "Mawlamyine University": "မော်လမြိုင်တက္ကသိုလ်",
+        "fourth-largest city": "စတုတ္ထအကြီးဆုံးမြို့",
+        "fourth largest city": "စတုတ္ထအကြီးဆုံးမြို့",
+        "Myanmar's fourth-largest city":
+            "မြန်မာနိုင်ငံရဲ့ စတုတ္ထအကြီးဆုံးမြို့",
+        "first capital of British Burma":
+            "ဗြိတိသျှမြန်မာနိုင်ငံရဲ့ ပထမဆုံးမြို့တော်",
+        "British Burma": "ဗြိတိသျှမြန်မာနိုင်ငံ",
+        "Thanlwin Bridge": "သံလွင်တံတား",
+        "Bogyoke Aung San Bridge":
+            "ဗိုလ်ချုပ်အောင်ဆန်းတံတား",
+        "Bilu Kyun": "ဘီလူးကျွန်း",
+        "Bilu Island": "ဘီလူးကျွန်း",
+        "Shampoo Island": "ခေါင်းဆေးကျွန်း",
+        "Gaungse Kyun": "ခေါင်းဆေးကျွန်း",
+        "Kyaikthanlan Pagoda": "ကျိုက်သလ္လံစေတီ",
+        "Kyaik Than Lan": "ကျိုက်သလ္လံ",
+        "Uzina Pagoda": "ဦးဇိနဘုရား",
+        "U-zina Pagoda": "ဦးဇိနဘုရား",
+        "Mahar Myat Muni Pagoda": "မဟာမြတ်မုနိဘုရား",
+        "Pa-Auk Forest Monastery": "ဖားအောက်တောရ",
+        "Win Sein Tawya": "ဝင်းစိန်တောရ",
+        "Mottama": "မုတ္တမ",
+        "Gulf of Martaban": "မုတ္တမပင်လယ်ကွေ့",
+        "Hanthawaddy kingdom": "ဟံသာဝတီနိုင်ငံ",
+        "Wareru": "ဝါရီရူ",
+        "Rudyard Kipling": "ရပ်ဒယတ် ကစ်ပလင်",
+        "George Orwell": "ဂျော့ချ် အော်ဝဲလ်",
+        "Cathedral of the Holy Family":
+            "မိသားစုသန့်ရှင်းရာ ကက်သီဒရယ် ဘုရားရှိခိုးကျောင်း",
+        "Mon State Cultural Museum":
+            "မွန်ပြည်နယ်ယဉ်ကျေးမှုပြတိုက်",
+        "road and rail bridge":
+            "ကားလမ်းနဲ့ မီးရထားလမ်း တံတား",
+        "longest road and rail bridge in Myanmar":
+            "မြန်မာနိုင်ငံရဲ့ အရှည်ဆုံး ကားလမ်းနဲ့ မီးရထားလမ်း တံတား",
+        "hair relic": "ဆံတော်",
+        "tooth relic": "စွယ်တော်",
+        "southeast of Yangon": "ရန်ကုန်ရဲ့ အရှေ့တောင်ဘက်",
+        "မော်လမြိုင် မြို့": "မော်လမြိုင်မြို့",
+        "မော်လမြိုင် ခရိုင်": "မော်လမြိုင်ခရိုင်",
+        "မွန် ပြည်နယ်": "မွန်ပြည်နယ်",
+        "ကျိုက်သလ္လံ စေတီ": "ကျိုက်သလ္လံစေတီ",
+        "သံလွင် တံတား": "သံလွင်တံတား",
+        "ဘီလူး ကျွန်း": "ဘီလူးကျွန်း",
+        "ခေါင်းဆေး ကျွန်း": "ခေါင်းဆေးကျွန်း",
+        "ဦးဇိန ဘုရား": "ဦးဇိနဘုရား",
+        "ဖားအောက် တောရ": "ဖားအောက်တောရ",
+        "မုတ္တမ မြို့": "မုတ္တမမြို့",
+        "မော်လမြိုင်မြိုး": "မော်လမြိုင်မြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: correct forms and earlier rounds intact.
+    assert normalize("မော်လမြိုင်မြို့").voice == "မော်လမြိုင်မြို့"
+    assert normalize("ကျိုက်သလ္လံစေတီတော်").voice == \
+        "ကျိုက်သလ္လံစေတီတော်"
+    assert normalize("ဘားအံမြို့").voice == "ဘားအံမြို့"
+    assert normalize("ဆဒ္ဒန်ဂူ").voice == "ဆဒ္ဒန်ဂူ"
+    assert normalize("မီးရှော်တိုင်ပွဲ").voice == "မီးရှော်တိုင်ပွဲ"
+    assert normalize("Pyin U Lwin").voice == "ပြင်ဦးလွင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

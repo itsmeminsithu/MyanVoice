@@ -294,3 +294,7 @@
 {"text": "ဆဒ္ဒန်ဂူထဲမှာ လျောင်းတော်မူရုပ်ပွားတော် ရှိပါတယ်။", "must_say": "ဆဒ္ဒန်ဂူ", "must_not_say": ["ဆဒ္ဒန် ဂူ", "စဒ္ဒန်ဂူ", "Saddan Cave"], "note": "Saddan Cave; stacked ဒ္ဒ"}
 {"text": "ကော့ဂွန်းဂူဟာ ထုံးကျောက်ဂူ ဖြစ်ပါတယ်။", "must_say": "ကော့ဂွန်းဂူ", "must_not_say": ["ကော့ဂွန် ဂူ", "Kawgun Cave"], "note": "Kawgun Cave"}
 {"text": "ဇွဲကပင်တောင်ထိပ်ကနေ ဘားအံမြို့ကို မြင်ရပါတယ်။", "must_say": "ဇွဲကပင်တောင်", "must_not_say": ["Mount Zwegabin"], "note": "Mount Zwegabin"}
+{"text": "မော်လမြိုင်မြို့ဟာ မွန်ပြည်နယ်ရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "မော်လမြိုင်မြို့", "must_not_say": ["မော်လမြိုင် မြို့", "Moulmein"], "note": "Mawlamyine, Mon State capital"}
+{"text": "ကျိုက်သလ္လံစေတီတော်ဟာ တောင်ကုန်းပေါ်မှာ တည်ရှိပါတယ်။", "must_say": "ကျိုက်သလ္လံစေတီတော်", "must_not_say": ["ကျိုက်သလ္လံ စေတီတော်", "Kyaikthanlan Pagoda"], "note": "Kyaikthanlan Pagoda; stacked လ္လ"}
+{"text": "သံလွင်တံတားကို ဖြတ်ပြီး မော်လမြိုင်မြို့ကို သွားနိုင်ပါတယ်။", "must_say": "သံလွင်တံတား", "must_not_say": ["သံလွင် တံတား", "Thanlwin Bridge"], "note": "Thanlwin Bridge"}
+{"text": "ဘီလူးကျွန်းနဲ့ ခေါင်းဆေးကျွန်းဟာ သံလွင်မြစ်ထဲမှာ ရှိပါတယ်။", "must_say": "ခေါင်းဆေးကျွန်း", "must_not_say": ["ခေါင်းဆေး ကျွန်း", "Shampoo Island"], "note": "Bilu Kyun and Shampoo Island"}

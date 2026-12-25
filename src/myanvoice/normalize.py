@@ -892,6 +892,25 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ကော့ကသောင် ဂူ": "ကော့ကသောင်ဂူ",
     "လင်းနို့ ဂူ": "လင်းနို့ဂူ",
     "တောင်ဝိုင်း တောင်": "တောင်ဝိုင်းတောင်",
+    # Mawlamyine (round 57): split compounds, spare visarga.
+    "မော်လမြိုင်မြိုး": "မော်လမြိုင်မြို့",
+    "မော်လမြိုင် မြို့နယ်": "မော်လမြိုင်မြို့နယ်",
+    "မော်လမြိုင် ခရိုင်": "မော်လမြိုင်ခရိုင်",
+    "မော်လမြိုင် မြို့": "မော်လမြိုင်မြို့",
+    "မွန် ပြည်နယ်": "မွန်ပြည်နယ်",
+    "မွန် ယဉ်ကျေးမှု ပြတိုက်": "မွန်ယဉ်ကျေးမှုပြတိုက်",
+    "ကျိုက်သလ္လံ စေတီတော်": "ကျိုက်သလ္လံစေတီတော်",
+    "ကျိုက်သလ္လံ စေတီ": "ကျိုက်သလ္လံစေတီ",
+    "သံလွင် တံတား": "သံလွင်တံတား",
+    "ဗိုလ်ချုပ်အောင်ဆန်း တံတား": "ဗိုလ်ချုပ်အောင်ဆန်းတံတား",
+    "ဘီလူး ကျွန်း": "ဘီလူးကျွန်း",
+    "ခေါင်းဆေး ကျွန်း": "ခေါင်းဆေးကျွန်း",
+    "ဦးဇိန ဘုရား": "ဦးဇိနဘုရား",
+    "မဟာမြတ်မုနိ ဘုရား": "မဟာမြတ်မုနိဘုရား",
+    "ဖားအောက် တောရ": "ဖားအောက်တောရ",
+    "ဝင်းစိန် တောရ": "ဝင်းစိန်တောရ",
+    "မုတ္တမ မြို့": "မုတ္တမမြို့",
+    "မုတ္တမ ပင်လယ်ကွေ့": "မုတ္တမပင်လယ်ကွေ့",
 }
 
 
@@ -1150,6 +1169,75 @@ def _voice_text(text: str) -> str:
             ("chinthe", "ခြင်္သေ့"),
             ("Sagaing", "စစ်ကိုင်း"),
             ("Mingun", "မင်းကွန်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Mawlamyine labels (round 57, Burmese Wikipedia
+    # "ကျိုက်သလ္လံစေတီ" / "ဗိုလ်ချုပ်အောင်ဆန်းတံတား"
+    # + English Wikipedia "Mawlamyine" /
+    # "Kyaikthanlan Pagoda", CC BY-SA): spoken
+    # Burmese, voice only. Placed before the Hpa-An
+    # block so long phrases (Myanmar's fourth-largest
+    # city, longest road and rail bridge) win over
+    # bare largest city / Thanlwin rules.
+    for loan, word in [
+            ("longest road and rail bridge in Myanmar",
+             "မြန်မာနိုင်ငံရဲ့ အရှည်ဆုံး ကားလမ်းနဲ့ မီးရထားလမ်း တံတား"),
+            ("road and rail bridge",
+             "ကားလမ်းနဲ့ မီးရထားလမ်း တံတား"),
+            ("Myanmar's fourth-largest city",
+             "မြန်မာနိုင်ငံရဲ့ စတုတ္ထအကြီးဆုံးမြို့"),
+            ("Myanmar's fourth largest city",
+             "မြန်မာနိုင်ငံရဲ့ စတုတ္ထအကြီးဆုံးမြို့"),
+            ("fourth-largest city", "စတုတ္ထအကြီးဆုံးမြို့"),
+            ("fourth largest city", "စတုတ္ထအကြီးဆုံးမြို့"),
+            ("first capital of British Burma",
+             "ဗြိတိသျှမြန်မာနိုင်ငံရဲ့ ပထမဆုံးမြို့တော်"),
+            ("British Burma", "ဗြိတိသျှမြန်မာနိုင်ငံ"),
+            ("old Moulmein pagoda", "မော်လမြိုင်ဘုရားဟောင်း"),
+            ("Moulmein pagoda", "မော်လမြိုင်ဘုရား"),
+            ("Cathedral of the Holy Family",
+             "မိသားစုသန့်ရှင်းရာ ကက်သီဒရယ် ဘုရားရှိခိုးကျောင်း"),
+            ("Mon State Cultural Museum",
+             "မွန်ပြည်နယ်ယဉ်ကျေးမှုပြတိုက်"),
+            ("Mawlamyine University", "မော်လမြိုင်တက္ကသိုလ်"),
+            ("Mawlamyine District", "မော်လမြိုင်ခရိုင်"),
+            ("Mawlamyine Township", "မော်လမြိုင်မြို့နယ်"),
+            ("Kyaikthanlan Pagoda", "ကျိုက်သလ္လံစေတီ"),
+            ("Kyaik Thanlan Pagoda", "ကျိုက်သလ္လံစေတီ"),
+            ("Kyaik Than Lan Pagoda", "ကျိုက်သလ္လံစေတီ"),
+            ("Kyaik Tan Lan Pagoda", "ကျိုက်သလ္လံစေတီ"),
+            ("Uzina Pagoda", "ဦးဇိနဘုရား"),
+            ("U-zina Pagoda", "ဦးဇိနဘုရား"),
+            ("U Zina Pagoda", "ဦးဇိနဘုရား"),
+            ("Mahar Myat Muni Pagoda", "မဟာမြတ်မုနိဘုရား"),
+            ("Maha Myat Muni Pagoda", "မဟာမြတ်မုနိဘုရား"),
+            ("Mahamuni Pagoda", "မဟာမုနိဘုရား"),
+            ("Pa-Auk Forest Monastery", "ဖားအောက်တောရ"),
+            ("Pa Auk Forest Monastery", "ဖားအောက်တောရ"),
+            ("Win Sein Tawya", "ဝင်းစိန်တောရ"),
+            ("Thanlwin Bridge", "သံလွင်တံတား"),
+            ("Bogyoke Aung San Bridge",
+             "ဗိုလ်ချုပ်အောင်ဆန်းတံတား"),
+            ("Gulf of Martaban", "မုတ္တမပင်လယ်ကွေ့"),
+            ("Hanthawaddy kingdom", "ဟံသာဝတီနိုင်ငံ"),
+            ("Rudyard Kipling", "ရပ်ဒယတ် ကစ်ပလင်"),
+            ("George Orwell", "ဂျော့ချ် အော်ဝဲလ်"),
+            ("southeast of Yangon", "ရန်ကုန်ရဲ့ အရှေ့တောင်ဘက်"),
+            ("hair relic", "ဆံတော်"),
+            ("tooth relic", "စွယ်တော်"),
+            ("Bilu Kyun", "ဘီလူးကျွန်း"),
+            ("Bilu Island", "ဘီလူးကျွန်း"),
+            ("Shampoo Island", "ခေါင်းဆေးကျွန်း"),
+            ("Gaungse Kyun", "ခေါင်းဆေးကျွန်း"),
+            ("Kyaikthanlan", "ကျိုက်သလ္လံ"),
+            ("Kyaik Thanlan", "ကျိုက်သလ္လံ"),
+            ("Kyaik Than Lan", "ကျိုက်သလ္လံ"),
+            ("Mawlamyaing", "မော်လမြိုင်"),
+            ("Moulmein", "မော်လမြိုင်"),
+            ("Mottama", "မုတ္တမ"),
+            ("Martaban", "မုတ္တမ"),
+            ("Wareru", "ဝါရီရူ"),
+            ("Kipling", "ကစ်ပလင်"),
+            ("Orwell", "အော်ဝဲလ်")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Hpa-An labels (round 56, Burmese Wikipedia
     # "ဆဒ္ဒန်ဂူ" / "ကော့ဂွန်းဂူ" + English Wikipedia

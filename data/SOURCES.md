@@ -587,3 +587,21 @@
   tropical monsoon climate, census) and
   spellings (ဘားအံ မြို့, စဒ္ဒန်ဂူ, လုဗ္ဗနိ
   ဥယျာဉ်) drove round-56 fixes.
+
+- Mawlamyine sentences/hard words (added 2026-12-26,
+  round 57) adapted from Burmese Wikipedia
+  "ကျိုက်သလ္လံစေတီ" and
+  "ဗိုလ်ချုပ်အောင်ဆန်းတံတား (ဘီလူးကျွန်း)"
+  (CC BY-SA) and English Wikipedia "Mawlamyine"
+  and "Kyaikthanlan Pagoda" (CC BY-SA):
+  မော်လမြိုင်မြို့, မွန်ပြည်နယ်, ကျိုက်သလ္လံစေတီ,
+  သံလွင်တံတား, ဘီလူးကျွန်း, ခေါင်းဆေးကျွန်း,
+  ဦးဇိနဘုရား, ဖားအောက်တောရ, မုတ္တမပင်လယ်ကွေ့.
+  English labels (Mawlamyaing, Moulmein,
+  old Moulmein pagoda, fourth-largest city,
+  first capital of British Burma, Thanlwin Bridge,
+  Bilu Kyun, Shampoo Island, Kyaikthanlan Pagoda,
+  Uzina Pagoda, Pa-Auk Forest Monastery,
+  Gulf of Martaban, hair/tooth relic) and spellings
+  (မော်လမြိုင် မြို့, ကျိုက်သလ္လံ စေတီ,
+  သံလွင် တံတား) drove round-57 fixes.
