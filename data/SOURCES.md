@@ -528,3 +528,33 @@
   Myanmar's highest mountain, first ascent) and
   spellings (ခါကာဘိုရာဇီ တောင်, ခါခါဘိုရာဇီ,
   ကချင် ပြည်နယ်) drove round-52 fixes.
+
+- Mingun sentences/hard words (added 2026-12-25,
+  round 53) adapted from Burmese Wikipedia
+  "မင်းကွန်းမြို့" (CC BY-SA) and English Wikipedia
+  "Mingun" (CC BY-SA): မင်းကွန်းပုထိုးတော်ကြီး,
+  မင်းကွန်းခေါင်းလောင်းတော်ကြီး, မြသိန်းတန်စေတီ,
+  ဆင်ဖြူမယ်, ဘိုးတော်ဘုရား, ဘကြီးတော်ဘုရား,
+  စစ်ကိုင်းတိုင်းဒေသကြီး, မြင့်မိုရ်တောင်,
+  မင်းဖြူမှန်မှန်ပြော. English labels (Mingun
+  Pahtodawgyi, Mingun Bell, Hsinbyume Pagoda,
+  King Bodawpaya, Sagaing Region, Ayeyarwady
+  River, Mount Meru, Myanmar's largest ringing
+  bell, unfinished stupa, Min Hpyu Hman Hman
+  Pyaw) and spellings (မင်းကွန်း ပုထိုးတော်ကြီး,
+  မင်းကွန် မြို့, မြသိန်းတန်း စေတီ) drove
+  round-53 fixes.
+
+- Pyin Oo Lwin sentences/hard words (added 2026-12-25,
+  round 54) adapted from Burmese Wikipedia
+  "ပြင်ဦးလွင်မြို့" (CC BY-SA) and English Wikipedia
+  "Pyin Oo Lwin" (CC BY-SA): ပြင်ဦးလွင်, မေမြို့,
+  ပန်းမြို့တော်, အမျိုးသားကန်တော်ကြီးဥယျာဉ်,
+  ဂုတ်ထိပ်တံတား, ပွဲကောက်ရေတံခွန်,
+  ပိတ်ချင်းမြောင်ဂူ, မြင်းလှည်း. English labels
+  (Pyin U Lwin, Maymyo, City of Flowers, National
+  Kandawgyi Botanical Gardens, Gokteik Viaduct,
+  Mandalay-Lashio Railway, hill station, summer
+  capital, horse-drawn carriage, strawberry) and
+  spellings (ပြင်ဦး လွင်, မေ မြို့, ဂုတ် ထိပ် တံတား)
+  drove round-54 fixes.

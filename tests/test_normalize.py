@@ -2289,6 +2289,104 @@ def test_hkakabo_razi_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+
+def test_mingun_labels_and_variants():
+    cases = {
+        "Mingun Pahtodawgyi": "မင်းကွန်းပုထိုးတော်ကြီး",
+        "Mingun Bell": "မင်းကွန်းခေါင်းလောင်းတော်ကြီး",
+        "Hsinbyume Pagoda": "မြသိန်းတန်စေတီ",
+        "Myatheindan Pagoda": "မြသိန်းတန်စေတီ",
+        "King Bodawpaya": "ဘိုးတော်ဘုရား",
+        "Princess Hsinbyume": "ဆင်ဖြူမယ်မင်းသမီး",
+        "Sagaing Region": "စစ်ကိုင်းတိုင်းဒေသကြီး",
+        "Sagaing Township": "စစ်ကိုင်းမြို့နယ်",
+        "Ayeyarwady River": "ဧရာဝတီမြစ်",
+        "Irrawaddy River": "ဧရာဝတီမြစ်",
+        "Mount Meru": "မြင့်မိုရ်တောင်",
+        "Myanmar's largest ringing bell":
+            "မြန်မာနိုင်ငံ၏ အကြီးဆုံး တီးခတ်နိုင်သော ခေါင်းလောင်း",
+        "largest ringing bell in the world":
+            "ကမ္ဘာ့အကြီးဆုံး တီးခတ်နိုင်သော ခေါင်းလောင်း",
+        "unfinished stupa": "အပြီးမသတ်သော စေတီ",
+        "Min Hpyu Hman Hman Pyaw": "မင်းဖြူမှန်မှန်ပြော",
+        "Settawya Pagoda": "စက်တော်ရာဘုရား",
+        "Pondaw Pagoda": "ပုံတော်ရာဘုရား",
+        "Mingun Sayadaw": "မင်းကွန်းဆရာတော်",
+        "west bank of the Ayeyarwady River":
+            "ဧရာဝတီမြစ် အနောက်ဘက်ကမ်း",
+        "Mingun": "မင်းကွန်း",
+        "မင်းကွန်း ပုထိုးတော်ကြီး": "မင်းကွန်းပုထိုးတော်ကြီး",
+        "မင်းကွန် မြို့": "မင်းကွန်းမြို့",
+        "မြသိန်းတန်း စေတီ": "မြသိန်းတန်စေတီ",
+        "စစ်ကိုင်း တိုင်းဒေသကြီး": "စစ်ကိုင်းတိုင်းဒေသကြီး",
+        "ဘိုးတော် ဘုရား": "ဘိုးတော်ဘုရား",
+        "မင်းဖြူ မှန်မှန် ပြော": "မင်းဖြူမှန်မှန်ပြော",
+    }
+    for written, spoken in cases.items():
+        result = normalize(written)
+        assert result.voice == spoken, (written, result.voice)
+        assert result.screen == written
+    assert normalize("မင်းကွန်းပုထိုးတော်ကြီး").voice == \
+        "မင်းကွန်းပုထိုးတော်ကြီး"
+    assert normalize("Hkakabo Razi").voice == "ခါကာဘိုရာဇီ"
+    assert normalize("Pyu Ancient Cities").voice == \
+        "ပျူမြို့ဟောင်းများ"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
+
+def test_pyin_oo_lwin_labels_and_variants():
+    cases = {
+        "National Kandawgyi Botanical Gardens":
+            "အမျိုးသားကန်တော်ကြီးဥယျာဉ်",
+        "Kandawgyi Gardens": "ကန်တော်ကြီးဥယျာဉ်",
+        "Maha Ant Htoo Kan Thar Pagoda":
+            "မဟာအံ့ထူးကံသာဘုရား",
+        "longest railway trestle in the world":
+            "ကမ္ဘာ့အရှည်ဆုံး ရထားတံတား",
+        "highest railway bridge in Myanmar":
+            "မြန်မာနိုင်ငံ၏ အမြင့်ဆုံး ရထားတံတား",
+        "Myanmar's summer capital":
+            "မြန်မာနိုင်ငံ၏ နွေရာသီမြို့တော်",
+        "Mandalay-Lashio Railway": "မန္တလေးလားရှိုး ရထားလမ်း",
+        "Defence Services Academy": "စစ်တက္ကသိုလ်",
+        "Peik Chin Myaung Cave": "ပိတ်ချင်းမြောင်ဂူ",
+        "Pwe Kauk Falls": "ပွဲကောက်ရေတံခွန်",
+        "Gokteik Viaduct": "ဂုတ်ထိပ်တံတား",
+        "Goteik Viaduct": "ဂုတ်ထိပ်တံတား",
+        "City of Flowers": "ပန်းမြို့တော်",
+        "horse-drawn carriage": "မြင်းလှည်း",
+        "botanical garden": "ပန်းဥယျာဉ်",
+        "hill station": "တောင်စခန်းမြို့",
+        "summer capital": "နွေရာသီမြို့တော်",
+        "Pyin U Lwin": "ပြင်ဦးလွင်",
+        "Pan Myodaw": "ပန်းမြို့တော်",
+        "Colonel May": "ဗိုလ်မှူးကြီး မေ",
+        "strawberry": "စတော်ဘယ်ရီသီး",
+        "Maymyo": "မေမြို့",
+        "ပြင်ဦး လွင်": "ပြင်ဦးလွင်",
+        "ပြင်ဦးလွင် မြို့": "ပြင်ဦးလွင်မြို့",
+        "မေ မြို့": "မေမြို့",
+        "ပန်း မြို့တော်": "ပန်းမြို့တော်",
+        "အမျိုးသား ကန်တော်ကြီး ဥယျာဉ်":
+            "အမျိုးသားကန်တော်ကြီးဥယျာဉ်",
+        "ဂုတ် ထိပ် တံတား": "ဂုတ်ထိပ်တံတား",
+        "ပွဲ ကောက် ရေတံခွန်": "ပွဲကောက်ရေတံခွန်",
+        "ပိတ်ချင်း မြောင် ဂူ": "ပိတ်ချင်းမြောင်ဂူ",
+        "မန္တလေး တိုင်းဒေသကြီး": "မန္တလေးတိုင်းဒေသကြီး",
+        "ရှမ်း ကုန်းပြင်မြင့်": "ရှမ်းကုန်းပြင်မြင့်",
+        "မြင်း လှည်း": "မြင်းလှည်း",
+    }
+    for written, spoken in cases.items():
+        result = normalize(written)
+        assert result.voice == spoken, (written, result.voice)
+        assert result.screen == written
+    assert normalize("ပြင်ဦးလွင်မြို့").voice == "ပြင်ဦးလွင်မြို့"
+    assert normalize("Mingun Bell").voice == \
+        "မင်းကွန်းခေါင်းလောင်းတော်ကြီး"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

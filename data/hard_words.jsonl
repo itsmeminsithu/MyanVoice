@@ -278,3 +278,11 @@
 {"text": "ဂမ်လန်ရာဇီတောင်ဟာ အနီးမှာ ရှိပါတယ်။", "must_say": "ဂမ်လန်ရာဇီ", "must_not_say": ["ဂမ်လန် ရာဇီ", "Gamlang Razi"], "note": "Gamlang Razi rival peak"}
 {"text": "ဟိမဝန္တာတောင်တန်းဟာ ရှည်လျားပါတယ်။", "must_say": "ဟိမဝန္တာ", "must_not_say": ["ဟိမဝန္တာ တောင်တန်း", "Himalayas"], "note": "Himalayas, stacked န္တ"}
 {"text": "ပူတာအိုမြို့ဟာ မြောက်ပိုင်းမှာ ရှိပါတယ်။", "must_say": "ပူတာအို", "must_not_say": ["ပူတာအို မြို့", "Putao"], "note": "Putao, Kachin State"}
+{"text": "မင်းကွန်းပုထိုးတော်ကြီးဟာ အပြီးမသတ်ဘဲ ကျန်ရစ်ခဲ့ပါတယ်။", "must_say": "မင်းကွန်းပုထိုးတော်ကြီး", "must_not_say": ["မင်းကွန်း ပုထိုးတော်ကြီး", "Mingun Pahtodawgyi"], "note": "Mingun Pahtodawgyi, unfinished stupa"}
+{"text": "မင်းကွန်းခေါင်းလောင်းတော်ကြီးဟာ အလွန်ကြီးမားပါတယ်။", "must_say": "မင်းကွန်းခေါင်းလောင်းတော်ကြီး", "must_not_say": ["မင်းကွန်း ခေါင်းလောင်းတော်ကြီး", "Mingun Bell"], "note": "Mingun Bell, 55,555 viss"}
+{"text": "မြသိန်းတန်စေတီဟာ အဖြူရောင် ဖြစ်ပါတယ်။", "must_say": "မြသိန်းတန်စေတီ", "must_not_say": ["မြသိန်းတန် စေတီ", "Hsinbyume Pagoda"], "note": "Hsinbyume / Myatheindan Pagoda"}
+{"text": "မင်းဖြူမှန်မှန်ပြောလို့ မှတ်သားကြပါတယ်။", "must_say": "မင်းဖြူမှန်မှန်ပြော", "must_not_say": ["မင်းဖြူ မှန်မှန် ပြော", "Min Hpyu Hman Hman Pyaw"], "note": "mnemonic for 55,555 viss"}
+{"text": "ပြင်ဦးလွင်မြို့ဟာ အေးမြပါတယ်။", "must_say": "ပြင်ဦးလွင်", "must_not_say": ["ပြင်ဦး လွင်", "Pyin U Lwin"], "note": "Pyin Oo Lwin / Maymyo"}
+{"text": "အမျိုးသားကန်တော်ကြီးဥယျာဉ်မှာ ပန်းတွေ ရှိပါတယ်။", "must_say": "အမျိုးသားကန်တော်ကြီးဥယျာဉ်", "must_not_say": ["အမျိုးသား ကန်တော်ကြီး ဥယျာဉ်", "National Kandawgyi Botanical Gardens"], "note": "National Kandawgyi Botanical Gardens"}
+{"text": "ဂုတ်ထိပ်တံတားပေါ်မှာ ရထား ဖြတ်သန်းပါတယ်။", "must_say": "ဂုတ်ထိပ်တံတား", "must_not_say": ["ဂုတ် ထိပ် တံတား", "Gokteik Viaduct"], "note": "Gokteik Viaduct, Mandalay-Lashio line"}
+{"text": "ပိတ်ချင်းမြောင်ဂူဟာ ပြင်ဦးလွင်အနီးမှာ ရှိပါတယ်။", "must_say": "ပိတ်ချင်းမြောင်ဂူ", "must_not_say": ["ပိတ်ချင်း မြောင် ဂူ", "Peik Chin Myaung Cave"], "note": "Peik Chin Myaung Cave"}
