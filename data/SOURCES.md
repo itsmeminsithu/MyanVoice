@@ -558,3 +558,16 @@
   capital, horse-drawn carriage, strawberry) and
   spellings (ပြင်ဦး လွင်, မေ မြို့, ဂုတ် ထိပ် တံတား)
   drove round-54 fixes.
+
+- Kalaw sentences/hard words (added 2026-12-25,
+  round 55) adapted from Burmese Wikipedia
+  "ကလောမြို့" (CC BY-SA) and English Wikipedia
+  "Kalaw" (CC BY-SA): ကလော, ရွှေဥမင်ဂူဘုရား,
+  ကလောနှီးဘုရား, မြင်းမထိဂူ, သိမ်တောင်,
+  ဟဲဟိုးလေဆိပ်, မီးရှော်တိုင်ပွဲ. English labels
+  (Kalaw District/Township, Christ the King Church,
+  Shwe Oo Min Cave, Hnee Paya, Thazi-Shwenyaung
+  railway, colonial hill station, district capital,
+  hiking and trekking, 28-day tourist visa) and
+  spellings (ကလော မြို့, ရွှေ ဥမင် ဂူဘုရား,
+  မီး ရှော်တိုင် ပွဲ) drove round-55 fixes.

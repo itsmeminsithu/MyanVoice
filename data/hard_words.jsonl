@@ -286,3 +286,7 @@
 {"text": "အမျိုးသားကန်တော်ကြီးဥယျာဉ်မှာ ပန်းတွေ ရှိပါတယ်။", "must_say": "အမျိုးသားကန်တော်ကြီးဥယျာဉ်", "must_not_say": ["အမျိုးသား ကန်တော်ကြီး ဥယျာဉ်", "National Kandawgyi Botanical Gardens"], "note": "National Kandawgyi Botanical Gardens"}
 {"text": "ဂုတ်ထိပ်တံတားပေါ်မှာ ရထား ဖြတ်သန်းပါတယ်။", "must_say": "ဂုတ်ထိပ်တံတား", "must_not_say": ["ဂုတ် ထိပ် တံတား", "Gokteik Viaduct"], "note": "Gokteik Viaduct, Mandalay-Lashio line"}
 {"text": "ပိတ်ချင်းမြောင်ဂူဟာ ပြင်ဦးလွင်အနီးမှာ ရှိပါတယ်။", "must_say": "ပိတ်ချင်းမြောင်ဂူ", "must_not_say": ["ပိတ်ချင်း မြောင် ဂူ", "Peik Chin Myaung Cave"], "note": "Peik Chin Myaung Cave"}
+{"text": "ကလောမြို့ဟာ အေးမြပါတယ်။", "must_say": "ကလောမြို့", "must_not_say": ["ကလော မြို့", "Kalaw"], "note": "Kalaw, Shan State hill town"}
+{"text": "ရွှေဥမင်ဂူဘုရားထဲမှာ ဆင်းတုတော်တွေ ရှိပါတယ်။", "must_say": "ရွှေဥမင်ဂူဘုရား", "must_not_say": ["ရွှေ ဥမင် ဂူဘုရား", "Shwe Oo Min Cave"], "note": "Shwe Oo Min Cave"}
+{"text": "ကလောနှီးဘုရားဟာ ထင်ရှားပါတယ်။", "must_say": "ကလောနှီးဘုရား", "must_not_say": ["ကလော နှီးဘုရား", "Hnee Paya"], "note": "Hnee Paya, Bamboo Buddha"}
+{"text": "မီးရှော်တိုင်ပွဲကို တန်ဆောင်မုန်းလမှာ ကျင်းပပါတယ်။", "must_say": "မီးရှော်တိုင်ပွဲ", "must_not_say": ["မြီးရှည်ာ်တိုင်ပွဲ", "မီး ရှော်တိုင် ပွဲ"], "note": "Kalaw fire-pole festival; never meeshay"}

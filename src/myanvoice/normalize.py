@@ -809,6 +809,53 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ရှမ်း ကုန်းပြင်မြင့်": "ရှမ်းကုန်းပြင်မြင့်",
     "မြင်း လှည်း": "မြင်းလှည်း",
     "စတော်ဘယ်ရီ သီး": "စတော်ဘယ်ရီသီး",
+    # Kalaw (round 55): split compounds and spare visarga.
+    "ကလောမြိုး": "ကလောမြို့",
+    "ကလော မြို့နယ်": "ကလောမြို့နယ်",
+    "ကလော ခရိုင်": "ကလောခရိုင်",
+    "ကလော မြို့": "ကလောမြို့",
+    "ရှမ်းပြည်နယ် တောင်ပိုင်း": "ရှမ်းပြည်နယ်တောင်ပိုင်း",
+    "ရှမ်း ပြည်နယ်": "ရှမ်းပြည်နယ်",
+    "တောင်ပေါ် အပန်းဖြေ စခန်းမြို့": "တောင်ပေါ်အပန်းဖြေစခန်းမြို့",
+    "တောင်ပေါ်အပန်းဖြေ စခန်းမြို့": "တောင်ပေါ်အပန်းဖြေစခန်းမြို့",
+    "အပန်းဖြေ စခန်းမြို့": "အပန်းဖြေစခန်းမြို့",
+    "အင်းလေး ကန်": "အင်းလေးကန်",
+    "ကလော ချောင်း": "ကလောချောင်း",
+    "ရွှေဥမင် သဘာဝ လှိုဏ်ဂူဘုရား": "ရွှေဥမင်သဘာဝလှိုဏ်ဂူဘုရား",
+    "ရွှေ ဥမင် ဂူဘုရား": "ရွှေဥမင်ဂူဘုရား",
+    "ရွှေဥမင် ဂူဘုရား": "ရွှေဥမင်ဂူဘုရား",
+    "သဘာဝ လှိုဏ်ဂူ": "သဘာဝလှိုဏ်ဂူ",
+    "ကလော နှီးဘုရား": "ကလောနှီးဘုရား",
+    "မြင်း မထိ ဂူ": "မြင်းမထိဂူ",
+    "မြင်းမထိ ဂူ": "မြင်းမထိဂူ",
+    "သိမ် တောင် ဘုန်းကြီးကျောင်း": "သိမ်တောင်ဘုန်းကြီးကျောင်း",
+    "သိမ်တောင် ဘုန်းကြီးကျောင်း": "သိမ်တောင်ဘုန်းကြီးကျောင်း",
+    "ကလော မဟာစည် သာသနာ့ရိပ်သာ": "ကလောမဟာစည်သာသနာ့ရိပ်သာ",
+    "မဟာစည် သာသနာ့ရိပ်သာ": "မဟာစည်သာသနာ့ရိပ်သာ",
+    "ဟဲ ဟိုး": "ဟဲဟိုး",
+    "သာစည် ရွှေညောင် မီးရထားလမ်း": "သာစည်ရွှေညောင် မီးရထားလမ်း",
+    "သာစည် ရွှေညောင်": "သာစည်ရွှေညောင်",
+    "ရန်ကုန် မန္တလေး တောင်ကြီး လမ်းမကြီး":
+        "ရန်ကုန်မန္တလေးတောင်ကြီး လမ်းမကြီး",
+    "ပအိုဝ်း ရိုးရာ မီးလုံး လွှတ်ပွဲ": "ပအိုဝ်းရိုးရာ မီးလုံးလွှတ်ပွဲ",
+    "မီးလုံး လွှတ်ပွဲ": "မီးလုံးလွှတ်ပွဲ",
+    "မဟာ ဘုံကထိန် ပွဲတော်": "မဟာဘုံကထိန်ပွဲတော်",
+    "မီး ရှော်တိုင် ပွဲ": "မီးရှော်တိုင်ပွဲ",
+    "မီးရှော်တိုင် ပွဲ": "မီးရှော်တိုင်ပွဲ",
+    "မော မြေဦး ပန်းခြံ": "မောမြေဦးပန်းခြံ",
+    "မောမြေဦး ပန်းခြံ": "မောမြေဦးပန်းခြံ",
+    "အောင် ချမ်းသာ စေတီ": "အောင်ချမ်းသာစေတီ",
+    "ဆုတောင်း ပြည့် စေတီ": "ဆုတောင်းပြည့်စေတီ",
+    "မက်မန်း သီး": "မက်မန်းသီး",
+    "မက်မွန် သီး": "မက်မွန်သီး",
+    "ထောပတ် သီး": "ထောပတ်သီး",
+    "ထင်း ရှူးပင်": "ထင်းရှူးပင်",
+    "ထင်းရှူး ပင်": "ထင်းရှူးပင်",
+    "လှည်း ဈေး": "လှည်းဈေး",
+    "ရှမ်းရိုးမ တောင်တန်း": "ရှမ်းရိုးမတောင်တန်း",
+    "ပင်မ ဝင်ပေါက် တံခါးကြီး": "ပင်မဝင်ပေါက်တံခါးကြီး",
+    "စစ် ဦးစီး တက္ကသိုလ်": "စစ်ဦးစီးတက္ကသိုလ်",
+    "စစ်ဦးစီး တက္ကသိုလ်": "စစ်ဦးစီးတက္ကသိုလ်",
 }
 
 
@@ -863,7 +910,16 @@ def _voice_text(text: str) -> str:
                    r"\2\1", text)
     for variant, standard in sorted(SPELLING_VARIANTS.items(), key=lambda kv: -len(kv[0])):
         if variant != standard:
-            text = text.replace(variant, standard)
+            if variant.endswith("\u103e\u1031"):
+                # \u1019\u102e\u1038\u101b\u103e\u1031 (chat spelling of
+                # \u1019\u103c\u102e\u1038\u101b\u103e\u100a\u103a) must
+                # not eat \u1019\u102e\u1038\u101b\u103e\u1031\u102c\u103a
+                # (round 55, Kalaw fire-pole festival): \u1031 + \u102c
+                # is the \u1031\u102c vowel, a different syllable.
+                text = _sub(re.escape(variant) + r"(?![\u102c\u102b])",
+                            standard, text)
+            else:
+                text = text.replace(variant, standard)
     # Foreign scripts in parentheses (Thingyan article: Thai สงกรานต์,
     # Lao ປີໃໝ່, Khmer, CJK, Hangul, Devanagari) cannot be spoken by a
     # Burmese-only voice; the Burmese transliteration beside them is
@@ -1058,6 +1114,84 @@ def _voice_text(text: str) -> str:
             ("chinthe", "ခြင်္သေ့"),
             ("Sagaing", "စစ်ကိုင်း"),
             ("Mingun", "မင်းကွန်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Kalaw labels (round 55, Burmese Wikipedia
+    # "ကလောမြို့" + English Wikipedia "Kalaw",
+    # CC BY-SA): spoken Burmese, voice only. Placed
+    # before the Pyin Oo Lwin block so long phrases
+    # (colonial hill station, Myanmar's hill town)
+    # win over bare hill station / hill town.
+    for loan, word in [
+            ("Command and General Staff College",
+             "စစ်ဦးစီးတက္ကသိုလ်"),
+            ("Command \u2013 General Staff College",
+             "စစ်ဦးစီးတက္ကသိုလ်"),
+            ("Command \u0026 General Staff College",
+             "စစ်ဦးစီးတက္ကသိုလ်"),
+            ("Command \u1014\u103e\u1004\u1037 General Staff College",
+             "စစ်ဦးစီးတက္ကသိုလ်"),
+            ("Thazi-Shwenyaung railway",
+             "သာစည်ရွှေညောင် မီးရထားလမ်း"),
+            ("Thazi\u2013Shwenyaung railway",
+             "သာစည်ရွှေညောင် မီးရထားလမ်း"),
+            ("Thazi-Shwenyaung line",
+             "သာစည်ရွှေညောင် မီးရထားလမ်း"),
+            ("Christ the King Church",
+             "ခရစ်တော်ဘုရင် ဘုရားရှိခိုးကျောင်း"),
+            ("Shwe Oo Min Cave", "ရွှေဥမင်ဂူဘုရား"),
+            ("Shwe U Min Cave", "ရွှေဥမင်ဂူဘုရား"),
+            ("Shwe Oo Min Pagoda", "ရွှေဥမင်ဂူဘုရား"),
+            ("Shwe U Min Pagoda", "ရွှေဥမင်ဂူဘုရား"),
+            ("Aung Chang Tha Stupa", "အောင်ချမ်းသာစေတီ"),
+            ("Aung Chang Tha Pagoda", "အောင်ချမ်းသာစေတီ"),
+            ("Thein Taung Monastery", "သိမ်တောင်ဘုန်းကြီးကျောင်း"),
+            ("Thein Taung Pagoda", "သိမ်တောင်စေတီ"),
+            ("Thein Taung Temple", "သိမ်တောင်စေတီ"),
+            ("Su Taung Pyae Pagoda", "ဆုတောင်းပြည့်စေတီ"),
+            ("Kalaw Myoma Market", "ကလောမြို့မဈေး"),
+            ("Kalaw railway station", "ကလောဘူတာ"),
+            ("Kalaw station", "ကလောဘူတာ"),
+            ("Kalaw Market", "ကလောဈေး"),
+            ("Kalaw Tower", "ကလောနာရီစင်"),
+            ("Kalaw District", "ကလောခရိုင်"),
+            ("Kalaw Township", "ကလောမြို့နယ်"),
+            ("Ministry of Home Affairs",
+             "ပြည်ထဲရေးဝန်ကြီးဌာန"),
+            ("high-altitude holiday resort",
+             "တောင်ပေါ်အပန်းဖြေစခန်း"),
+            ("colonial hill station",
+             "ကိုလိုနီခေတ် တောင်စခန်းမြို့"),
+            ("Myanmar's hill town",
+             "မြန်မာနိုင်ငံ၏ တောင်ပေါ်မြို့"),
+            ("district capital", "ခရိုင်ရုံးစိုက်ရာမြို့"),
+            ("28-day tourist visa", "နှစ်ဆယ့်ရှစ်ရက် ခရီးသွားဗီဇာ"),
+            ("28 day tourist visa", "နှစ်ဆယ့်ရှစ်ရက် ခရီးသွားဗီဇာ"),
+            ("\u1014\u103e\u1005\u103a\u1006\u101a\u1037\u103a\u101b\u103e\u1005\u103a day tourist visa",
+             "\u1014\u103e\u1005\u103a\u1006\u101a\u1037\u103a\u101b\u103e\u1005\u103a\u101b\u1000\u103a \u1001\u101b\u102e\u1038\u101e\u103d\u102c\u1038\u1017\u102e\u1007\u102c"),
+            ("\u1014\u103e\u1005\u103a\u1006\u101a\u1037\u103a\u101b\u103e\u1005\u103a-day tourist visa",
+             "\u1014\u103e\u1005\u103a\u1006\u101a\u1037\u103a\u101b\u103e\u1005\u103a\u101b\u1000\u103a \u1001\u101b\u102e\u1038\u101e\u103d\u102c\u1038\u1017\u102e\u1007\u102c"),
+            ("hiking and trekking", "တောင်တက်ခရီး"),
+            ("trekking trails", "တောင်တက်လမ်းများ"),
+            ("trekking trail", "တောင်တက်လမ်း"),
+            ("Bamboo Buddha Temple", "နှီးဘုရား"),
+            ("Bamboo Buddha", "နှီးဘုရား"),
+            ("Hnee Paya", "နှီးဘုရား"),
+            ("Myoma Market", "မြို့မဈေး"),
+            ("Jan-Philipp Sendker", "ယန်ဖိလစ် ဇင့်ကာ"),
+            ("Das Herzenh\u00f6ren", "ဒတ်စ် ဟာဇင်ဟိုရင်"),
+            ("Hsam\u00f6nghkam chiefdom",
+             "ဟဆမိုင်းခမ်း စော်ဘွားနယ်"),
+            ("Hsamonghkam chiefdom",
+             "ဟဆမိုင်းခမ်း စော်ဘွားနယ်"),
+            ("Smith Dun", "စမစ်ဒွန်း"),
+            ("Shwenyaung", "ရွှေညောင်"),
+            ("Pindaya", "ပင်းတယ"),
+            ("Thazi", "သာစည်"),
+            ("Danaw", "ဓနော"),
+            ("Taung Yo", "တောင်ရိုး"),
+            ("trekking", "တောင်တက်ခရီး"),
+            ("hiking", "ခြေလျင်တောင်တက်ခြင်း"),
+            ("Kalaw", "ကလော")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Pyin Oo Lwin labels (round 54, Burmese Wikipedia
     # "ပြင်ဦးလွင်မြို့" + English Wikipedia "Pyin Oo Lwin",
@@ -2713,7 +2847,7 @@ def _voice_text(text: str) -> str:
             ("Heho", "ဟဲဟိုး"),
             ("Indein", "အင်းတိန်"),
             ("Intha", "အင်းသား"),
-            ("Pa-O", "ပအိုဝ်"),
+            ("Pa-O", "ပအိုဝ်း"),
             ("Danu", "ဓနု"),
             ("Taungyo", "တောင်ရိုး"),
             ("Inle", "အင်းလေး"),

@@ -814,7 +814,7 @@ def test_inle_labels_and_variants():
     assert normalize("stilt houses, long-tail boat").voice == \
         "ရေပေါ်အိမ်များ၊ စက်လှေ"
     assert normalize("Intha, Pa-O, Danu, Taungyo").voice == \
-        "အင်းသား၊ ပအိုဝ်၊ ဓနု၊ တောင်ရိုး"
+        "အင်းသား၊ ပအိုဝ်း၊ ဓနု၊ တောင်ရိုး"
     assert normalize("htamin gyin, hnapyan gyaw, nga hpein").voice == \
         "ထမင်းချဉ်၊ နှစ်ပြန်ကြော်၊ ငါးဖိန်း"
     assert normalize("Man and the Biosphere Reserve").voice == \
@@ -2384,6 +2384,75 @@ def test_pyin_oo_lwin_labels_and_variants():
     assert normalize("ပြင်ဦးလွင်မြို့").voice == "ပြင်ဦးလွင်မြို့"
     assert normalize("Mingun Bell").voice == \
         "မင်းကွန်းခေါင်းလောင်းတော်ကြီး"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
+def test_kalaw_labels_and_variants():
+    cases = {
+        "Kalaw District": "ကလောခရိုင်",
+        "Kalaw Township": "ကလောမြို့နယ်",
+        "Christ the King Church":
+            "ခရစ်တော်ဘုရင် ဘုရားရှိခိုးကျောင်း",
+        "Shwe Oo Min Cave": "ရွှေဥမင်ဂူဘုရား",
+        "Shwe U Min Pagoda": "ရွှေဥမင်ဂူဘုရား",
+        "Aung Chang Tha Stupa": "အောင်ချမ်းသာစေတီ",
+        "Thein Taung Pagoda": "သိမ်တောင်စေတီ",
+        "Su Taung Pyae Pagoda": "ဆုတောင်းပြည့်စေတီ",
+        "Kalaw Myoma Market": "ကလောမြို့မဈေး",
+        "Kalaw Tower": "ကလောနာရီစင်",
+        "Thazi-Shwenyaung railway":
+            "သာစည်ရွှေညောင် မီးရထားလမ်း",
+        "Command & General Staff College":
+            "စစ်ဦးစီးတက္ကသိုလ်",
+        "Ministry of Home Affairs":
+            "ပြည်ထဲရေးဝန်ကြီးဌာန",
+        "high-altitude holiday resort":
+            "တောင်ပေါ်အပန်းဖြေစခန်း",
+        "colonial hill station":
+            "ကိုလိုနီခေတ် တောင်စခန်းမြို့",
+        "Myanmar's hill town":
+            "မြန်မာနိုင်ငံ၏ တောင်ပေါ်မြို့",
+        "district capital": "ခရိုင်ရုံးစိုက်ရာမြို့",
+        "hiking and trekking": "တောင်တက်ခရီး",
+        "trekking trails": "တောင်တက်လမ်းများ",
+        "28-day tourist visa":
+            "နှစ်ဆယ့်ရှစ်ရက် ခရီးသွားဗီဇာ",
+        "Hnee Paya": "နှီးဘုရား",
+        "Smith Dun": "စမစ်ဒွန်း",
+        "Pindaya": "ပင်းတယ",
+        "Danaw": "ဓနော",
+        "Taung Yo": "တောင်ရိုး",
+        "Pa-O": "ပအိုဝ်း",
+        "Kalaw": "ကလော",
+        "ကလော မြို့": "ကလောမြို့",
+        "ကလော ခရိုင်": "ကလောခရိုင်",
+        "ရှမ်း ပြည်နယ်": "ရှမ်းပြည်နယ်",
+        "တောင်ပေါ် အပန်းဖြေ စခန်းမြို့":
+            "တောင်ပေါ်အပန်းဖြေစခန်းမြို့",
+        "အင်းလေး ကန်": "အင်းလေးကန်",
+        "ရွှေ ဥမင် ဂူဘုရား": "ရွှေဥမင်ဂူဘုရား",
+        "ကလော နှီးဘုရား": "ကလောနှီးဘုရား",
+        "မြင်း မထိ ဂူ": "မြင်းမထိဂူ",
+        "သိမ် တောင် ဘုန်းကြီးကျောင်း":
+            "သိမ်တောင်ဘုန်းကြီးကျောင်း",
+        "သာစည် ရွှေညောင် မီးရထားလမ်း":
+            "သာစည်ရွှေညောင် မီးရထားလမ်း",
+        "ပအိုဝ်း ရိုးရာ မီးလုံး လွှတ်ပွဲ":
+            "ပအိုဝ်းရိုးရာ မီးလုံးလွှတ်ပွဲ",
+        "မီး ရှော်တိုင် ပွဲ": "မီးရှော်တိုင်ပွဲ",
+        "ထင်း ရှူးပင်": "ထင်းရှူးပင်",
+        "လှည်း ဈေး": "လှည်းဈေး",
+    }
+    for written, spoken in cases.items():
+        result = normalize(written)
+        assert result.voice == spoken, (written, result.voice)
+        assert result.screen == written
+    # မီးရှော် must never be eaten by the မီးရှေ chat
+    # spelling of မြီးရှည် (round 55).
+    assert normalize("မီးရှော်တိုင်ပွဲ").voice == "မီးရှော်တိုင်ပွဲ"
+    assert normalize("မီးရှေ").voice == "မြီးရှည်"
+    assert normalize("ကလောမြို့").voice == "ကလောမြို့"
+    assert normalize("Pyin U Lwin").voice == "ပြင်ဦးလွင်"
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
