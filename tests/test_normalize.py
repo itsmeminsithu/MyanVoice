@@ -2456,6 +2456,87 @@ def test_kalaw_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+
+def test_hpa_an_labels_and_variants():
+    # Round 56, Hpa-An / ဘားအံ (Burmese Wikipedia
+    # "ဆဒ္ဒန်ဂူ" / "ကော့ဂွန်းဂူ" + English Wikipedia
+    # "Hpa-an", CC BY-SA): voice only, screen kept.
+    cases = {
+        "Pa-an": "ဘားအံ",
+        "Hpa-an District": "ဘားအံခရိုင်",
+        "Hpa-an Township": "ဘားအံမြို့နယ်",
+        "Mount Zwegabin": "ဇွဲကပင်တောင်",
+        "Mount Taung Wine": "တောင်ဝိုင်းတောင်",
+        "Mount Hpan Pu": "ဖားပုတောင်",
+        "Saddan Cave": "ဆဒ္ဒန်ဂူ",
+        "Sadan Cave": "ဆဒ္ဒန်ဂူ",
+        "Kawgun Cave": "ကော့ဂွန်းဂူ",
+        "Kawgon Cave": "ကော့ဂွန်းဂူ",
+        "Kawgoon Cave": "ကော့ဂွန်းဂူ",
+        "Kyauk Ka Lat Pagoda": "ကျောက်ကလပ်စေတီ",
+        "Kyauk Kalap": "ကျောက်ကလပ်",
+        "Shwe Yin Myaw Pagoda": "ရွှေရင်မျှော်စေတီ",
+        "Bayin Nyi Naung Cave": "ဘုရင့်ညီနောင်ဂူ",
+        "Yathae Byan Cave": "ရသေ့ပျံဂူ",
+        "Kaw-ka-thaung Cave": "ကော့ကသောင်ဂူ",
+        "Linno Cave": "လင်းနို့ဂူ",
+        "Kyone Htaw Waterfall": "ကျုံထော်ရေတံခွန်",
+        "Kan Thar Yar Lake": "ကန်သာယာကန်",
+        "Thanlwin River": "သံလွင်မြစ်",
+        "Salween River": "သံလွင်မြစ်",
+        "Kayin State Cultural Museum":
+            "ကရင်ပြည်နယ်ယဉ်ကျေးမှုပြတိုက်",
+        "Zwegabin United FC": "ဇွဲကပင်ယူနိုက်တက်အက်ဖ်စီ",
+        "Myanmar National League": "မြန်မာအမျိုးသားလိဂ်",
+        "Hpapun": "ဖာပွန်",
+        "Myawaddy": "မြဝတီ",
+        "Hlaingbwe": "လှိုင်းဘွဲ့",
+        "Thandaunggyi": "သံတောင်ကြီး",
+        "Kawkareik": "ကော့ကရိတ်",
+        "Sgaw Karen": "စကောကရင်",
+        "Pwo Karen": "ပိုးကရင်",
+        "Lumbini Garden": "လုမ္ဗိနီဥယျာဉ်",
+        "King Mandu": "မဏ္ဍုဖားမင်းကြီး",
+        "limestone caves": "ထုံးကျောက်ဂူများ",
+        "tropical monsoon climate":
+            "အပူပိုင်းမုတ်သုံရာသီဥတု",
+        "dragon king": "နဂါးမင်း",
+        "frog king": "ဖားမင်း",
+        "vomit frog": "ဖားအန်",
+        "capital city": "မြို့တော်",
+        "largest city": "အကြီးဆုံးမြို့",
+        "fifth largest city": "ပဉ္စမအကြီးဆုံးမြို့",
+        "Hpa-An University": "ဘားအံတက္ကသိုလ်",
+        "Hpa-An General Hospital": "ဘားအံပြည်သူ့ဆေးရုံကြီး",
+        "1,100 millimetres": "တစ်ထောင့်တစ်ရာ မီလီမီတာ",
+        "30 centimetres": "သုံးဆယ် စင်တီမီတာ",
+        "2014 census": "နှစ်ထောင့်ဆယ့်လေး သန်းခေါင်စာရင်း",
+        "ဘားအံ မြို့": "ဘားအံမြို့",
+        "ဘားအံ ခရိုင်": "ဘားအံခရိုင်",
+        "ကရင် ပြည်နယ်": "ကရင်ပြည်နယ်",
+        "ဆဒ္ဒန် ဂူ": "ဆဒ္ဒန်ဂူ",
+        "စဒ္ဒန်ဂူ": "ဆဒ္ဒန်ဂူ",
+        "ကော့ဂွန် ဂူ": "ကော့ဂွန်းဂူ",
+        "ကျောက် ကလပ် စေတီ": "ကျောက်ကလပ်စေတီ",
+        "သံလွင် မြစ်": "သံလွင်မြစ်",
+        "ဘားအံမြိုး": "ဘားအံမြို့",
+        "ထုံးကျောက် ဂူ": "ထုံးကျောက်ဂူ",
+        "လုဗ္ဗနိ ဥယျာဉ်": "လုမ္ဗိနီဥယျာဉ်",
+        "ဘုရင့်ညီနောင် ဂူ": "ဘုရင့်ညီနောင်ဂူ",
+        "လင်းနို့ ဂူ": "လင်းနို့ဂူ",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: correct forms and earlier rounds intact.
+    assert normalize("ဘားအံမြို့").voice == "ဘားအံမြို့"
+    assert normalize("ဆဒ္ဒန်ဂူ").voice == "ဆဒ္ဒန်ဂူ"
+    assert normalize("ကလောမြို့").voice == "ကလောမြို့"
+    assert normalize("မီးရှော်တိုင်ပွဲ").voice == "မီးရှော်တိုင်ပွဲ"
+    assert normalize("Pyin U Lwin").voice == "ပြင်ဦးလွင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

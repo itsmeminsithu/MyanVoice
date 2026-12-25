@@ -571,3 +571,19 @@
   hiking and trekking, 28-day tourist visa) and
   spellings (ကလော မြို့, ရွှေ ဥမင် ဂူဘုရား,
   မီး ရှော်တိုင် ပွဲ) drove round-55 fixes.
+
+- Hpa-An sentences/hard words (added 2026-12-25,
+  round 56) adapted from Burmese Wikipedia
+  "ဆဒ္ဒန်ဂူ" and "ကော့ဂွန်းဂူ" (CC BY-SA) and
+  English Wikipedia "Hpa-an" and "Kawgun Cave"
+  (CC BY-SA): ဘားအံမြို့, ကရင်ပြည်နယ်,
+  ဇွဲကပင်တောင်, ဆဒ္ဒန်ဂူ, ကော့ဂွန်းဂူ,
+  ကျောက်ကလပ်စေတီ, ရွှေရင်မျှော်စေတီ,
+  သံလွင်မြစ်, လုမ္ဗိနီဥယျာဉ်. English labels
+  (Pa-an, Mount Zwegabin, Saddan/Sadan Cave,
+  Kawgun/Kawgon/Kawgoon Cave, Kyauk Ka Lat
+  Pagoda, Thanlwin/Salween River, Lumbini
+  Garden, King Mandu, limestone caves,
+  tropical monsoon climate, census) and
+  spellings (ဘားအံ မြို့, စဒ္ဒန်ဂူ, လုဗ္ဗနိ
+  ဥယျာဉ်) drove round-56 fixes.

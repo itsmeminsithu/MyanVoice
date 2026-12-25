@@ -290,3 +290,7 @@
 {"text": "ရွှေဥမင်ဂူဘုရားထဲမှာ ဆင်းတုတော်တွေ ရှိပါတယ်။", "must_say": "ရွှေဥမင်ဂူဘုရား", "must_not_say": ["ရွှေ ဥမင် ဂူဘုရား", "Shwe Oo Min Cave"], "note": "Shwe Oo Min Cave"}
 {"text": "ကလောနှီးဘုရားဟာ ထင်ရှားပါတယ်။", "must_say": "ကလောနှီးဘုရား", "must_not_say": ["ကလော နှီးဘုရား", "Hnee Paya"], "note": "Hnee Paya, Bamboo Buddha"}
 {"text": "မီးရှော်တိုင်ပွဲကို တန်ဆောင်မုန်းလမှာ ကျင်းပပါတယ်။", "must_say": "မီးရှော်တိုင်ပွဲ", "must_not_say": ["မြီးရှည်ာ်တိုင်ပွဲ", "မီး ရှော်တိုင် ပွဲ"], "note": "Kalaw fire-pole festival; never meeshay"}
+{"text": "ဘားအံမြို့ဟာ ကရင်ပြည်နယ်ရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "ဘားအံမြို့", "must_not_say": ["ဘားအံ မြို့", "Hpa-an"], "note": "Hpa-An, Kayin State capital"}
+{"text": "ဆဒ္ဒန်ဂူထဲမှာ လျောင်းတော်မူရုပ်ပွားတော် ရှိပါတယ်။", "must_say": "ဆဒ္ဒန်ဂူ", "must_not_say": ["ဆဒ္ဒန် ဂူ", "စဒ္ဒန်ဂူ", "Saddan Cave"], "note": "Saddan Cave; stacked ဒ္ဒ"}
+{"text": "ကော့ဂွန်းဂူဟာ ထုံးကျောက်ဂူ ဖြစ်ပါတယ်။", "must_say": "ကော့ဂွန်းဂူ", "must_not_say": ["ကော့ဂွန် ဂူ", "Kawgun Cave"], "note": "Kawgun Cave"}
+{"text": "ဇွဲကပင်တောင်ထိပ်ကနေ ဘားအံမြို့ကို မြင်ရပါတယ်။", "must_say": "ဇွဲကပင်တောင်", "must_not_say": ["Mount Zwegabin"], "note": "Mount Zwegabin"}
