@@ -298,3 +298,7 @@
 {"text": "ကျိုက်သလ္လံစေတီတော်ဟာ တောင်ကုန်းပေါ်မှာ တည်ရှိပါတယ်။", "must_say": "ကျိုက်သလ္လံစေတီတော်", "must_not_say": ["ကျိုက်သလ္လံ စေတီတော်", "Kyaikthanlan Pagoda"], "note": "Kyaikthanlan Pagoda; stacked လ္လ"}
 {"text": "သံလွင်တံတားကို ဖြတ်ပြီး မော်လမြိုင်မြို့ကို သွားနိုင်ပါတယ်။", "must_say": "သံလွင်တံတား", "must_not_say": ["သံလွင် တံတား", "Thanlwin Bridge"], "note": "Thanlwin Bridge"}
 {"text": "ဘီလူးကျွန်းနဲ့ ခေါင်းဆေးကျွန်းဟာ သံလွင်မြစ်ထဲမှာ ရှိပါတယ်။", "must_say": "ခေါင်းဆေးကျွန်း", "must_not_say": ["ခေါင်းဆေး ကျွန်း", "Shampoo Island"], "note": "Bilu Kyun and Shampoo Island"}
+{"text": "မြိတ်ကျွန်းစုမှာ ကျွန်းပေါင်း ရှစ်ရာကျော် ရှိပါတယ်။", "must_say": "မြိတ်ကျွန်းစု", "must_not_say": ["မြိတ် ကျွန်းစု", "Mergui Archipelago"], "note": "Mergui Archipelago"}
+{"text": "ကတန်ကျွန်းဟာ မြိတ်မြို့ရဲ့ အနောက်ဘက်မှာ ရှိပါတယ်။", "must_say": "ကတန်ကျွန်း", "must_not_say": ["ကတန် ကျွန်း", "King Island"], "note": "Kadan Kyun / King Island, largest island"}
+{"text": "လန်ပိအဏ္ဏဝါအမျိုးသားဥယျာဉ်ဟာ လန်ပိကျွန်းမှာ ရှိပါတယ်။", "must_say": "လန်ပိအဏ္ဏဝါအမျိုးသားဥယျာဉ်", "must_not_say": ["Lampi Marine National Park"], "note": "Lampi Marine National Park; stacked ဏ္ဏ"}
+{"text": "ဆလုံလူမျိုးတွေကို မော်ကင်းလို့လည်း ခေါ်ကြပါတယ်။", "must_say": "ဆလုံလူမျိုး", "must_not_say": ["ဆလုံ လူမျိုး", "Sea Gypsies"], "note": "Moken / Sea Gypsies"}

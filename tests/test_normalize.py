@@ -2613,6 +2613,79 @@ def test_mawlamyine_labels_and_variants():
     assert normalize("Pyin U Lwin").voice == "ပြင်ဦးလွင်"
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
+
+def test_myeik_labels_and_variants():
+    # Round 58: Myeik / မြိတ်မြို့ + မြိတ်ကျွန်းစု
+    # labels and split compounds (Burmese +
+    # English Wikipedia, CC BY-SA). Voice only;
+    # screen unchanged.
+    cases = {
+        "Myeik": "မြိတ်",
+        "Mergui": "မြိတ်",
+        "Mergui Archipelago": "မြိတ်ကျွန်းစု",
+        "Myeik Archipelago": "မြိတ်ကျွန်းစု",
+        "Myeik Kyunzu": "မြိတ်ကျွန်းစု",
+        "Pashu Islands": "ပသျှူးကျွန်းစု",
+        "Myeik District": "မြိတ်ခရိုင်",
+        "Myeik Township": "မြိတ်မြို့နယ်",
+        "Tanintharyi Region": "တနင်္သာရီတိုင်းဒေသကြီး",
+        "largest city in Tanintharyi Region":
+            "တနင်္သာရီတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့",
+        "southernmost part of the Pagan Kingdom":
+            "ပုဂံခေတ်ရဲ့ တောင်ဘက်အစွန်ဆုံးအပိုင်း",
+        "Pagan Kingdom": "ပုဂံခေတ်",
+        "Myanmar Navy": "မြန်မာရေတပ်",
+        "Tanintharyi Regional Command":
+            "တနင်္သာရီတိုင်းစစ်ဌာနချုပ်",
+        "Lampi Marine National Park":
+            "လန်ပိအဏ္ဏဝါအမျိုးသားဥယျာဉ်",
+        "Andaman Sea": "ကပ္ပလီပင်လယ်",
+        "Malay Peninsula": "မလေးကျွန်းဆွယ်",
+        "King Island": "ကတန်ကျွန်း",
+        "Kadan Kyun": "ကတန်ကျွန်း",
+        "Mali Kyun": "မလိကျွန်း",
+        "Christie Island": "ခရစ္စတီးကျွန်း",
+        "Lampi Island": "လန်ပိကျွန်း",
+        "Princsep Island": "ပြင်စဘုကျွန်း",
+        "Tenasserim Island": "တနင်္သာရီကျွန်း",
+        "Thahtay Kyun": "သူဌေးကျွန်း",
+        "Saint Matthew's Island": "ဇဒတ်ကြီးကျွန်း",
+        "Zadetkyi": "ဇဒတ်ကြီးကျွန်း",
+        "Kanmaw Kyun": "ကံမော်ကျွန်း",
+        "Smart Island": "ပါလောပါတက်ကျွန်း",
+        "Sea Gypsies": "ဆလုံလူမျိုး",
+        "Moken": "မော်ကင်း",
+        "Singkhon Pass": "ဆင်ခွန်းတောင်ကြား",
+        "Maw-daung Pass": "မောတောင်တောင်ကြား",
+        "Kawthaung": "ကော့သောင်း",
+        "Bokpyin": "ဘုတ်ပြင်း",
+        "whale sharks": "ဝေလငါးမန်းများ",
+        "800 islands": "ရှစ်ရာ ကျွန်းများ",
+        "မြိတ် မြို့": "မြိတ်မြို့",
+        "မြိတ် ကျွန်းစု": "မြိတ်ကျွန်းစု",
+        "တနင်္သာရီ တိုင်း": "တနင်္သာရီတိုင်း",
+        "ကတန် ကျွန်း": "ကတန်ကျွန်း",
+        "လန်ပိ ကျွန်း": "လန်ပိကျွန်း",
+        "ပသျှူး ကျွန်းစု": "ပသျှူးကျွန်းစု",
+        "ကပ္ပလီ ပင်လယ်": "ကပ္ပလီပင်လယ်",
+        "ဆလုံ လူမျိုး": "ဆလုံလူမျိုး",
+        "မြိတ်မြိုး": "မြိတ်မြို့",
+        "ဘိတ် မြို့": "ဘိတ်မြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: correct forms and earlier rounds intact.
+    assert normalize("မြိတ်ကျွန်းစု").voice == "မြိတ်ကျွန်းစု"
+    assert normalize("မော်လမြိုင်မြို့").voice == "မော်လမြိုင်မြို့"
+    assert normalize("Bilu Island").voice == "ဘီလူးကျွန်း"
+    assert normalize("Shampoo Island").voice == "ခေါင်းဆေးကျွန်း"
+    assert normalize("ဘားအံမြို့").voice == "ဘားအံမြို့"
+    assert normalize("Pyin U Lwin").voice == "ပြင်ဦးလွင်"
+    assert normalize("floating islands").voice == "ကျွန်းမျောများ"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

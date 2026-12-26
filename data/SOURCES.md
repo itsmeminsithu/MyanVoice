@@ -605,3 +605,22 @@
   Gulf of Martaban, hair/tooth relic) and spellings
   (မော်လမြိုင် မြို့, ကျိုက်သလ္လံ စေတီ,
   သံလွင် တံတား) drove round-57 fixes.
+
+- Myeik sentences/hard words (added 2026-12-26,
+  round 58) adapted from Burmese Wikipedia
+  "မြိတ်မြို့", "မြိတ်ကျွန်းစု", "မြိတ်မြို့နယ်",
+  "မောတောင်မြို့" (CC BY-SA) and English Wikipedia
+  "Myeik" and "Mergui Archipelago" (CC BY-SA):
+  မြိတ်မြို့, တနင်္သာရီတိုင်းဒေသကြီး,
+  မြိတ်ကျွန်းစု, ကတန်ကျွန်း, လန်ပိကျွန်း,
+  ဇဒတ်ကြီးကျွန်း, မလိကျွန်း, ခရစ္စတီးကျွန်း,
+  သူဌေးကျွန်း, ပသျှူးကျွန်းစု, ကပ္ပလီပင်လယ်,
+  ဆလုံလူမျိုး. English labels (Mergui, Myeik
+  Kyunzu, Pashu Islands, King Island, Saint
+  Matthew's Island, Lampi Marine National Park,
+  Andaman Sea, Malay Peninsula, Sea Gypsies,
+  Singkhon/Maw-daung Pass, Pagan Kingdom,
+  largest city in Tanintharyi Region) and
+  spellings (မြိတ် မြို့, မြိတ် ကျွန်းစု,
+  တနင်္သာရီ တိုင်း, ကတန် ကျွန်း) drove
+  round-58 fixes.
