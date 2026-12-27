@@ -1056,6 +1056,47 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ပန်း ထီး": "ပန်းထီး",
     "ဆန် စက်များ": "ဆန်စက်များ",
     "ဆန် စက်": "ဆန်စက်",
+    # Sittwe (round 62): split compounds, spare visarga.
+    "စစ်တွေမြိုး": "စစ်တွေမြို့",
+    "စစ်တွေ မြို့နယ်": "စစ်တွေမြို့နယ်",
+    "စစ်တွေ ခရိုင်": "စစ်တွေခရိုင်",
+    "စစ်တွေ မြို့": "စစ်တွေမြို့",
+    "စစ်တွေ ကျွန်း": "စစ်တွေကျွန်း",
+    "စစ်တွေ လေဆိပ်": "စစ်တွေလေဆိပ်",
+    "စစ်တွေ ဆိပ်ကမ်း": "စစ်တွေဆိပ်ကမ်း",
+    "စစ်တွေ တက္ကသိုလ်": "စစ်တွေတက္ကသိုလ်",
+    "စစ်တွေ နည်းပညာတက္ကသိုလ်": "စစ်တွေနည်းပညာတက္ကသိုလ်",
+    "စစ်တွေ ကွန်ပျူတာတက္ကသိုလ်": "စစ်တွေကွန်ပျူတာတက္ကသိုလ်",
+    "စစ်တွေ နာရီစင်": "စစ်တွေနာရီစင်",
+    "စစ်တွေ ကမ်းနား": "စစ်တွေကမ်းနား",
+    "ရခိုင် ပြည်နယ်": "ရခိုင်ပြည်နယ်",
+    "ရခိုင် လူမျိုး": "ရခိုင်လူမျိုး",
+    "ရခိုင် ယူနိုက်တက်": "ရခိုင်ယူနိုက်တက်",
+    "ကုလားတန် မြစ်ဝ": "ကုလားတန်မြစ်ဝ",
+    "ကုလားတန် မြစ်": "ကုလားတန်မြစ်",
+    "ကစ္ဆပနဒီ မြစ်": "ကစ္ဆပနဒီမြစ်",
+    "ဘင်္ဂလား ပင်လယ်အော်": "ဘင်္ဂလားပင်လယ်အော်",
+    "ရွှေမင်းဂံ ဆိပ်ကမ်း": "ရွှေမင်းဂံဆိပ်ကမ်း",
+    "ဆတ်ရိုးကျ ဆိပ်ကမ်း": "ဆတ်ရိုးကျဆိပ်ကမ်း",
+    "ဆတ်ရိုးကျ ချောင်း": "ဆတ်ရိုးကျချောင်း",
+    "အံတော်ဓာတ် စေတီ": "အံတော်ဓာတ်စေတီ",
+    "လောကနန္ဒာ စေတီ": "လောကနန္ဒာစေတီ",
+    "လောကနန္ဒာ ဘုရား": "လောကနန္ဒာဘုရား",
+    "ရွှေစေတီ ဘုန်းကြီးကျောင်း": "ရွှေစေတီဘုန်းကြီးကျောင်း",
+    "ရွှေစေတီ ကျောင်း": "ရွှေစေတီကျောင်း",
+    "ဦးဥတ္တမ ပန်းခြံ": "ဦးဥတ္တမပန်းခြံ",
+    "ဝေသာလီ အားကစားကွင်း": "ဝေသာလီအားကစားကွင်း",
+    "ဓညဝတီ အားကစားကွင်း": "ဓညဝတီအားကစားကွင်း",
+    "ပုဏ္ဏားကျွန်း မြို့နယ်": "ပုဏ္ဏားကျွန်းမြို့နယ်",
+    "ရသေ့တောင် မြို့နယ်": "ရသေ့တောင်မြို့နယ်",
+    "ပေါက်တော မြို့နယ်": "ပေါက်တောမြို့နယ်",
+    "မောင်တော မြို့": "မောင်တောမြို့",
+    "ဘူးသီးတောင် မြို့": "ဘူးသီးတောင်မြို့",
+    "ကျောက်ဖြူ မြို့": "ကျောက်ဖြူမြို့",
+    "မြန်မာ့စီးပွားရေး ဘဏ်": "မြန်မာ့စီးပွားရေးဘဏ်",
+    "ကမ္ဘောဇ ဘဏ်": "ကမ္ဘောဇဘဏ်",
+    "ရိုးမ ဘဏ်": "ရိုးမဘဏ်",
+    "အင်းဝ ဘဏ်": "အင်းဝဘဏ်",
 }
 
 
@@ -1318,6 +1359,125 @@ def _voice_text(text: str) -> str:
             ("chinthe", "ခြင်္သေ့"),
             ("Sagaing", "စစ်ကိုင်း"),
             ("Mingun", "မင်းကွန်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Sittwe labels (round 62, Burmese Wikipedia
+    # "စစ်တွေမြို့" + "ကုလားတန်မြစ်" and English
+    # Wikipedia "Sittwe", CC BY-SA): spoken Burmese,
+    # voice only. Placed before the Pathein block so
+    # long phrases (capital of Rakhine State, Kaladan
+    # Multi-Modal...) win over bare Rakhine / Kaladan
+    # rules. Akyab is the old English name of the same
+    # စစ်တွေ and Arakan State/Division the old names
+    # of the same ရခိုင်ပြည်နယ်, so all speak as the
+    # Burmese name. Bare Point stays Latin (too
+    # generic); "ward" never eats a surname
+    # (Kingdon-Ward); Lay Shan Taung / Ohn Daw Gyi / Mi Zan
+    # Burmese spellings unverified, left unmapped
+    # rather than guessed.
+    text = _sub(r"\burban wards\b", "မြို့ပြရပ်ကွက်များ",
+                text, flags=re.I)
+    text = _sub(r"\burban ward\b", "မြို့ပြရပ်ကွက်",
+                text, flags=re.I)
+    text = _sub(r"(?<![-\w])wards\b", "ရပ်ကွက်များ",
+                text, flags=re.I)
+    text = _sub(r"(?<![-\w])ward\b", "ရပ်ကွက်",
+                text, flags=re.I)
+    for loan, word in [
+            ("capital of Rakhine State",
+             "ရခိုင်ပြည်နယ်ရဲ့ မြို့တော်"),
+            ("capital of the Rakhine State",
+             "ရခိုင်ပြည်နယ်ရဲ့ မြို့တော်"),
+            ("capital of Arakan State",
+             "ရခိုင်ပြည်နယ်ရဲ့ မြို့တော်"),
+            ("Kaladan Multi-Modal Transit Transport Project",
+             "ကုလားတန်ဘက်စုံသယ်ယူပို့ဆောင်ရေးစီမံကိန်း"),
+            ("Kaladan Multimodal Transit Transport Project",
+             "ကုလားတန်ဘက်စုံသယ်ယူပို့ဆောင်ရေးစီမံကိန်း"),
+            ("Computer University, Sittwe",
+             "စစ်တွေကွန်ပျူတာတက္ကသိုလ်"),
+            ("Technological University, Sittwe",
+             "စစ်တွေနည်းပညာတက္ကသိုလ်"),
+            ("Rakhine State Cultural Museum",
+             "ရခိုင်ပြည်နယ်ယဉ်ကျေးမှုပြတိုက်"),
+            ("fish and shrimp trading centers",
+             "ငါးပုစွန်ကုန်ဝယ်ဒိုင်များ"),
+            ("fish and shrimp trading centres",
+             "ငါးပုစွန်ကုန်ဝယ်ဒိုင်များ"),
+            ("third largest port city",
+             "တတိယအကြီးဆုံးဆိပ်ကမ်းမြို့"),
+            ("third-largest port city",
+             "တတိယအကြီးဆုံးဆိပ်ကမ်းမြို့"),
+            ("Dhanyawadi Naval Base", "ဓညဝတီရေတပ်စခန်း"),
+            ("Dhanyawaddy Stadium", "ဓညဝတီအားကစားကွင်း"),
+            ("Wai Thar Li Stadium", "ဝေသာလီအားကစားကွင်း"),
+            ("Shwe Min Gan Port", "ရွှေမင်းဂံဆိပ်ကမ်း"),
+            ("Lawkananda Pagoda", "လောကနန္ဒာစေတီ"),
+            ("Shwezedi Monastery", "ရွှေစေတီဘုန်းကြီးကျောင်း"),
+            ("Saffron Revolution", "ရွှေဝါရောင်တော်လှန်ရေး"),
+            ("Treaty of Yandabo", "ရန္တပိုစာချုပ်"),
+            ("Myanmar Economic Bank", "မြန်မာ့စီးပွားရေးဘဏ်"),
+            ("Kanbawza Bank", "ကမ္ဘောဇဘဏ်"),
+            ("Innwa Bank", "အင်းဝဘဏ်"),
+            ("Yoma Bank", "ရိုးမဘဏ်"),
+            ("Rakhine United", "ရခိုင်ယူနိုက်တက်"),
+            ("Arakan United", "အာရကန်ယူနိုက်တက်"),
+            ("Arakan State", "ရခိုင်ပြည်နယ်"),
+            ("Arakan Division", "ရခိုင်ပြည်နယ်"),
+            ("Sittwe University", "စစ်တွေတက္ကသိုလ်"),
+            ("Sittwe District", "စစ်တွေခရိုင်"),
+            ("Sittwe Township", "စစ်တွေမြို့နယ်"),
+            ("Sittwe Airport", "စစ်တွေလေဆိပ်"),
+            ("Sittwe Beach", "စစ်တွေကမ်းခြေ"),
+            ("Sittwe Island", "စစ်တွေကျွန်း"),
+            ("Sittwe island", "စစ်တွေကျွန်း"),
+            ("Sittwe Point", "ဗျူးပွိုင့်"),
+            ("Port of Sittwe", "စစ်တွေဆိပ်ကမ်း"),
+            ("Sittwe Port", "စစ်တွေဆိပ်ကမ်း"),
+            ("Kaladan project", "ကုလားတန်စီမံကိန်း"),
+            ("Kaladan Project", "ကုလားတန်စီမံကိန်း"),
+            ("Mayu River", "မေယုမြစ်"),
+            ("Lay Mro River", "လေးမြို့မြစ်"),
+            ("estuarial island", "မြစ်ဝကျွန်း"),
+            ("administrative seat", "ရုံးစိုက်ရာမြို့"),
+            ("Rakhine people", "ရခိုင်လူမျိုး"),
+            ("Rakhine language", "ရခိုင်ဘာသာ"),
+            ("fishing village", "တံငါရွာ"),
+            ("dried shrimp", "ပုစွန်ခြောက်"),
+            ("shrimp paste", "မျှင်ငါးပိ"),
+            ("shrimp farming", "ပုစွန်မွေးမြူရေး"),
+            ("ice plants", "ရေခဲစက်ရုံများ"),
+            ("ice plant", "ရေခဲစက်ရုံ"),
+            ("seafood exports", "ငါးပုစွန်ပို့ကုန်များ"),
+            ("annual rainfall", "နှစ်စဉ်မိုးရေချိန်"),
+            ("naval base", "ရေတပ်စခန်း"),
+            ("Strand Road", "ကမ်းနားလမ်း"),
+            ("Aung Mingalar", "အောင်မင်္ဂလာ"),
+            ("Aung Mingala", "အောင်မင်္ဂလာ"),
+            ("U Ottama", "ဦးဥတ္တမ"),
+            ("Ahkyaib-daw", "အံတော်ဓာတ်စေတီ"),
+            ("Akyattaw", "အံတော်ဓာတ်စေတီ"),
+            ("Kyaikkhame", "ကျိုက္ခမီ"),
+            ("Kyaukphyu", "ကျောက်ဖြူ"),
+            ("Manaung", "မာန်အောင်"),
+            ("Paletwa", "ပလက်ဝ"),
+            ("Mizoram", "မီဇိုရမ်"),
+            ("Kolkata", "ကိုလ်ကတ္တား"),
+            ("lighthouses", "မီးပြတိုက်များ"),
+            ("lighthouse", "မီးပြတိုက်"),
+            ("fishermen", "တံငါသည်များ"),
+            ("fisherman", "တံငါသည်"),
+            ("fishing", "ငါးဖမ်းခြင်း"),
+            ("seafood", "ပင်လယ်စာ"),
+            ("shrimp", "ပုစွန်"),
+            ("prawns", "ပုစွန်များ"),
+            ("prawn", "ပုစွန်"),
+            ("rainfall", "မိုးရေချိန်"),
+            ("humidity", "စိုထိုင်းဆ"),
+            ("garments", "အထည်အလိပ်များ"),
+            ("garment", "အထည်အလိပ်"),
+            ("exports", "ပို့ကုန်များ"),
+            ("imports", "သွင်းကုန်များ"),
+            ("area codes", "ဧရိယာကုဒ်များ")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Pathein labels (round 61, Burmese Wikipedia
     # "ပုသိမ်မြို့" + "ရွှေမုဋ္ဌောဘုရား" and English
@@ -4301,16 +4461,20 @@ def _voice_text(text: str) -> str:
             "week": "တစ်ပတ်လျှင်", "person": "တစ်ယောက်လျှင်"}
     _per_re = "|".join(sorted(_per, key=len, reverse=True))
     _sym = {"$": "ဒေါ်လာ ", "€": "ယူရို ", "£": "ပေါင် ", "฿": "ဘတ် "}
-    text = _sub(rf"([$€£฿])?\s*(\d+(?:\.\d+)?)\s*/\s*({_per_re})\b",
+    text = _sub(rf"([$€£฿])?\s*(\d[\d,]*(?:\.\d+)?)\s*/\s*({_per_re})\b",
                   lambda m: (_sym.get(m.group(1), "")
-                             + (_decimal_words(m.group(2)) if "." in m.group(2)
-                                else number_to_burmese(int(m.group(2))))
+                             + (_decimal_words(m.group(2).replace(",", ""))
+                                if "." in m.group(2)
+                                else number_to_burmese(
+                                    int(m.group(2).replace(",", ""))))
                              + " " + _per[m.group(3)]), text)
     _unit_word = {"km": "ကီလိုမီတာ", "m": "မီတာ", "mi": "မိုင်",
                   "ft": "ပေ", "kg": "ကီလိုဂရမ်", "L": "လီတာ"}
-    text = _sub(rf"(\d+(?:\.\d+)?)\s*(km|mi|ft|kg|m|L)\s*/\s*({_per_re})\b",
-                  lambda m: ((_decimal_words(m.group(1)) if "." in m.group(1)
-                              else number_to_burmese(int(m.group(1))))
+    text = _sub(rf"(\d[\d,]*(?:\.\d+)?)\s*(km|mi|ft|kg|m|L)\s*/\s*({_per_re})\b",
+                  lambda m: ((_decimal_words(m.group(1).replace(",", ""))
+                              if "." in m.group(1)
+                              else number_to_burmese(
+                                  int(m.group(1).replace(",", ""))))
                              + " " + _unit_word[m.group(2)]
                              + " " + _per[m.group(3)]), text)
     text = _sub(r"([\u1000-\u109f])\s*/\s*(နေ့|လ|နှစ်|နာရီ|ယောက်)"
@@ -4319,9 +4483,11 @@ def _voice_text(text: str) -> str:
     # Currency-code rate: 50 USD/month.
     _code_word = {"USD": "ဒေါ်လာ", "MMK": "ကျပ်", "THB": "ဘတ်",
                   "SGD": "စင်ကာပူဒေါ်လာ", "EUR": "ယူရို", "JPY": "ယန်း"}
-    text = _sub(rf"(\d+(?:\.\d+)?)\s*(USD|MMK|THB|SGD|EUR|JPY)\s*/\s*({_per_re})\b",
-                  lambda m: ((_decimal_words(m.group(1)) if "." in m.group(1)
-                              else number_to_burmese(int(m.group(1))))
+    text = _sub(rf"(\d[\d,]*(?:\.\d+)?)\s*(USD|MMK|THB|SGD|EUR|JPY)\s*/\s*({_per_re})\b",
+                  lambda m: ((_decimal_words(m.group(1).replace(",", ""))
+                              if "." in m.group(1)
+                              else number_to_burmese(
+                                  int(m.group(1).replace(",", ""))))
                              + " " + _code_word[m.group(2)]
                              + " " + _per[m.group(3)]), text)
     # Seat/gate labels keep their letter: Gate 12A is not 12 ampere.
@@ -4983,6 +5149,7 @@ def _voice_text(text: str) -> str:
                        ("centimetres", "စင်တီမီတာ"), ("centimeters", "စင်တီမီတာ"),
                        ("centimetre", "စင်တီမီတာ"), ("centimeter", "စင်တီမီတာ"),
                        ("metres", "မီတာ"), ("meters", "မီတာ"),
+                       ("metre", "မီတာ"), ("meter", "မီတာ"),
                        ("miles", "မိုင်"), ("mile", "မိုင်"),
                        ("kilograms", "ကီလိုဂရမ်"), ("grams", "ဂရမ်")]:
         text = _sub(rf"(?<=\d|[\u1000-\u109f])\s*{unit}\b",

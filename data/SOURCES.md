@@ -698,3 +698,33 @@
   fixes. Bassein speaks as ပုသိမ် and Irrawaddy
   Division as ဧရာဝတီတိုင်း, the same places'
   Burmese names in the sources.
+
+- Sittwe sentences/hard words (added 2026-12-27,
+  round 62) adapted from Burmese Wikipedia
+  "စစ်တွေမြို့" and "ကုလားတန်မြစ်" (CC BY-SA) and
+  English Wikipedia "Sittwe" (CC BY-SA):
+  စစ်တွေမြို့, ရခိုင်ပြည်နယ်, ကုလားတန်မြစ်,
+  ကစ္ဆပနဒီ, ဘင်္ဂလားပင်လယ်အော်, အံတော်ဓာတ်စေတီ,
+  လောကနန္ဒာစေတီ, ရွှေစေတီဘုန်းကြီးကျောင်း,
+  ရွှေမင်းဂံဆိပ်ကမ်း, ဆတ်ရိုးကျချောင်း,
+  ဦးဥတ္တမ, ဗျူးပွိုင့်, ဝေသာလီအားကစားကွင်း,
+  ဓညဝတီအားကစားကွင်း. English labels (Akyab,
+  capital of Rakhine State, Arakan State/Division,
+  Sittwe District/Township/University/Airport/Port/
+  Beach/Island, Kaladan project and Multi-Modal
+  Transit Transport Project, Mayu/Lay Mro River,
+  estuarial island, administrative seat, Rakhine
+  people/language, Treaty of Yandabo, fishing
+  village, shrimp farming, ice plants, seafood
+  exports, Shwe Min Gan Port, Rakhine State
+  Cultural Museum, Lawkananda Pagoda, Shwezedi
+  Monastery, Ahkyaib-daw, lighthouse, Saffron
+  Revolution, Dhanyawadi Naval Base, Wai Thar Li/
+  Dhanyawaddy Stadium, Rakhine United, U Ottama,
+  annual rainfall, humidity, Kolkata, Paletwa,
+  Mizoram, Kyaukphyu, Manaung, banks, area codes)
+  and spellings (စစ်တွေ မြို့, ရခိုင် ပြည်နယ်,
+  ကုလားတန် မြစ်, ဘင်္ဂလား ပင်လယ်အော်) drove
+  round-62 fixes. Akyab speaks as စစ်တွေ and
+  Arakan State/Division as ရခိုင်ပြည်နယ်, the same
+  places' Burmese names in the sources.

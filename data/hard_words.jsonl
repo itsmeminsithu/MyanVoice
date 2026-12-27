@@ -314,3 +314,7 @@
 {"text": "ရွှေမုဋ္ဌောဘုရားကို ပုသိမ်မြို့လယ်မှာ ဖူးမြော်နိုင်ပါတယ်။", "must_say": "ရွှေမုဋ္ဌောဘုရား", "must_not_say": ["ရွှေမုဋ္ဌော ဘုရား", "Shwemokhtaw Pagoda"], "note": "Shwemokhtaw Pagoda, stacked ဋ္ဌ"}
 {"text": "ပုသိမ်ထီးတွေကို တစ်နိုင်ငံလုံးသို့ တင်ပို့ရောင်းချကြပါတယ်။", "must_say": "ပုသိမ်ထီး", "must_not_say": ["ပုသိမ် ထီး", "Pathein hti"], "note": "Pathein hti parasol"}
 {"text": "ငဝန်မြစ်ဟာ ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်မြစ်ခွဲ ဖြစ်ပါတယ်။", "must_say": "ငဝန်မြစ်", "must_not_say": ["ငဝန် မြစ်", "Ngawan River"], "note": "Ngawan / Pathein River"}
+{"text": "စစ်တွေမြို့ဟာ ရခိုင်ပြည်နယ်ရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "စစ်တွေမြို့", "must_not_say": ["စစ်တွေ မြို့", "Akyab"], "note": "Sittwe / Akyab, Rakhine capital"}
+{"text": "အံတော်ဓာတ်စေတီကို စစ်တွေမြို့အနောက်ဘက်မှာ ဖူးမြော်နိုင်ပါတယ်။", "must_say": "အံတော်ဓာတ်စေတီ", "must_not_say": ["အံတော်ဓာတ် စေတီ", "Ahkyaib-daw"], "note": "Ahkyaib-daw pagoda, jawbone relic"}
+{"text": "ကုလားတန်မြစ်ဟာ ဘင်္ဂလားပင်လယ်အော်ထဲသို့ စီးဝင်ပါတယ်။", "must_say": "ကုလားတန်မြစ်", "must_not_say": ["ကုလားတန် မြစ်", "Kaladan River"], "note": "Kaladan River, Bay of Bengal"}
+{"text": "ရွှေမင်းဂံဆိပ်ကမ်းကနေ ကုန်ပစ္စည်းတွေ တင်ပို့ကြပါတယ်။", "must_say": "ရွှေမင်းဂံဆိပ်ကမ်း", "must_not_say": ["ရွှေမင်းဂံ ဆိပ်ကမ်း", "Shwe Min Gan Port"], "note": "Shwe Min Gan Port"}

@@ -2973,6 +2973,110 @@ def test_pathein_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_sittwe_labels_and_variants():
+    # Round 62: Sittwe / စစ်တွေမြို့ labels and split
+    # compounds (Burmese + English Wikipedia, CC BY-SA).
+    # Voice only; screen unchanged. Akyab is the old
+    # English name of the same စစ်တွေ; Arakan State/
+    # Division the old names of ရခိုင်ပြည်နယ်. Density
+    # commas (21,000/sq mi) speak as one number.
+    cases = {
+        "Sittwe": "စစ်တွေ",
+        "Akyab": "စစ်တွေ",
+        "capital of Rakhine State":
+            "ရခိုင်ပြည်နယ်ရဲ့ မြို့တော်",
+        "Rakhine State": "ရခိုင်ပြည်နယ်",
+        "Arakan State": "ရခိုင်ပြည်နယ်",
+        "Arakan Division": "ရခိုင်ပြည်နယ်",
+        "Sittwe District": "စစ်တွေခရိုင်",
+        "Sittwe Township": "စစ်တွေမြို့နယ်",
+        "Sittwe University": "စစ်တွေတက္ကသိုလ်",
+        "Computer University, Sittwe":
+            "စစ်တွေကွန်ပျူတာတက္ကသိုလ်",
+        "Technological University, Sittwe":
+            "စစ်တွေနည်းပညာတက္ကသိုလ်",
+        "Sittwe Airport": "စစ်တွေလေဆိပ်",
+        "Sittwe Port": "စစ်တွေဆိပ်ကမ်း",
+        "Port of Sittwe": "စစ်တွေဆိပ်ကမ်း",
+        "Sittwe Beach": "စစ်တွေကမ်းခြေ",
+        "Sittwe Island": "စစ်တွေကျွန်း",
+        "Kaladan River": "ကုလားတန်မြစ်",
+        "Kaladan project": "ကုလားတန်စီမံကိန်း",
+        "Kaladan Multi-Modal Transit Transport Project":
+            "ကုလားတန်ဘက်စုံသယ်ယူပို့ဆောင်ရေးစီမံကိန်း",
+        "Mayu River": "မေယုမြစ်",
+        "Lay Mro River": "လေးမြို့မြစ်",
+        "Bay of Bengal": "ဘင်္ဂလားပင်လယ်အော်",
+        "estuarial island": "မြစ်ဝကျွန်း",
+        "administrative seat": "ရုံးစိုက်ရာမြို့",
+        "Rakhine people": "ရခိုင်လူမျိုး",
+        "Rakhine language": "ရခိုင်ဘာသာ",
+        "Treaty of Yandabo": "ရန္တပိုစာချုပ်",
+        "fishing village": "တံငါရွာ",
+        "shrimp farming": "ပုစွန်မွေးမြူရေး",
+        "ice plants": "ရေခဲစက်ရုံများ",
+        "seafood exports": "ငါးပုစွန်ပို့ကုန်များ",
+        "Shwe Min Gan Port": "ရွှေမင်းဂံဆိပ်ကမ်း",
+        "Rakhine State Cultural Museum":
+            "ရခိုင်ပြည်နယ်ယဉ်ကျေးမှုပြတိုက်",
+        "Lawkananda Pagoda": "လောကနန္ဒာစေတီ",
+        "Shwezedi Monastery": "ရွှေစေတီဘုန်းကြီးကျောင်း",
+        "Ahkyaib-daw": "အံတော်ဓာတ်စေတီ",
+        "lighthouse": "မီးပြတိုက်",
+        "Saffron Revolution": "ရွှေဝါရောင်တော်လှန်ရေး",
+        "Dhanyawadi Naval Base": "ဓညဝတီရေတပ်စခန်း",
+        "Wai Thar Li Stadium": "ဝေသာလီအားကစားကွင်း",
+        "Dhanyawaddy Stadium": "ဓညဝတီအားကစားကွင်း",
+        "Rakhine United": "ရခိုင်ယူနိုက်တက်",
+        "U Ottama": "ဦးဥတ္တမ",
+        "annual rainfall": "နှစ်စဉ်မိုးရေချိန်",
+        "humidity": "စိုထိုင်းဆ",
+        "Kolkata": "ကိုလ်ကတ္တား",
+        "Paletwa": "ပလက်ဝ",
+        "Mizoram": "မီဇိုရမ်",
+        "Kyaukphyu": "ကျောက်ဖြူ",
+        "Manaung": "မာန်အောင်",
+        "Kanbawza Bank": "ကမ္ဘောဇဘဏ်",
+        "Yoma Bank": "ရိုးမဘဏ်",
+        "Innwa Bank": "အင်းဝဘဏ်",
+        "Myanmar Economic Bank": "မြန်မာ့စီးပွားရေးဘဏ်",
+        "area codes": "ဧရိယာကုဒ်များ",
+        "wards": "ရပ်ကွက်များ",
+        "21,000/sq mi":
+            "နှစ်သောင်းတစ်ထောင် တစ်စတုရန်းမိုင်လျှင်",
+        "8,000/km2": "ရှစ်ထောင် တစ်စတုရန်းကီလိုမီတာလျှင်",
+        "1 metre": "တစ် မီတာ",
+        "1 meter": "တစ် မီတာ",
+        "စစ်တွေ မြို့": "စစ်တွေမြို့",
+        "စစ်တွေ ခရိုင်": "စစ်တွေခရိုင်",
+        "စစ်တွေ မြို့နယ်": "စစ်တွေမြို့နယ်",
+        "စစ်တွေ တက္ကသိုလ်": "စစ်တွေတက္ကသိုလ်",
+        "ရခိုင် ပြည်နယ်": "ရခိုင်ပြည်နယ်",
+        "ကုလားတန် မြစ်": "ကုလားတန်မြစ်",
+        "ကစ္ဆပနဒီ မြစ်": "ကစ္ဆပနဒီမြစ်",
+        "ဘင်္ဂလား ပင်လယ်အော်": "ဘင်္ဂလားပင်လယ်အော်",
+        "ရွှေမင်းဂံ ဆိပ်ကမ်း": "ရွှေမင်းဂံဆိပ်ကမ်း",
+        "လောကနန္ဒာ စေတီ": "လောကနန္ဒာစေတီ",
+        "အံတော်ဓာတ် စေတီ": "အံတော်ဓာတ်စေတီ",
+        "ပုဏ္ဏားကျွန်း မြို့နယ်": "ပုဏ္ဏားကျွန်းမြို့နယ်",
+        "စစ်တွေမြိုး": "စစ်တွေမြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: bare Point stays Latin, earlier rounds
+    # intact, ပထမဆုံး continuous.
+    assert normalize("Point").voice == "Point"
+    assert normalize("Pathein").voice == "ပုသိမ်"
+    assert normalize("Bassein").voice == "ပုသိမ်"
+    assert normalize("Dawei").voice == "ထားဝယ်"
+    assert normalize("Mon").voice == "တနင်္လာနေ့"
+    assert normalize("100 km/day").voice == \
+        "တစ်ရာ ကီလိုမီတာ တစ်နေ့လျှင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
