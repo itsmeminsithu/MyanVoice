@@ -624,3 +624,77 @@
   spellings (မြိတ် မြို့, မြိတ် ကျွန်းစု,
   တနင်္သာရီ တိုင်း, ကတန် ကျွန်း) drove
   round-58 fixes.
+
+- Kawthaung sentences/hard words (added 2026-12-26,
+  round 59) adapted from Burmese Wikipedia
+  "ကော့သောင်းမြို့" (CC BY-SA) and English
+  Wikipedia "Kawthaung" (CC BY-SA): ကော့သောင်းမြို့,
+  တနင်္သာရီတိုင်းဒေသကြီး, ဝိတိုရိယပွိုင့်,
+  ဘုရင့်နောင်အငူ, ပါချန်မြစ်, ရနောင်းမြို့,
+  မလိဝမ်း, ပြည်တော်အေးစေတီ, မွေတော်ကျွန်း,
+  ဗောင်းနင်းကျွန်း, ဗောင်းဝါးကျွန်း, ပလုံးတုံးတုံး.
+  English labels (Kawthoung, Victoria Point,
+  Cape Bayin Naung, King Bayinnaung, Ranong,
+  Pakchan/Kraburi River, Maliwan, Bokepyin,
+  southernmost part of Myanmar, border town,
+  seven official border trade posts, First
+  Anglo-Burmese War, Queen Victoria, Ko Song,
+  Andaman Club Resort, Pyi Daw Aye Pagoda,
+  555 Hill, 1199 Mountain, temporary border
+  pass, visa renewal, oil palm, betel nut,
+  cashew nut, tin mining, coal-fired power
+  plant) and spellings (ကော့သောင်း မြို့,
+  ဝိတိုရိယ ပွိုင့်, ဘုရင့်နောင် အငူ,
+  ပါချန် မြစ်) drove round-59 fixes. Kraburi
+  River speaks as ပါချန်မြစ်, the same river's
+  Burmese name in the sources.
+
+- Dawei sentences/hard words (added 2026-12-27,
+  round 60) adapted from Burmese Wikipedia
+  "ထားဝယ်မြို့" (CC BY-SA) and English Wikipedia
+  "Dawei" (CC BY-SA): ထားဝယ်မြို့,
+  တနင်္သာရီတိုင်းဒေသကြီး, ထားဝယ်မြစ်,
+  မောင်းမကန်ကမ်းခြေ, ရှင်ကိုးရှင်,
+  ရွှေတောင်စားစေတီတော်, လောကမာရဇိန်ဘုရားကြီး,
+  သာဂရမြို့ဟောင်း, သာယာဝတီမြို့,
+  ထားဝယ်ပိုးလုံချည်, ထားဝယ်လူမျိုး,
+  ဥဩအော်သည် ထားဝယ်တည် (saying).
+  English labels (Tavoy, Tenasserim Division/coast,
+  capital of the Tanintharyi Region, Dawei
+  District/Township/River/Airport/Railway Station/
+  University, southernmost station, Dawei Special
+  Economic Zone, deep-sea port, Maungmagan Beach,
+  Shwe Taung Sar Pagoda, Sagara City, Tavoyan
+  dialect, Dawegian, Sukhothai/Toungoo Kingdom,
+  monsoon/dry/wet season, dried fish, betel/cashew
+  nuts, mangosteen, durian, teakwood, SEZ) and
+  spellings (ထားဝယ် မြို့, မောင်းမကန် ကမ်းခြေ,
+  ရှင် ကိုးရှင်, သာဂရ မြို့ဟောင်း) drove
+  round-60 fixes. Tavoy speaks as ထားဝယ် and
+  Tenasserim Division as တနင်္သာရီတိုင်း, the same
+  places' Burmese names in the sources.
+
+- Pathein sentences/hard words (added 2026-12-27,
+  round 61) adapted from Burmese Wikipedia
+  "ပုသိမ်မြို့" and "ရွှေမုဋ္ဌောဘုရား" (CC BY-SA) and
+  English Wikipedia "Pathein" (CC BY-SA):
+  ပုသိမ်မြို့, ဧရာဝတီတိုင်းဒေသကြီး, ငဝန်မြစ်,
+  ရွှေမုဋ္ဌောဘုရား, တကောင်းမင်္ဂလာစေတီ,
+  ဖောင်တော်ဦးစေတီ, ပုသိမ်ထီး, ပုသိမ်ဟာလဝါ,
+  ချောင်းသာကမ်းခြေ, ငွေဆောင်ကမ်းခြေ,
+  ကလျာဏီကျောက်စာ, ကုသိမ, ကော့စမင်.
+  English labels (Bassein, capital of the
+  Ayeyarwady Region, Irrawaddy Division, Pathein
+  District/Township/River/Airport/University,
+  Ngawan River, Shwemokhtaw Pagoda, Ngwesaung/
+  Chaungtha Beach, Diamond Island, Pathein hti/
+  halawa, Mon kingdoms, Bagan Empire, British
+  colonial period, Kalyani inscriptions, rice
+  mills, umbrella workshops, handmade parasols,
+  sawmills, pottery, sesames, groundnuts, jute,
+  maize, pulses, tobacco, chilies, banana,
+  tamarind) and spellings (ပုသိမ် မြို့, ငဝန် မြစ်,
+  ရွှေမုဋ္ဌော ဘုရား, ပုသိမ် ထီး) drove round-61
+  fixes. Bassein speaks as ပုသိမ် and Irrawaddy
+  Division as ဧရာဝတီတိုင်း, the same places'
+  Burmese names in the sources.

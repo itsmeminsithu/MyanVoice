@@ -2686,6 +2686,293 @@ def test_myeik_labels_and_variants():
     assert normalize("floating islands").voice == "ကျွန်းမျောများ"
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
+
+def test_kawthaung_labels_and_variants():
+    # Round 59: Kawthaung / ကော့သောင်းမြို့ labels
+    # and split compounds (Burmese + English
+    # Wikipedia, CC BY-SA). Voice only; screen
+    # unchanged.
+    cases = {
+        "Kawthaung": "ကော့သောင်း",
+        "Kawthoung": "ကော့သောင်း",
+        "Kawthaung District": "ကော့သောင်းခရိုင်",
+        "Kawthaung Township": "ကော့သောင်းမြို့နယ်",
+        "Kawthoung Golf Club": "ကော့သောင်းဂေါက်ကလပ်",
+        "Kawthaunggese": "ကော့သောင်းသူ ကော့သောင်းသား",
+        "Victoria Point": "ဝိတိုရိယပွိုင့်",
+        "Queen Victoria": "ဝိတိုရိယဘုရင်မ",
+        "Cape Bayin Naung": "ဘုရင့်နောင်အငူ",
+        "Bayintnaung Point": "ဘုရင့်နောင်အငူ",
+        "King Bayinnaung": "ဘုရင့်နောင်",
+        "King Byint Naung": "ဘုရင့်နောင်",
+        "Ranong": "ရနောင်း",
+        "Pakchan River": "ပါချန်မြစ်",
+        "Kraburi River": "ပါချန်မြစ်",
+        "Maliwan": "မလိဝမ်း",
+        "Maliwan Waterfall": "မလိဝမ်းရေတံခွန်",
+        "Maliwan Hot Springs": "မလိဝမ်းရေပူစမ်း",
+        "Bokepyin": "ဘုတ်ပြင်း",
+        "Bokepyin Township": "ဘုတ်ပြင်းမြို့နယ်",
+        "southernmost part of Myanmar":
+            "မြန်မာနိုင်ငံရဲ့ တောင်ဘက်အစွန်ဆုံးအပိုင်း",
+        "southernmost town": "တောင်ဘက်အစွန်ဆုံးမြို့",
+        "border town": "နယ်စပ်မြို့",
+        "seven official border trade posts":
+            "တရားဝင် နယ်စပ်ကုန်သွယ်ရေးစခန်း ခုနစ်ခု",
+        "temporary border pass":
+            "ယာယီ နယ်စပ်ဖြတ်သန်းခွင့်ကတ်",
+        "First Anglo-Burmese War":
+            "ပထမ အင်္ဂလိပ်မြန်မာ စစ်ပွဲ",
+        "British rule in Burma":
+            "မြန်မာနိုင်ငံကို ဗြိတိသျှအုပ်ချုပ်စဉ်ကာလ",
+        "Ko Song": "ကော့စွန်း",
+        "Andaman Club Resort": "အန်ဒမန်ကလပ်ရီဇော့",
+        "Pyi Daw Aye Pagoda": "ပြည်တော်အေးစေတီ",
+        "Pa Lone Tone Tone Beach": "ပလုံးတုံးတုံးကမ်းခြေ",
+        "555 Hill": "ငါးသုံးလုံးတောင်",
+        "1199 Mountain": "တစ်ထောင့်တစ်ရာကိုးဆယ့်ကိုးတောင်",
+        "Clock Tower": "နာရီစင်",
+        "visa renewal": "ဗီဇာသက်တမ်းတိုးခြင်း",
+        "oil palm": "ဆီအုန်း",
+        "betel nut": "ကွမ်းသီး",
+        "cashew nut": "သီဟိုဠ်စေ့",
+        "tin mining": "ခဲမဖြူတူးဖော်ရေး",
+        "coal-fired power plant":
+            "ကျောက်မီးသွေးသုံး လျှပ်စစ်ဓာတ်အားပေးစက်ရုံ",
+        "28 hp": "နှစ်ဆယ့်ရှစ် မြင်းကောင်ရေ",
+        "8 megawatt": "ရှစ် မီဂါဝပ်",
+        "rubber": "ရော်ဘာ",
+        "coconut palm": "အုန်းပင်",
+        "ကော့သောင်း မြို့": "ကော့သောင်းမြို့",
+        "ကော့သောင်း ခရိုင်": "ကော့သောင်းခရိုင်",
+        "ဝိတိုရိယ ပွိုင့်": "ဝိတိုရိယပွိုင့်",
+        "ဘုရင့်နောင် အငူ": "ဘုရင့်နောင်အငူ",
+        "ဘုရင်နောင် အငူ": "ဘုရင့်နောင်အငူ",
+        "ပါချန် မြစ်": "ပါချန်မြစ်",
+        "ရနောင်း မြို့": "ရနောင်းမြို့",
+        "ပြည်တော်အေး စေတီ": "ပြည်တော်အေးစေတီ",
+        "မွေတော် ကျွန်း": "မွေတော်ကျွန်း",
+        "ဗောင်းနင်း ကျွန်း": "ဗောင်းနင်းကျွန်း",
+        "ပလုံးတုံးတုံး ကျေးရွာ": "ပလုံးတုံးတုံးကျေးရွာ",
+        "ကော့သောင်းမြိုး": "ကော့သောင်းမြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: correct forms and earlier rounds intact.
+    assert normalize("ကော့သောင်းမြို့").voice == "ကော့သောင်းမြို့"
+    assert normalize("Mount Victoria").voice == "နတ်မတောင်"
+    assert normalize("Mergui Archipelago").voice == "မြိတ်ကျွန်းစု"
+    assert normalize("မြိတ်မြို့").voice == "မြိတ်မြို့"
+    assert normalize("floating islands").voice == "ကျွန်းမျောများ"
+    assert normalize("fried coconut shavings").voice == "အုန်းဆံကြော်"
+    assert normalize("coconut").voice == "coconut"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
+def test_dawei_labels_and_variants():
+    # Round 60: Dawei / ထားဝယ်မြို့ labels and split
+    # compounds (Burmese + English Wikipedia, CC BY-SA).
+    # Voice only; screen unchanged. Tavoy is the old
+    # English name of the same ထားဝယ်.
+    cases = {
+        "Dawei": "ထားဝယ်",
+        "Tavoy": "ထားဝယ်",
+        "Dawei District": "ထားဝယ်ခရိုင်",
+        "Dawei Township": "ထားဝယ်မြို့နယ်",
+        "Dawei River": "ထားဝယ်မြစ်",
+        "Dawei River estuary": "ထားဝယ်မြစ်ဝ",
+        "Dawei Airport": "ထားဝယ်လေဆိပ်",
+        "Dawei Railway Station": "ထားဝယ်ဘူတာ",
+        "southernmost station": "တောင်ဘက်အစွန်ဆုံး ဘူတာ",
+        "Tenasserim Division": "တနင်္သာရီတိုင်း",
+        "Tenasserim coast": "တနင်္သာရီကမ်းရိုးတန်း",
+        "capital of the Tanintharyi Region":
+            "တနင်္သာရီတိုင်းဒေသကြီးရဲ့ မြို့တော်",
+        "Dawei Special Economic Zone":
+            "ထားဝယ်အထူးစီးပွားရေးဇုန်",
+        "deep-sea port": "ရေနက်ဆိပ်ကမ်း",
+        "deep water port": "ရေနက်ဆိပ်ကမ်း",
+        "industrial estate": "စက်မှုဇုန်",
+        "gas pipeline": "ဓာတ်ငွေ့ပိုက်လိုင်း",
+        "Kanchanaburi Province": "ကန်ချနဘူရီပြည်နယ်",
+        "Maungmagan Beach": "မောင်းမကန်ကမ်းခြေ",
+        "Maungmagan Hot Springs": "မောင်းမကန်ရေပူစမ်း",
+        "Pe Hot Springs": "ပဲရေပူစမ်း",
+        "Shwe Taung Sar Pagoda": "ရွှေတောင်စားစေတီတော်",
+        "Paradise Beach": "ပရဒိသုကမ်းခြေ",
+        "Sin Htauk Beach": "ဆင်ထောင့်ကမ်းခြေ",
+        "Thayet Chaung Waterfall": "သရက်ချောင်းရေတံခွန်",
+        "Sagara City": "သာဂရမြို့ဟောင်း",
+        "Sargara Ancient City": "သာဂရမြို့ဟောင်း",
+        "Dawei people": "ထားဝယ်လူမျိုး",
+        "Tavoyan dialect": "ထားဝယ်ဒေသိယစကား",
+        "Dawegian": "ထားဝယ်သူ ထားဝယ်သား",
+        "Dawei longyis": "ထားဝယ်လုံချည်များ",
+        "Dawei University": "ထားဝယ်တက္ကသိုလ်",
+        "Dawei Education College": "ထားဝယ်ပညာရေးကောလိပ်",
+        "Sukhothai Kingdom": "ဆူခိုထိုင်းနိုင်ငံ",
+        "Ayutthaya Kingdom": "အယုဒ္ဓယနိုင်ငံ",
+        "Toungoo Kingdom": "တောင်ငူနိုင်ငံ",
+        "monsoon season": "မုတ်သုံရာသီ",
+        "dry season": "ခြောက်သွေ့ရာသီ",
+        "wet season": "မိုးရာသီ",
+        "dried fish": "ငါးခြောက်",
+        "betel nuts": "ကွမ်းသီးများ",
+        "cashew nuts": "သီဟိုဠ်စေ့များ",
+        "mangosteen": "မင်းဂွတ်သီး",
+        "durian": "ဒူးရင်းသီး",
+        "teakwood": "ကျွန်းသစ်",
+        "SEZ": "အထူးစီးပွားရေးဇုန်",
+        "135 officially recognized ethnic groups":
+            "တစ်ရာသုံးဆယ့်ငါး တရားဝင် အသိအမှတ်ပြုထားတဲ့ တိုင်းရင်းသားလူမျိုးများ",
+        "ထားဝယ် မြို့": "ထားဝယ်မြို့",
+        "ထားဝယ် ခရိုင်": "ထားဝယ်ခရိုင်",
+        "ထားဝယ် မြစ်": "ထားဝယ်မြစ်",
+        "ထားဝယ် လူမျိုး": "ထားဝယ်လူမျိုး",
+        "ထားဝယ် ပိုးလုံချည်": "ထားဝယ်ပိုးလုံချည်",
+        "သာဂရ မြို့ဟောင်း": "သာဂရမြို့ဟောင်း",
+        "ရှင် ကိုးရှင်": "ရှင်ကိုးရှင်",
+        "မောင်းမကန် ကမ်းခြေ": "မောင်းမကန်ကမ်းခြေ",
+        "ရွှေတောင်စား စေတီတော်": "ရွှေတောင်စားစေတီတော်",
+        "ထားဝယ်မြိုး": "ထားဝယ်မြို့",
+        "ဥဩ အော်သည်": "ဥဩအော်သည်",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: correct forms and earlier rounds intact.
+    assert normalize("ထားဝယ်မြို့").voice == "ထားဝယ်မြို့"
+    assert normalize("Dawei longyi").voice == "ထားဝယ်လုံချည်"
+    assert normalize("Dawei mohinga").voice == "ထားဝယ်မုန့်ဟင်းခါး"
+    assert normalize("Kawthaung").voice == "ကော့သောင်း"
+    assert normalize("Victoria Point").voice == "ဝိတိုရိယပွိုင့်"
+    assert normalize("floating islands").voice == "ကျွန်းမျောများ"
+    assert normalize("coconut").voice == "coconut"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+def test_pathein_labels_and_variants():
+    # Round 61: Pathein / ပုသိမ်မြို့ labels and split
+    # compounds (Burmese + English Wikipedia, CC BY-SA).
+    # Voice only; screen unchanged. Bassein is the old
+    # English name of the same ပုသိမ်; "Mon kingdoms"
+    # is မွန်, never Monday.
+    cases = {
+        "Pathein": "ပုသိမ်",
+        "Bassein": "ပုသိမ်",
+        "Pathein District": "ပုသိမ်ခရိုင်",
+        "Pathein Township": "ပုသိမ်မြို့နယ်",
+        "Pathein River": "ပုသိမ်မြစ်",
+        "Ngawan River": "ငဝန်မြစ်",
+        "Pathein Airport": "ပုသိမ်လေဆိပ်",
+        "Pathein University": "ပုသိမ်တက္ကသိုလ်",
+        "Pathein Education College": "ပုသိမ်ပညာရေးကောလိပ်",
+        "Computer University (Pathein)":
+            "ပုသိမ်ကွန်ပျူတာတက္ကသိုလ်",
+        "Technological University (Pathein)":
+            "ပုသိမ်နည်းပညာတက္ကသိုလ်",
+        "Pathein Cultural Museum": "ပုသိမ်ယဉ်ကျေးမှုပြတိုက်",
+        "Pathein General Hospital": "ပုသိမ်ပြည်သူ့ဆေးရုံကြီး",
+        "Pathein Bridge No.2": "ပုသိမ်တံတား အမှတ် နှစ်",
+        "Pathein Industrial Zone": "ပုသိမ်စက်မှုဇုန်",
+        "Pathein hti": "ပုသိမ်ထီး",
+        "Pathein halawa": "ပုသိမ်ဟာလဝါ",
+        "capital of the Ayeyarwady Region":
+            "ဧရာဝတီတိုင်းဒေသကြီးရဲ့ မြို့တော်",
+        "Ayeyarwady Region": "ဧရာဝတီတိုင်းဒေသကြီး",
+        "Irrawaddy Division": "ဧရာဝတီတိုင်း",
+        "Ayeyarwady River delta": "ဧရာဝတီမြစ်ဝကျွန်းပေါ်",
+        "Shwemokhtaw Pagoda": "ရွှေမုဋ္ဌောဘုရား",
+        "Tagaung Mingala Pagoda": "တကောင်းမင်္ဂလာစေတီ",
+        "Phaung Daw U Pagoda": "ဖောင်တော်ဦး စေတီတော်",
+        "St Peter's Cathedral": "စိန့်ပီတာကက်သီဒရယ်",
+        "Ngwesaung Beach": "ငွေဆောင်ကမ်းခြေ",
+        "Chaungtha Beach": "ချောင်းသာကမ်းခြေ",
+        "Diamond Island": "စိန်ကျွန်း",
+        "Ayar Stadium": "ဧရာအားကစားကွင်း",
+        "6,000-seat": "ခြောက်ထောင် ဆံ့",
+        "Ayeyawady United": "ဧရာဝတီယူနိုက်တက်",
+        "Mon kingdoms": "မွန်နိုင်ငံများ",
+        "Hanthawaddy kingdom": "ဟံသာဝတီနိုင်ငံ",
+        "Bagan Empire": "ပုဂံ အင်ပါယာ",
+        "British colonial period": "ဗြိတိသျှကိုလိုနီခေတ်",
+        "Kalyani inscriptions": "ကလျာဏီကျောက်စာ",
+        "Kusimanagara": "ကုသိမနဂရ",
+        "Thinsawanargara": "သဉ္စဝနာဂရ",
+        "Sri Dhammasoka": "သီရိဓမ္မာသောက",
+        "Parakramabahu I": "ပထမ ပရက္ကမဗာဟု",
+        "Kingdom of Polonnaruwa": "ပိုလောန္နရူဝနိုင်ငံ",
+        "Sithu II": "ဒုတိယ စည်သူ",
+        "Anawrahta": "အနော်ရထာ",
+        "Lower Burma": "မြန်မာပြည်အောက်ပိုင်း",
+        "Arakan Mountains": "ရခိုင်ရိုးမ",
+        "delta port": "မြစ်ဝကျွန်းပေါ်ဆိပ်ကမ်း",
+        "deepwater port": "ရေနက်ဆိပ်ကမ်း",
+        "Buddhist temples": "ဗုဒ္ဓဘာသာဘုရားကျောင်းများ",
+        "urban wards": "မြို့ပြရပ်ကွက်များ",
+        "rice mills": "ဆန်စက်များ",
+        "umbrella workshops": "ထီးအလုပ်ရုံများ",
+        "handmade parasols": "လက်လုပ်ပန်းထီးများ",
+        "sawmills": "သစ်စက်များ",
+        "pottery": "အိုးလုပ်ငန်း",
+        "salt production": "ဆားထုတ်လုပ်မှု",
+        "offshore reef": "ကမ်းလွန်သန္တာကျောက်တန်း",
+        "turtle breeding ground": "လိပ်ဥချသားပေါက်ရာနေရာ",
+        "sesames": "နှမ်း",
+        "groundnuts": "မြေပဲများ",
+        "jute": "ဂုန်လျှော်",
+        "maize": "ပြောင်း",
+        "pulses": "ပဲမျိုးစုံ",
+        "tobacco": "ဆေးရွက်ကြီး",
+        "chilies": "ငရုတ်သီးများ",
+        "banana": "ငှက်ပျောသီး",
+        "tamarind": "မန်ကျည်းသီး",
+        "Letpadan": "လက်ပံတန်း",
+        "Hainggyikyun": "ဟိုင်းကြီးကျွန်း",
+        "Danubyu": "ဓနုဖြူ",
+        "Pyithu Hluttaw": "ပြည်သူ့လွှတ်တော်",
+        "by-election": "ကြားဖြတ်ရွေးကောက်ပွဲ",
+        "Chief Justice": "တရားသူကြီးချုပ်",
+        "Supreme Court": "တရားလွှတ်တော်ချုပ်",
+        "Ba U": "ဘဦး",
+        "Thein Sein": "သိန်းစိန်",
+        "Win Myint": "ဝင်းမြင့်",
+        "ပုသိမ် မြို့": "ပုသိမ်မြို့",
+        "ပုသိမ် ခရိုင်": "ပုသိမ်ခရိုင်",
+        "ပုသိမ် မြစ်": "ပုသိမ်မြစ်",
+        "ပုသိမ် ထီး": "ပုသိမ်ထီး",
+        "ပုသိမ် ဟာလဝါ": "ပုသိမ်ဟာလဝါ",
+        "ဧရာဝတီ တိုင်းဒေသကြီး": "ဧရာဝတီတိုင်းဒေသကြီး",
+        "ငဝန် မြစ်": "ငဝန်မြစ်",
+        "ရွှေမုဋ္ဌော ဘုရား": "ရွှေမုဋ္ဌောဘုရား",
+        "ချောင်းသာ ကမ်းခြေ": "ချောင်းသာကမ်းခြေ",
+        "ငွေဆောင် ကမ်းခြေ": "ငွေဆောင်ကမ်းခြေ",
+        "ကလျာဏီ ကျောက်စာ": "ကလျာဏီကျောက်စာ",
+        "ဟံသာဝတီ နိုင်ငံ": "ဟံသာဝတီနိုင်ငံ",
+        "ပုသိမ်မြိုး": "ပုသိမ်မြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: bare Mon is Monday, bare sesame stays
+    # Latin, earlier rounds intact.
+    assert normalize("Mon").voice == "တနင်္လာနေ့"
+    assert normalize("Mon State").voice == "မွန်ပြည်နယ်"
+    assert normalize("sesame").voice == "sesame"
+    assert normalize("banana stem").voice == "ငှက်ပျောအူ"
+    assert normalize("banana leaves").voice == "ငှက်ပျောရွက်"
+    assert normalize("Irrawaddy delta").voice == \
+        "ဧရာဝတီ မြစ်ဝကျွန်းပေါ်"
+    assert normalize("Dawei").voice == "ထားဝယ်"
+    assert normalize("Tavoy").voice == "ထားဝယ်"
+    assert normalize("Kawthaung").voice == "ကော့သောင်း"
+    assert normalize("coconut").voice == "coconut"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

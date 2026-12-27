@@ -302,3 +302,15 @@
 {"text": "ကတန်ကျွန်းဟာ မြိတ်မြို့ရဲ့ အနောက်ဘက်မှာ ရှိပါတယ်။", "must_say": "ကတန်ကျွန်း", "must_not_say": ["ကတန် ကျွန်း", "King Island"], "note": "Kadan Kyun / King Island, largest island"}
 {"text": "လန်ပိအဏ္ဏဝါအမျိုးသားဥယျာဉ်ဟာ လန်ပိကျွန်းမှာ ရှိပါတယ်။", "must_say": "လန်ပိအဏ္ဏဝါအမျိုးသားဥယျာဉ်", "must_not_say": ["Lampi Marine National Park"], "note": "Lampi Marine National Park; stacked ဏ္ဏ"}
 {"text": "ဆလုံလူမျိုးတွေကို မော်ကင်းလို့လည်း ခေါ်ကြပါတယ်။", "must_say": "ဆလုံလူမျိုး", "must_not_say": ["ဆလုံ လူမျိုး", "Sea Gypsies"], "note": "Moken / Sea Gypsies"}
+{"text": "ကော့သောင်းမြို့ဟာ တောင်ဘက်အစွန်ဆုံး နယ်စပ်မြို့ ဖြစ်ပါတယ်။", "must_say": "ကော့သောင်းမြို့", "must_not_say": ["ကော့သောင်း မြို့", "Kawthaung"], "note": "Kawthaung / Kawthoung, southernmost border town"}
+{"text": "ဝိတိုရိယပွိုင့်ဟာ ကော့သောင်းမြို့ရဲ့ ယခင်အမည် ဖြစ်ပါတယ်။", "must_say": "ဝိတိုရိယပွိုင့်", "must_not_say": ["ဝိတိုရိယ ပွိုင့်", "Victoria Point"], "note": "Victoria Point, Queen Victoria"}
+{"text": "ဘုရင့်နောင်အငူမှာ ဘုရင့်နောင်ရုပ်တု ရှိပါတယ်။", "must_say": "ဘုရင့်နောင်အငူ", "must_not_say": ["ဘုရင့်နောင် အငူ", "Cape Bayin Naung"], "note": "Cape Bayin Naung / Bayintnaung Point"}
+{"text": "ပါချန်မြစ်ဟာ ရနောင်းမြို့နဲ့ ကော့သောင်းမြို့ကြားမှာ စီးဆင်းပါတယ်။", "must_say": "ပါချန်မြစ်", "must_not_say": ["ပါချန် မြစ်", "Pakchan River"], "note": "Pakchan / Kraburi River, Ranong"}
+{"text": "ထားဝယ်မြို့ဟာ တနင်္သာရီတိုင်းဒေသကြီးရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "ထားဝယ်မြို့", "must_not_say": ["ထားဝယ် မြို့", "Tavoy"], "note": "Dawei / Tavoy, Tanintharyi capital"}
+{"text": "မောင်းမကန်ကမ်းခြေဟာ အရှည်ဆုံး အဖြောင့်တန်းဆုံး ကမ်းခြေ ဖြစ်ပါတယ်။", "must_say": "မောင်းမကန်ကမ်းခြေ", "must_not_say": ["မောင်းမကန် ကမ်းခြေ", "Maungmagan Beach"], "note": "Maungmagan Beach"}
+{"text": "ရှင်ကိုးရှင် ဘုရားတွေကို ထားဝယ်မြို့မှာ ဖူးမြော်နိုင်ပါတယ်။", "must_say": "ရှင်ကိုးရှင်", "must_not_say": ["ရှင် ကိုးရှင်"], "note": "Shin Koe Shin pagodas"}
+{"text": "ထားဝယ်ပိုးလုံချည်တွေကို တစ်နိုင်ငံလုံးသို့ တင်ပို့ရောင်းချကြပါတယ်။", "must_say": "ထားဝယ်ပိုးလုံချည်", "must_not_say": ["ထားဝယ် ပိုးလုံချည်", "Dawei longyis"], "note": "Dawei silk longyi"}
+{"text": "ပုသိမ်မြို့ဟာ ဧရာဝတီတိုင်းဒေသကြီးရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "ပုသိမ်မြို့", "must_not_say": ["ပုသိမ် မြို့", "Bassein"], "note": "Pathein / Bassein, Ayeyarwady capital"}
+{"text": "ရွှေမုဋ္ဌောဘုရားကို ပုသိမ်မြို့လယ်မှာ ဖူးမြော်နိုင်ပါတယ်။", "must_say": "ရွှေမုဋ္ဌောဘုရား", "must_not_say": ["ရွှေမုဋ္ဌော ဘုရား", "Shwemokhtaw Pagoda"], "note": "Shwemokhtaw Pagoda, stacked ဋ္ဌ"}
+{"text": "ပုသိမ်ထီးတွေကို တစ်နိုင်ငံလုံးသို့ တင်ပို့ရောင်းချကြပါတယ်။", "must_say": "ပုသိမ်ထီး", "must_not_say": ["ပုသိမ် ထီး", "Pathein hti"], "note": "Pathein hti parasol"}
+{"text": "ငဝန်မြစ်ဟာ ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်မြစ်ခွဲ ဖြစ်ပါတယ်။", "must_say": "ငဝန်မြစ်", "must_not_say": ["ငဝန် မြစ်", "Ngawan River"], "note": "Ngawan / Pathein River"}
