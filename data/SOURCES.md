@@ -728,3 +728,22 @@
   round-62 fixes. Akyab speaks as စစ်တွေ and
   Arakan State/Division as ရခိုင်ပြည်နယ်, the same
   places' Burmese names in the sources.
+
+- Monywa sentences/hard words (added 2026-12-28,
+  round 63) adapted from Burmese Wikipedia
+  "သမ္ဗုဒ္ဓေစေတီ", "မဟာဗောဓိတထောင်" and
+  "ဖိုလ်ဝင်တောင်" (CC BY-SA) and English Wikipedia
+  "Monywa" / "Thanboddhay Pagoda" (CC BY-SA):
+  မုံရွာမြို့, စစ်ကိုင်းတိုင်းဒေသကြီး, ချင်းတွင်းမြစ်,
+  သမ္ဗုဒ္ဓေစေတီ, မိုးညှင်းဆရာတော်, မဟာဗောဓိတထောင်,
+  လေးကျွန်းစကြာ, ဖိုလ်ဝင်တောင်. English labels
+  (largest city in Sagaing Region, Monywa District/
+  Township/University/Airport, Chindwin River,
+  Thanboddhay/Sambuddhe Pagoda, Mohnyin Sayadaw,
+  Bodhi Tataung, Laykyun Sekkya, standing/reclining
+  Buddha, Po Win Taung, sandstone caves, frescoes,
+  hot semi-arid climate, palm sugar, Mon people/
+  language, Budalin, Dabayin, Ye-U, Kin-U, Hkamti,
+  Homalin) and spellings (မုံရွာ မြို့, ချင်းတွင်း မြစ်,
+  သမ္ဗုဒ္ဓေ စေတီ) drove round-63 fixes. Monywa is
+  Sagaing Region's largest city, not its capital.

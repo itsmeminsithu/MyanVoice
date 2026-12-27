@@ -3077,6 +3077,72 @@ def test_sittwe_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_monywa_labels_and_variants():
+    # Round 63 (Burmese Wikipedia သမ္ဗုဒ္ဓေစေတီ /
+    # မဟာဗောဓိတထောင် / ဖိုလ်ဝင်တောင် + English
+    # Wikipedia Monywa / Thanboddhay Pagoda, CC BY-SA).
+    cases = {
+        "largest city in Sagaing Region":
+            "စစ်ကိုင်းတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့",
+        "Sagaing Region": "စစ်ကိုင်းတိုင်းဒေသကြီး",
+        "Monywa": "မုံရွာ",
+        "Monywa District": "မုံရွာခရိုင်",
+        "Monywa Township": "မုံရွာမြို့နယ်",
+        "Monywa University": "မုံရွာတက္ကသိုလ်",
+        "Monywa Airport": "မုံရွာလေဆိပ်",
+        "Chindwin River": "ချင်းတွင်းမြစ်",
+        "River Chindwin": "ချင်းတွင်းမြစ်",
+        "eastern bank of the Chindwin River":
+            "ချင်းတွင်းမြစ်ရဲ့ အရှေ့ဘက်ကမ်း",
+        "Thanboddhay Pagoda": "သမ္ဗုဒ္ဓေစေတီ",
+        "Sambuddhe Pagoda": "သမ္ဗုဒ္ဓေစေတီ",
+        "Mohnyin Thanbuddhe": "မိုးညှင်းသမ္ဗုဒ္ဓေ",
+        "Mohnyin Sayadaw": "မိုးညှင်းဆရာတော်",
+        "Maha Bodhi Tahtaung": "မဟာဗောဓိတထောင်",
+        "Bodhi Tataung": "ဗောဓိတထောင်",
+        "Laykyun Sekkya": "လေးကျွန်းစကြာ",
+        "standing Buddha": "ရပ်တော်မူဘုရား",
+        "reclining Buddha": "လျောင်းတော်မူဘုရား",
+        "Buddha images": "ဗုဒ္ဓဆင်းတုတော်များ",
+        "Po Win Taung": "ဖိုလ်ဝင်တောင်",
+        "Hpo Win Daung": "ဖိုလ်ဝင်တောင်",
+        "sandstone caves": "သဲကျောက်လိုဏ်ဂူများ",
+        "frescoes": "နံရံဆေးရေးပန်းချီများ",
+        "Shwezigon Pagoda": "ရွှေစည်းခုံစေတီ",
+        "hot semi-arid climate":
+            "ပူပြင်းခြောက်သွေ့ရာသီဥတု",
+        "palm sugar": "ထန်းလျက်",
+        "Mon people": "မွန်လူမျိုး",
+        "Mon language": "မွန်ဘာသာ",
+        "Budalin": "ဘုတလင်",
+        "Dabayin": "ဒီပဲယင်း",
+        "Ye-U": "ရေဦး",
+        "Kin-U": "ခင်ဦး",
+        "Hkamti": "ခန္တီး",
+        "Homalin": "ဟုမ္မလင်း",
+        "မုံရွာ မြို့": "မုံရွာမြို့",
+        "မုံရွာ ခရိုင်": "မုံရွာခရိုင်",
+        "ချင်းတွင်း မြစ်": "ချင်းတွင်းမြစ်",
+        "သမ္ဗုဒ္ဓေ စေတီ": "သမ္ဗုဒ္ဓေစေတီ",
+        "မိုးညှင်း ဆရာတော်": "မိုးညှင်းဆရာတော်",
+        "မဟာဗောဓိ တထောင်": "မဟာဗောဓိတထောင်",
+        "ဖိုလ်ဝင် တောင်": "ဖိုလ်ဝင်တောင်",
+        "မုံရွာမြိုး": "မုံရွာမြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: bare Mon stays Monday, generic orange /
+    # images stay Latin, earlier rounds intact.
+    assert normalize("Mon").voice == "တနင်္လာနေ့"
+    assert normalize("orange").voice == "orange"
+    assert normalize("images").voice == "images"
+    assert normalize("Sittwe").voice == "စစ်တွေ"
+    assert normalize("Mawlamyine").voice == "မော်လမြိုင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

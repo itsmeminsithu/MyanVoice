@@ -1056,6 +1056,28 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ပန်း ထီး": "ပန်းထီး",
     "ဆန် စက်များ": "ဆန်စက်များ",
     "ဆန် စက်": "ဆန်စက်",
+    # Monywa (round 63): split compounds, spare visarga.
+    "မုံရွာမြိုး": "မုံရွာမြို့",
+    "မုံရွာ မြို့နယ်": "မုံရွာမြို့နယ်",
+    "မုံရွာ ခရိုင်": "မုံရွာခရိုင်",
+    "မုံရွာ မြို့": "မုံရွာမြို့",
+    "မုံရွာ တက္ကသိုလ်": "မုံရွာတက္ကသိုလ်",
+    "မုံရွာ လေဆိပ်": "မုံရွာလေဆိပ်",
+    "စစ်ကိုင်း တိုင်းဒေသကြီး": "စစ်ကိုင်းတိုင်းဒေသကြီး",
+    "ချင်းတွင်း မြစ်": "ချင်းတွင်းမြစ်",
+    "ချင်းတွင်း မြစ်ကမ်း": "ချင်းတွင်းမြစ်ကမ်း",
+    "သမ္ဗုဒ္ဓေ စေတီတော်": "သမ္ဗုဒ္ဓေစေတီတော်",
+    "သမ္ဗုဒ္ဓေ စေတီ": "သမ္ဗုဒ္ဓေစေတီ",
+    "သမ္ဗုဒ္ဓေ ဘုရား": "သမ္ဗုဒ္ဓေဘုရား",
+    "မိုးညှင်း ဆရာတော်": "မိုးညှင်းဆရာတော်",
+    "မဟာဗောဓိ တထောင်": "မဟာဗောဓိတထောင်",
+    "ဗောဓိ တထောင်": "ဗောဓိတထောင်",
+    "လေးကျွန်း စကြာ": "လေးကျွန်းစကြာ",
+    "ဖိုလ်ဝင် တောင်": "ဖိုလ်ဝင်တောင်",
+    "ဖိုးဝန်း တောင်": "ဖိုးဝန်းတောင်",
+    "ရပ်တော်မူ ဘုရား": "ရပ်တော်မူဘုရား",
+    "လျောင်းတော်မူ ဘုရား": "လျောင်းတော်မူဘုရား",
+    "နံရံ ဆေးရေးပန်းချီ": "နံရံဆေးရေးပန်းချီ",
     # Sittwe (round 62): split compounds, spare visarga.
     "စစ်တွေမြိုး": "စစ်တွေမြို့",
     "စစ်တွေ မြို့နယ်": "စစ်တွေမြို့နယ်",
@@ -1299,6 +1321,11 @@ def _voice_text(text: str) -> str:
                        ("microwave", "မိုက်ခရိုဝေ့ဖ်"),
                        ("instant noodles", "အင်စတန့် ခေါက်ဆွဲ")]:
         text = _sub(rf"\b{loan}\b", word, text, flags=re.I)
+    # Round 63: long Monywa phrase before the Mingun
+    # block's bare Sagaing Region rule below.
+    text = _sub(r"\blargest city in (?:the )?Sagaing Region\b",
+                "စစ်ကိုင်းတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့",
+                text, flags=re.I)
     # Mingun labels (round 53, Burmese Wikipedia
     # "မင်းကွန်းမြို့" + English Wikipedia "Mingun",
     # CC BY-SA): spoken Burmese, voice only. Before
@@ -1359,6 +1386,86 @@ def _voice_text(text: str) -> str:
             ("chinthe", "ခြင်္သေ့"),
             ("Sagaing", "စစ်ကိုင်း"),
             ("Mingun", "မင်းကွန်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Monywa labels (round 63, Burmese Wikipedia
+    # "သမ္ဗုဒ္ဓေစေတီ" + "မဟာဗောဓိတထောင်" +
+    # "ဖိုလ်ဝင်တောင်" and English Wikipedia
+    # "Monywa"/"Thanboddhay Pagoda", CC BY-SA):
+    # spoken Burmese, voice only. Placed before the
+    # Sittwe block so long phrases (largest city in
+    # Sagaing Region, Mon people/language) win over
+    # bare Sagaing / Mon=Monday rules. Monywa is
+    # Sagaing Region's largest city, not its capital
+    # (that is Sagaing), so no capital mapping is
+    # added. Shwe Ba Taung Burmese spelling
+    # unverified, left unmapped rather than guessed.
+    for loan, word in [
+            ("largest city in Sagaing Region",
+             "စစ်ကိုင်းတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့"),
+            ("largest city in the Sagaing Region",
+             "စစ်ကိုင်းတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့"),
+            ("eastern bank of the Chindwin River",
+             "ချင်းတွင်းမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            ("eastern bank of the River Chindwin",
+             "ချင်းတွင်းမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            ("Maha Bodhi Tahtaung", "မဟာဗောဓိတထောင်"),
+            ("Maha Bodhi Tataung", "မဟာဗောဓိတထောင်"),
+            ("Bodhi Tahtaung", "ဗောဓိတထောင်"),
+            ("Bodhi Tataung", "ဗောဓိတထောင်"),
+            ("Laykyun Sekkya", "လေးကျွန်းစကြာ"),
+            ("Thanboddhay Pagoda", "သမ္ဗုဒ္ဓေစေတီ"),
+            ("Sambuddhe Pagoda", "သမ္ဗုဒ္ဓေစေတီ"),
+            ("Thambuddhe Pagoda", "သမ္ဗုဒ္ဓေစေတီ"),
+            ("Thanbuddhe Pagoda", "သမ္ဗုဒ္ဓေစေတီ"),
+            ("Mohnyin Thanbuddhe", "မိုးညှင်းသမ္ဗုဒ္ဓေ"),
+            ("Mohnyin Sayadaw", "မိုးညှင်းဆရာတော်"),
+            ("Moehnyin Sayadaw", "မိုးညှင်းဆရာတော်"),
+            ("Thambuddhei Sayadaw", "သမ္ဗုဒ္ဓေဆရာတော်"),
+            ("Shwezigon Pagoda", "ရွှေစည်းခုံစေတီ"),
+            ("Hsutaungpyae Pagoda", "ဆုတောင်းပြည့်စေတီ"),
+            ("Phowintaung Cave Complex",
+             "ဖိုလ်ဝင်တောင်လိုဏ်ဂူများ"),
+            ("Hpo Win Daung", "ဖိုလ်ဝင်တောင်"),
+            ("Po Win Taung", "ဖိုလ်ဝင်တောင်"),
+            ("Phowintaung", "ဖိုလ်ဝင်တောင်"),
+            ("Monywa University", "မုံရွာတက္ကသိုလ်"),
+            ("Monywa District", "မုံရွာခရိုင်"),
+            ("Monywa Township", "မုံရွာမြို့နယ်"),
+            ("Monywa Airport", "မုံရွာလေဆိပ်"),
+            ("Chindwin River", "ချင်းတွင်းမြစ်"),
+            ("River Chindwin", "ချင်းတွင်းမြစ်"),
+            ("Chindwin valley", "ချင်းတွင်းမြစ်ဝှမ်း"),
+            ("Sagaing Region", "စစ်ကိုင်းတိုင်းဒေသကြီး"),
+            ("standing Buddha statue",
+             "ရပ်တော်မူဗုဒ္ဓရုပ်ပွားတော်"),
+            ("standing Buddha", "ရပ်တော်မူဘုရား"),
+            ("reclining Buddha", "လျောင်းတော်မူဘုရား"),
+            ("hot semi-arid climate",
+             "ပူပြင်းခြောက်သွေ့ရာသီဥတု"),
+            ("semi-arid climate", "ခြောက်သွေ့ရာသီဥတု"),
+            ("Dry Valley", "အပူပိုင်းခြောက်သွေ့ဒေသ"),
+            ("sandstone caves", "သဲကျောက်လိုဏ်ဂူများ"),
+            ("sandstone cave", "သဲကျောက်လိုဏ်ဂူ"),
+            ("timber trade", "သစ်ကုန်သွယ်ရေး"),
+            ("palm sugar", "ထန်းလျက်"),
+            ("Mon people", "မွန်လူမျိုး"),
+            ("Mon language", "မွန်ဘာသာ"),
+            ("Mandalay-Budalin railway",
+             "မန္တလေး-ဘုတလင်ရထားလမ်း"),
+            ("Budalin", "ဘုတလင်"),
+            ("Dabayin", "ဒီပဲယင်း"),
+            ("Ye-U", "ရေဦး"),
+            ("Kin-U", "ခင်ဦး"),
+            ("Hkamti", "ခန္တီး"),
+            ("Homalin", "ဟုမ္မလင်း"),
+            ("Yinmarpin", "ယင်းမာပင်"),
+            ("Salingyi", "ဆားလင်းကြီး"),
+            ("Kalay", "ကလေး"),
+            ("frescoes", "နံရံဆေးရေးပန်းချီများ"),
+            ("fresco", "နံရံဆေးရေးပန်းချီ"),
+            ("shipbuilding", "သင်္ဘောတည်ဆောက်ရေး"),
+            ("oranges", "လိမ္မော်သီးများ"),
+            ("beans", "ပဲများ")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Sittwe labels (round 62, Burmese Wikipedia
     # "စစ်တွေမြို့" + "ကုလားတန်မြစ်" and English

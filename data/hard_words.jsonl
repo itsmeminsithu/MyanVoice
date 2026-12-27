@@ -318,3 +318,7 @@
 {"text": "အံတော်ဓာတ်စေတီကို စစ်တွေမြို့အနောက်ဘက်မှာ ဖူးမြော်နိုင်ပါတယ်။", "must_say": "အံတော်ဓာတ်စေတီ", "must_not_say": ["အံတော်ဓာတ် စေတီ", "Ahkyaib-daw"], "note": "Ahkyaib-daw pagoda, jawbone relic"}
 {"text": "ကုလားတန်မြစ်ဟာ ဘင်္ဂလားပင်လယ်အော်ထဲသို့ စီးဝင်ပါတယ်။", "must_say": "ကုလားတန်မြစ်", "must_not_say": ["ကုလားတန် မြစ်", "Kaladan River"], "note": "Kaladan River, Bay of Bengal"}
 {"text": "ရွှေမင်းဂံဆိပ်ကမ်းကနေ ကုန်ပစ္စည်းတွေ တင်ပို့ကြပါတယ်။", "must_say": "ရွှေမင်းဂံဆိပ်ကမ်း", "must_not_say": ["ရွှေမင်းဂံ ဆိပ်ကမ်း", "Shwe Min Gan Port"], "note": "Shwe Min Gan Port"}
+{"text": "မုံရွာမြို့ဟာ စစ်ကိုင်းတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့ ဖြစ်ပါတယ်။", "must_say": "မုံရွာမြို့", "must_not_say": ["မုံရွာ မြို့", "Monywa"], "note": "Monywa, largest city in Sagaing Region"}
+{"text": "သမ္ဗုဒ္ဓေစေတီကို မိုးညှင်းဆရာတော်ကြီး တည်ထားခဲ့ပါတယ်။", "must_say": "သမ္ဗုဒ္ဓေစေတီ", "must_not_say": ["သမ္ဗုဒ္ဓေ စေတီ", "Thanboddhay Pagoda"], "note": "Thanboddhay / Sambuddhe Pagoda"}
+{"text": "ချင်းတွင်းမြစ်ဟာ မုံရွာမြို့ရဲ့ အနောက်ဘက်ကနေ စီးဆင်းပါတယ်။", "must_say": "ချင်းတွင်းမြစ်", "must_not_say": ["ချင်းတွင်း မြစ်", "Chindwin River"], "note": "Chindwin River"}
+{"text": "မဟာဗောဓိတထောင်မှာ လေးကျွန်းစကြာ ရပ်တော်မူဘုရားကြီး ရှိပါတယ်။", "must_say": "မဟာဗောဓိတထောင်", "must_not_say": ["မဟာဗောဓိ တထောင်", "Bodhi Tataung"], "note": "Maha Bodhi Tahtaung, Laykyun Sekkya"}
