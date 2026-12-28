@@ -1056,6 +1056,31 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ပန်း ထီး": "ပန်းထီး",
     "ဆန် စက်များ": "ဆန်စက်များ",
     "ဆန် စက်": "ဆန်စက်",
+    # Myitkyina (round 64): split compounds, spare visarga.
+    "မြစ်ကြီးနားမြိုး": "မြစ်ကြီးနားမြို့",
+    "မြစ်ကြီးနား မြို့နယ်": "မြစ်ကြီးနားမြို့နယ်",
+    "မြစ်ကြီးနား ခရိုင်": "မြစ်ကြီးနားခရိုင်",
+    "မြစ်ကြီးနား မြို့": "မြစ်ကြီးနားမြို့",
+    "မြစ်ကြီးနား တက္ကသိုလ်": "မြစ်ကြီးနားတက္ကသိုလ်",
+    "မြစ်ကြီးနား လေဆိပ်": "မြစ်ကြီးနားလေဆိပ်",
+    "မြစ်ကြီးနား ဘူတာ": "မြစ်ကြီးနားဘူတာ",
+    "ကချင် ပြည်နယ်": "ကချင်ပြည်နယ်",
+    "ကချင် လူမျိုး": "ကချင်လူမျိုး",
+    "ကချင် ဘာသာ": "ကချင်ဘာသာ",
+    "မေခ မြစ်": "မေခမြစ်",
+    "မလိခ မြစ်": "မလိခမြစ်",
+    "မြစ်ဆုံ ဒေသ": "မြစ်ဆုံဒေသ",
+    "မြစ်ဆုံ တာတမံ": "မြစ်ဆုံတာတမံ",
+    "လီဒို လမ်းမကြီး": "လီဒိုလမ်းမကြီး",
+    "ဝိုင်းမော် မြို့": "ဝိုင်းမော်မြို့",
+    "ဗန်းမော် မြို့": "ဗန်းမော်မြို့",
+    "ပူတာအို မြို့": "ပူတာအိုမြို့",
+    "ဖားကန့် မြို့": "ဖားကန့်မြို့",
+    "မိုးကောင်း မြို့": "မိုးကောင်းမြို့",
+    "ဆွမ်ပရာဘွမ် မြို့": "ဆွမ်ပရာဘွမ်မြို့",
+    "တနိုင်း မြို့": "တနိုင်းမြို့",
+    "ကာမိုင်း မြို့": "ကာမိုင်းမြို့",
+    "ဆုတောင်းပြည့် စေတီ": "ဆုတောင်းပြည့်စေတီ",
     # Monywa (round 63): split compounds, spare visarga.
     "မုံရွာမြိုး": "မုံရွာမြို့",
     "မုံရွာ မြို့နယ်": "မုံရွာမြို့နယ်",
@@ -1273,6 +1298,11 @@ def _voice_text(text: str) -> str:
     # Version label v1.2.3: the v is ဗားရှင်း, never dropped silently;
     # V8 (no dot) is an engine, not a version.
     text = _sub(r"\bv(?=\d+\.\d)", "ဗားရှင်း ", text, flags=re.I)
+    # World War I/II are names, claimed before the roman
+    # numeral rule below turns them into War တစ်/နှစ်
+    # (round 64, Myitkyina history).
+    text = _sub(r"\bWorld War II\b", "ဒုတိယကမ္ဘာစစ်", text, flags=re.I)
+    text = _sub(r"\bWorld War I\b", "ပထမကမ္ဘာစစ်", text, flags=re.I)
     # Roman numerals after a label word (Chapter IV, အခန်း IV,
     # World War II): spoken as the number. Uppercase only, so the
     # pronoun "I" and letter names are safe.
@@ -1386,6 +1416,95 @@ def _voice_text(text: str) -> str:
             ("chinthe", "ခြင်္သေ့"),
             ("Sagaing", "စစ်ကိုင်း"),
             ("Mingun", "မင်းကွန်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Myitkyina labels (round 64, Burmese Wikipedia
+    # "မြစ်ကြီးနားမြို့" + "မြစ်ဆုံဒေသ" and English
+    # Wikipedia "Myitkyina" / "Myitsone Dam", CC BY-SA):
+    # spoken Burmese, voice only. Mali Hka is မလိခ and
+    # N'mai Hka is မေခ (do not swap). Mohnyin already
+    # speaks as မိုးညှင်း from round 63 (same spelling for
+    # the town and the sayadaw). Geis transliteration
+    # unverified, left unmapped rather than guessed.
+    for loan, word in [
+            ("capital city of Kachin State",
+             "ကချင်ပြည်နယ်ရဲ့ မြို့တော်"),
+            ("capital of Kachin State",
+             "ကချင်ပြည်နယ်ရဲ့ မြို့တော်"),
+            ("capital of the Kachin State",
+             "ကချင်ပြည်နယ်ရဲ့ မြို့တော်"),
+            ("Kachin State Cultural Museum",
+             "ကချင်ပြည်နယ်ယဉ်ကျေးမှုပြတိုက်"),
+            ("Kachin Baptist Convention",
+             "ကချင်နှစ်ခြင်းခရစ်ယာန်အသင်းချုပ်"),
+            ("Kachin Independence Army",
+             "ကချင်လွတ်လပ်ရေးတပ်မတော်"),
+            ("Computer University, Myitkyina",
+             "မြစ်ကြီးနားကွန်ပျူတာတက္ကသိုလ်"),
+            ("Technological University, Myitkyina",
+             "မြစ်ကြီးနားနည်းပညာတက္ကသိုလ်"),
+            ("Myitkyina Education College",
+             "မြစ်ကြီးနားပညာရေးကောလိပ်"),
+            ("Myitkyina General Hospital",
+             "မြစ်ကြီးနားပြည်သူ့ဆေးရုံကြီး"),
+            ("Myitkyina railway station",
+             "မြစ်ကြီးနားဘူတာ"),
+            ("Mandalay-Myitkyina Railway",
+             "မန္တလေး-မြစ်ကြီးနားရထားလမ်း"),
+            ("Myitkyina-Tanai-India road",
+             "မြစ်ကြီးနား-တနိုင်း-အိန္ဒိယလမ်း"),
+            ("Battle of Myitkyina", "မြစ်ကြီးနားတိုက်ပွဲ"),
+            ("Myitkyina University", "မြစ်ကြီးနားတက္ကသိုလ်"),
+            ("Myitkyina District", "မြစ်ကြီးနားခရိုင်"),
+            ("Myitkyina Township", "မြစ်ကြီးနားမြို့နယ်"),
+            ("Myitkyina Airport", "မြစ်ကြီးနားလေဆိပ်"),
+            ("northernmost railway terminus",
+             "မြောက်ဘက်အကျဆုံး မီးရထားလမ်းဆုံး"),
+            ("northernmost river port",
+             "မြောက်ဘက်အကျဆုံး မြစ်ဆိပ်ကမ်း"),
+            ("railway terminus", "မီးရထားလမ်းဆုံး"),
+            ("river confluence", "မြစ်ဆုံ"),
+            ("two headstreams", "မြစ်ဖျားနှစ်သွယ်"),
+            ("headstreams", "မြစ်ဖျားများ"),
+            ("Myitsone Dam", "မြစ်ဆုံတာတမံ"),
+            ("Myit-sone", "မြစ်ဆုံ"),
+            ("Myit-son", "မြစ်ဆုံ"),
+            ("Myitsone", "မြစ်ဆုံ"),
+            ("Mali River", "မလိခမြစ်"),
+            ("N'mai River", "မေခမြစ်"),
+            ("Mali Hka", "မလိခမြစ်"),
+            ("N'mai Hka", "မေခမြစ်"),
+            ("Ledo Road", "လီဒိုလမ်းမကြီး"),
+            ("near the big river", "မြစ်ကြီးအနီး"),
+            ("World War II", "ဒုတိယကမ္ဘာစစ်"),
+            ("Second World War", "ဒုတိယကမ္ဘာစစ်"),
+            ("World War I", "ပထမကမ္ဘာစစ်"),
+            ("First World War", "ပထမကမ္ဘာစစ်"),
+            ("humid subtropical climate",
+             "စိုစွတ်အပူလျော့ပိုင်းရာသီဥတု"),
+            ("tropical savanna climate",
+             "အပူပိုင်းဆဗားနားရာသီဥတု"),
+            ("natural resources", "သဘာဝသယံဇာတများ"),
+            ("business center", "စီးပွားရေးအချက်အချာ"),
+            ("business centre", "စီးပွားရေးအချက်အချာ"),
+            ("Kachin State", "ကချင်ပြည်နယ်"),
+            ("Kachin people", "ကချင်လူမျိုး"),
+            ("Kachin language", "ကချင်ဘာသာ"),
+            ("Jinghpaw", "ဂျိန်းဖော"),
+            ("Waingmaw", "ဝိုင်းမော်"),
+            ("Bhamo", "ဗန်းမော်"),
+            ("Hpakant", "ဖားကန့်"),
+            ("Mogaung", "မိုးကောင်း"),
+            ("Sumprabum", "ဆွမ်ပရာဘွမ်"),
+            ("Tanai", "တနိုင်း"),
+            ("Kamaing", "ကာမိုင်း"),
+            ("Chipwi", "ချီဖွေ"),
+            ("Laiza", "လိုင်ဇာ"),
+            ("Mandalay-Lashio Railway",
+             "မန္တလေးလားရှိုး ရထားလမ်း"),
+            ("Lashio", "လားရှိုး"),
+            ("amber", "ပယင်း"),
+            ("gold", "ရွှေ"),
+            ("Myitkyina", "မြစ်ကြီးနား")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Monywa labels (round 63, Burmese Wikipedia
     # "သမ္ဗုဒ္ဓေစေတီ" + "မဟာဗောဓိတထောင်" +

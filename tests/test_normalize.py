@@ -436,7 +436,7 @@ def test_round13_asean_roman_ip_emoji_slang():
     # Roman numerals after a label word; pronoun I stays Latin.
     assert normalize("အခန်း IV").voice == "အခန်း လေး"
     assert normalize("Chapter IV").voice == "အခန်း လေး"
-    assert normalize("World War II").voice == "World War နှစ်"
+    assert normalize("World War II").voice == "ဒုတိယကမ္ဘာစစ်"  # round 64: name, not War+နှစ်
     assert normalize("I am here").voice == "I am here"
     # Loanwords in Burmese sounds; addresses keep အက်/ဒေါ့.
     assert normalize("e-mail ပို့ပါ").voice == "အီးမေးလ် ပို့ပါ"
@@ -3140,6 +3140,76 @@ def test_monywa_labels_and_variants():
     assert normalize("images").voice == "images"
     assert normalize("Sittwe").voice == "စစ်တွေ"
     assert normalize("Mawlamyine").voice == "မော်လမြိုင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
+
+def test_myitkyina_labels_and_variants():
+    # Round 64 (Burmese Wikipedia မြစ်ကြီးနားမြို့ /
+    # မြစ်ဆုံဒေသ + English Wikipedia Myitkyina /
+    # Myitsone Dam, CC BY-SA). Mali Hka is မလိခ and
+    # N'mai Hka is မေခ; they must not be swapped.
+    cases = {
+        "Myitkyina": "မြစ်ကြီးနား",
+        "capital city of Kachin State":
+            "ကချင်ပြည်နယ်ရဲ့ မြို့တော်",
+        "capital of Kachin State":
+            "ကချင်ပြည်နယ်ရဲ့ မြို့တော်",
+        "Kachin State": "ကချင်ပြည်နယ်",
+        "Myitkyina District": "မြစ်ကြီးနားခရိုင်",
+        "Myitkyina Township": "မြစ်ကြီးနားမြို့နယ်",
+        "Myitkyina Airport": "မြစ်ကြီးနားလေဆိပ်",
+        "Myitkyina University": "မြစ်ကြီးနားတက္ကသိုလ်",
+        "Computer University, Myitkyina":
+            "မြစ်ကြီးနားကွန်ပျူတာတက္ကသိုလ်",
+        "Myitsone": "မြစ်ဆုံ",
+        "Myit-son": "မြစ်ဆုံ",
+        "Myitsone Dam": "မြစ်ဆုံတာတမံ",
+        "Mali River": "မလိခမြစ်",
+        "N'mai River": "မေခမြစ်",
+        "Mali Hka": "မလိခမြစ်",
+        "N'mai Hka": "မေခမြစ်",
+        "Ledo Road": "လီဒိုလမ်းမကြီး",
+        "northernmost river port":
+            "မြောက်ဘက်အကျဆုံး မြစ်ဆိပ်ကမ်း",
+        "railway terminus": "မီးရထားလမ်းဆုံး",
+        "near the big river": "မြစ်ကြီးအနီး",
+        "Kachin people": "ကချင်လူမျိုး",
+        "Kachin language": "ကချင်ဘာသာ",
+        "Jinghpaw": "ဂျိန်းဖော",
+        "Waingmaw": "ဝိုင်းမော်",
+        "Bhamo": "ဗန်းမော်",
+        "Hpakant": "ဖားကန့်",
+        "Mogaung": "မိုးကောင်း",
+        "Sumprabum": "ဆွမ်ပရာဘွမ်",
+        "Tanai": "တနိုင်း",
+        "Chipwi": "ချီဖွေ",
+        "Laiza": "လိုင်ဇာ",
+        "Lashio": "လားရှိုး",
+        "amber": "ပယင်း",
+        "Battle of Myitkyina": "မြစ်ကြီးနားတိုက်ပွဲ",
+        "World War II": "ဒုတိယကမ္ဘာစစ်",
+        "World War I": "ပထမကမ္ဘာစစ်",
+        "မြစ်ကြီးနား မြို့": "မြစ်ကြီးနားမြို့",
+        "မြစ်ကြီးနား ခရိုင်": "မြစ်ကြီးနားခရိုင်",
+        "ကချင် လူမျိုး": "ကချင်လူမျိုး",
+        "မေခ မြစ်": "မေခမြစ်",
+        "မလိခ မြစ်": "မလိခမြစ်",
+        "မြစ်ဆုံ ဒေသ": "မြစ်ဆုံဒေသ",
+        "လီဒို လမ်းမကြီး": "လီဒိုလမ်းမကြီး",
+        "မြစ်ကြီးနားမြိုး": "မြစ်ကြီးနားမြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: roman numerals after other labels and
+    # earlier rounds stay intact.
+    assert normalize("Chapter IV").voice == "အခန်း လေး"
+    assert normalize("Monywa").voice == "မုံရွာ"
+    assert normalize("Mohnyin Sayadaw").voice == \
+        "မိုးညှင်းဆရာတော်"
+    assert normalize("Mon").voice == "တနင်္လာနေ့"
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 

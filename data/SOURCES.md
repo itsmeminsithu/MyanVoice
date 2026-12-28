@@ -747,3 +747,21 @@
   Homalin) and spellings (မုံရွာ မြို့, ချင်းတွင်း မြစ်,
   သမ္ဗုဒ္ဓေ စေတီ) drove round-63 fixes. Monywa is
   Sagaing Region's largest city, not its capital.
+
+- Myitkyina sentences/hard words (added 2026-12-28,
+  round 64) adapted from Burmese Wikipedia
+  "မြစ်ကြီးနားမြို့" and "မြစ်ဆုံဒေသ" (CC BY-SA) and
+  English Wikipedia "Myitkyina" / "Myitsone Dam"
+  (CC BY-SA): မြစ်ကြီးနားမြို့, ကချင်ပြည်နယ်,
+  မေခမြစ်, မလိခမြစ်, မြစ်ဆုံဒေသ, လီဒိုလမ်းမကြီး,
+  ဝိုင်းမော်မြို့, ဗန်းမော်, ပူတာအို, ဖားကန့်,
+  မိုးကောင်း, ဆွမ်ပရာဘွမ်, တနိုင်း, ကာမိုင်း.
+  English labels (capital of Kachin State, Myitkyina
+  District/Township/Airport/University, Myitsone,
+  Mali/N'mai River, Ledo Road, northernmost river
+  port / railway terminus, Kachin people/language,
+  Jinghpaw, Waingmaw, Bhamo, Hpakant, amber,
+  Battle of Myitkyina, World War II) and spellings
+  (မြစ်ကြီးနား မြို့, မေခ မြစ်, မလိခ မြစ်,
+  မြစ်ဆုံ ဒေသ) drove round-64 fixes. Mali Hka is
+  မလိခ and N'mai Hka is မေခ; they must not be swapped.
