@@ -326,3 +326,30 @@
 {"text": "မေခမြစ်နဲ့ မလိခမြစ် ပေါင်းဆုံရာကို မြစ်ဆုံလို့ ခေါ်ပါတယ်။", "must_say": "မြစ်ဆုံ", "must_not_say": ["မြစ် ဆုံ", "Myitsone"], "note": "Myitsone confluence, Mali/N'mai"}
 {"text": "မလိခမြစ်နဲ့ မေခမြစ်ဟာ ဧရာဝတီမြစ်ရဲ့ မြစ်ဖျားနှစ်သွယ် ဖြစ်ပါတယ်။", "must_say": "မလိခမြစ်", "must_not_say": ["မလိခ မြစ်", "Mali River"], "note": "Mali Hka is မလိခ, N'mai Hka is မေခ"}
 {"text": "လီဒိုလမ်းမကြီးဟာ ဒုတိယကမ္ဘာစစ်အတွင်း အရေးပါခဲ့ပါတယ်။", "must_say": "လီဒိုလမ်းမကြီး", "must_not_say": ["လီဒို လမ်းမကြီး", "Ledo Road"], "note": "Ledo Road, World War II"}
+{"text": "ဟားခါးမြို့ဟာ ချင်းပြည်နယ်ရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "ဟားခါးမြို့", "must_not_say": ["ဟားခါး မြို့", "Hakha"], "note": "Hakha, capital of Chin State"}
+{"text": "ဟားခါးမြို့ဟာ ရွန်းတောင်ခြေမှာ တည်ရှိပါတယ်။", "must_say": "ရွန်းတောင်", "must_not_say": ["ရွန်း တောင်", "Rung Tlang"], "note": "Rung Tlang / Mt. Rung is ရွန်းတောင်"}
+{"text": "ချင်းတောင်တန်းဟာ ချင်းပြည်နယ်ရဲ့ ထင်ရှားတဲ့ တောင်တန်း ဖြစ်ပါတယ်။", "must_say": "ချင်းတောင်တန်း", "must_not_say": ["ချင်း တောင်တန်း", "Chin Hills"], "note": "Chin Hills; bare Chin stays Latin"}
+{"text": "ရိဒ်ရေကန်ဟာ အသည်းပုံသဏ္ဌာန် ရှိပါတယ်။", "must_say": "ရိဒ်ရေကန်", "must_not_say": ["ရိဒ် ရေကန်", "Rih Lake"], "note": "heart-shaped Rih Lake / Rih Dil"}
+{"text": "လွိုင်ကော်မြို့ဟာ ကယားပြည်နယ်ရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "လွိုင်ကော်မြို့", "must_not_say": ["လွိုင်ကော် မြို့", "Loikaw"], "note": "Loikaw, capital of Kayah State"}
+{"text": "ဘီလူးချောင်းဟာ သံလွင်မြစ်ဆီ စီးဝင်ပါတယ်။", "must_say": "ဘီလူးချောင်း", "must_not_say": ["ဘီလူး ချောင်း", "Balu Chaung"], "note": "Balu Chaung / Baluchaung River"}
+{"text": "လောပိတဆည်ကနေ ရေအားလျှပ်စစ် ထုတ်လုပ်ပါတယ်။", "must_say": "လောပိတဆည်", "must_not_say": ["လောပိတ ဆည်", "Lawpita Dam"], "note": "Lawpita Dam, hydropower"}
+{"text": "ကယားပြည်နယ်ကို ယခင်က ကရင်နီပြည်နယ်လို့ ခေါ်ပါတယ်။", "must_say": "ကယားပြည်နယ်", "must_not_say": ["ကယား ပြည်နယ်", "Karenni State"], "note": "Karenni State is the former name"}
+{"text": "တောင်ကြီးမြို့ဟာ ရှမ်းပြည်နယ်ရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "တောင်ကြီးမြို့", "must_not_say": ["တောင်ကြီး မြို့", "Taunggyi"], "note": "Taunggyi, capital of Shan State"}
+{"text": "တောင်ကြီးခရိုင်မှာ ရပ်စောက်မြို့နယ် ပါဝင်ပါတယ်။", "must_say": "ရပ်စောက်မြို့နယ်", "must_not_say": ["ရပ်စောက် မြို့နယ်", "Lawksawk Township"], "note": "Lawksawk/Yatsawk is ရပ်စောက်"}
+{"text": "ဟဲဟိုးလေဆိပ်ကနေ တောင်ကြီးမြို့ကို သွားနိုင်ပါတယ်။", "must_say": "ဟဲဟိုးလေဆိပ်", "must_not_say": ["ဟဲဟိုး လေဆိပ်", "Heho Airport"], "note": "Heho Airport serves Taunggyi"}
+{"text": "ရှမ်းကုန်းပြင်မြင့်ဟာ မြန်မာနိုင်ငံ အရှေ့ဘက်မှာ တည်ရှိပါတယ်။", "must_say": "ရှမ်းကုန်းပြင်မြင့်", "must_not_say": ["ရှမ်း ကုန်းပြင်မြင့်", "Shan Plateau"], "note": "Shan Plateau; bare Shan stays Latin"}
+{"text": "မကွေးမြို့ဟာ မကွေးတိုင်းဒေသကြီးရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "မကွေးမြို့", "must_not_say": ["မကွေး မြို့", "Magway"], "note": "Magway/Magwe, capital of Magway Region"}
+{"text": "ပခုက္ကူမြို့ဟာ မကွေးတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့ ဖြစ်ပါတယ်။", "must_say": "ပခုက္ကူ", "must_not_say": ["ပခုက္ကူ မြို့", "Pakokku"], "note": "Pakokku, largest city of Magway Region"}
+{"text": "မြသလွန်စေတီဟာ မကွေးမြို့မှာ တည်ရှိပါတယ်။", "must_say": "မြသလွန်စေတီ", "must_not_say": ["မြသလွန် စေတီ", "Myathalun Pagoda"], "note": "Myathalun Pagoda, Magway"}
+{"text": "ရေနံချောင်းမြို့ဟာ ရေနံထွက်ရာ မြို့ ဖြစ်ပါတယ်။", "must_say": "ရေနံချောင်း", "must_not_say": ["ရေနံချောင်း မြို့", "Yenangyaung"], "note": "Yenangyaung oil town"}
+{"text": "နေပြည်တော်ဟာ မြန်မာနိုင်ငံရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "နေပြည်တော်", "must_not_say": ["နေပြည်တော် မြို့", "Naypyidaw"], "note": "Naypyidaw / Nay Pyi Taw, capital of Myanmar"}
+{"text": "နေပြည်တော်ပြည်ထောင်စုနယ်မြေမှာ မြို့နယ် ရှစ်ခု ရှိပါတယ်။", "must_say": "ပြည်ထောင်စုနယ်မြေ", "must_not_say": ["ပြည်ထောင်စု နယ်မြေ", "Union Territory"], "note": "Naypyidaw Union Territory, 8 townships"}
+{"text": "ဥပ္ပါတသန္တိစေတီတော်ဟာ နေပြည်တော်မှာ တည်ရှိပါတယ်။", "must_say": "ဥပ္ပါတသန္တိစေတီတော်", "must_not_say": ["ဥပ္ပါတသန္တိ စေတီ", "Uppatasanti Pagoda"], "note": "Uppatasanti / Peace Pagoda, stacked kinzi"}
+{"text": "ပျဉ်းမနားမြို့နယ်ဟာ နေပြည်တော်မှာ ပါဝင်ပါတယ်။", "must_say": "ပျဉ်းမနားမြို့နယ်", "must_not_say": ["ပျဉ်းမနား မြို့နယ်", "Pyinmana Township"], "note": "Pyinmana Township"}
+{"text": "ပဲခူးမြို့ဟာ ပဲခူးတိုင်းဒေသကြီးရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "ပဲခူးတိုင်းဒေသကြီး", "must_not_say": ["ပဲခူး တိုင်း", "Bago Region", "Pegu"], "note": "Bago, capital of Bago Region (formerly Pegu)"}
+{"text": "ရွှေမော်ဓောစေတီတော်ဟာ ပဲခူးမြို့မှာ တည်ရှိပါတယ်။", "must_say": "ရွှေမော်ဓောစေတီတော်", "must_not_say": ["ရွှေမောဓော", "Shwemawdaw Pagoda"], "note": "Shwemawdaw Pagoda, tallest in Myanmar; standard spelling ရွှေမော်ဓော"}
+{"text": "သာယာဝတီခရိုင်ဟာ ပဲခူးတိုင်းဒေသကြီးမှာ ပါဝင်ပါတယ်။", "must_say": "သာယာဝတီခရိုင်", "must_not_say": ["Thayarwady", "Tharrawaddy"], "note": "Thayarwady / Tharrawaddy District"}
+{"text": "နတ်တလင်းမြို့နယ်ဟာ နတ်တလင်းခရိုင်မှာ ပါဝင်ပါတယ်။", "must_say": "နတ်တလင်းမြို့နယ်", "must_not_say": ["နတ်တလင်း မြို့နယ်", "Nattalin Township"], "note": "Nattalin Township, split 2022"}
+{"text": "ကျိုင်းတုံမြို့ဟာ ရှမ်းပြည်နယ်အရှေ့ပိုင်းရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "ကျိုင်းတုံမြို့", "must_not_say": ["Kengtung", "Kyaingtong"], "note": "Kengtung/Kyaingtong, capital of eastern Shan State"}
+{"text": "တာချီလိတ်မြို့ဟာ ရွှေတြိဂံဒေသမှာ တည်ရှိပါတယ်။", "must_say": "တာချီလိတ်မြို့", "must_not_say": ["Tachileik", "Tachilek"], "note": "Tachileik/Tachilek border town, Golden Triangle"}
+{"text": "မိုင်းဆတ်ခရိုင်ဟာ ရှမ်းပြည်နယ်အရှေ့ပိုင်းမှာ ပါဝင်ပါတယ်။", "must_say": "မိုင်းဆတ်ခရိုင်", "must_not_say": ["Mong Hsat", "Monghsat"], "note": "Mong Hsat District"}

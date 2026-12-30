@@ -765,3 +765,139 @@
   (မြစ်ကြီးနား မြို့, မေခ မြစ်, မလိခ မြစ်,
   မြစ်ဆုံ ဒေသ) drove round-64 fixes. Mali Hka is
   မလိခ and N'mai Hka is မေခ; they must not be swapped.
+
+- Hakha sentences/hard words (added 2026-12-28,
+  round 65) adapted from Burmese Wikipedia
+  "ဟားခါးမြို့" and "ချင်းပြည်နယ်" (CC BY-SA) and
+  English Wikipedia "Hakha" (CC BY-SA):
+  ဟားခါးမြို့, ချင်းပြည်နယ်, ရွန်းတောင်, ဖလမ်း,
+  မတူပီ, ထန်တလန်, တီးတိန်, တွန်းဇံ, မင်းတပ်,
+  ပလက်ဝ, ကန်ပက်လက်, ရိဒ်ရေကန်, နတ်မတောင်,
+  ကနေဒီတောင်, လှေကားထစ်စိုက်ခင်း. English labels
+  (capital/largest city of Chin State, Hakha
+  District/Township/University, Chin Christian
+  University, Rung Tlang, Chin Hills, Chin Special
+  Division, Chin people/language, Hakha Chin,
+  Lai ethnic group, Falam, Matupi, Thantlang,
+  Rih Lake, Kennedy Peak, terraced fields, Chin
+  United, Gangaw, Manipur, Arakan Hills) and
+  spellings (ဟားခါး မြို့, ချင်း ပြည်နယ်, ရွန်း တောင်)
+  drove round-65 fixes. Rung Tlang is ရွန်းတောင်
+  in the Burmese source; bare Chin stays Latin.
+
+- Loikaw sentences/hard words (added 2026-12-28,
+  round 66) adapted from Burmese Wikipedia
+  "လွိုင်ကော်မြို့နယ်" (CC BY-SA) and English
+  Wikipedia "Loikaw" / "Kayah State" (CC BY-SA):
+  လွိုင်ကော်မြို့, ကယားပြည်နယ်, သီရိဒေါ,
+  ကန္ဒရဝတီ, စော်ဘွား, ရှားတော, ဒီမိုဆို,
+  ဖရူဆို, ဘော်လခဲ, ဖားဆောင်း, လောပိတ,
+  လွိုင်လင်လေး, ဘီလူးချောင်း, သံလွင်မြစ်,
+  ကယန်း, ပအိုဝ်း. English labels (capital of
+  Kayah/Karenni State, Loi-kaw, Thiridaw, Loikaw
+  District/Township, Shadaw, Demoso, Hpruso,
+  Bawlakhe, Hpasawng, Lawpita Dam/Falls,
+  Balu Chaung, Than Lwin River, Kayah/Karenni
+  people/language, Kayan, Pa-O, Kandarawadi,
+  Sawphya) and spellings (လွိုင်ကော် မြို့,
+  ကယား ပြည်နယ်, လွယ်ကော်) drove round-66
+  fixes. Karenni State is the former name of
+  ကယားပြည်နယ်; Pilu River Burmese spelling
+  unverified, left unmapped.
+
+- Taunggyi sentences/hard words (added 2026-12-29,
+  round 67) adapted from Burmese Wikipedia
+  "တောင်ကြီးမြို့" / "တောင်ကြီးခရိုင်" (CC BY-SA)
+  and English Wikipedia "Taunggyi" / "Shan State"
+  (CC BY-SA): တောင်ကြီးမြို့, ရှမ်းပြည်နယ်,
+  ရပ်စောက်, ဟိုပုံး, ဆီဆိုင်, အေးသာယာ,
+  ကျောက်တလုံးကြီး, ရွှေညောင်, ဟဲဟိုးလေဆိပ်,
+  ကျိုင်းတုံ, အင်းသား, ဓနု, တောင်ရိုး.
+  English labels (capital/largest city of Shan
+  State, Southern/Northern/Eastern Shan State,
+  Taunggyi District/Township, Lawksawk/Yatsawk,
+  Hopong, Hsi Hseng, Ayetharyar, Kyauktalonegyi,
+  Heho Airport, Shan Plateau/people/language,
+  Danu Self-Administered Zone, Kengtung) and
+  spellings (တောင်ကြီး မြို့, ရှမ်း လူမျိုး,
+  ရပ်စောက် မြို့နယ်) drove round-67 fixes.
+  Bare Shan stays Latin; Tonti (Shan name)
+  Burmese reading unverified, left unmapped.
+
+- Magway sentences/hard words (added 2026-12-29,
+  round 68) adapted from Burmese Wikipedia
+  "မကွေးမြို့" / "မကွေးတိုင်းဒေသကြီး" /
+  "မင်းတုန်းမြို့နယ်" (CC BY-SA) and English
+  Wikipedia "Magway, Myanmar" / "Magway Region"
+  (CC BY-SA): မကွေးမြို့, မကွေးတိုင်းဒေသကြီး,
+  ပခုက္ကူ, မြသလွန်စေတီ, ရေနံချောင်း, ချောက်,
+  အောင်လံ, မင်းဘူး, သရက်, နတ်မောက်,
+  တောင်တွင်းကြီး, ဗိဿနိုးမြို့ဟောင်း, နှမ်း,
+  ဖန်ခါးသီး. English labels (capital/second
+  largest/largest city of Magway Region, Magway/
+  Magwe Region/Division, Pakokku, Aunglan,
+  Yenangyaung, Chauk, Minbu, Thayet, Natmauk,
+  Yesagyo, Salin, Minhla, Seikphyu, Myaing, Pauk,
+  Pwintbyu, Saw Township, Sidoktaya, Mindon,
+  Sinbaungwe, Htilin, Ngape, oil pot of Myanmar,
+  sesame, Phangar fruit) and spellings (မကွေး မြို့,
+  မကွေး တိုင်းဒေသကြီး, မြသလွန် စေတီ) drove
+  round-68 fixes. Bare Saw stays Latin (English
+  verb); Pondaung/Ponnya Burmese spellings
+  unverified in sources read, left unmapped.
+
+- Naypyidaw sentences/hard words (added 2026-12-29,
+  round 69) adapted from Burmese Wikipedia
+  "နေပြည်တော် ပြည်ထောင်စုနယ်မြေ" (CC BY-SA) and
+  English Wikipedia "Naypyidaw" / "Nay Pyi Taw
+  Union Territory" / "Uppatasanti Pagoda"
+  (CC BY-SA): နေပြည်တော်, ပြည်ထောင်စုနယ်မြေ,
+  ပျဉ်းမနား, လယ်ဝေး, တပ်ကုန်း, ဥတ္တရသီရိ,
+  ပုဗ္ဗသီရိ, ဇေယျာသီရိ, ဒက္ခိဏသီရိ, ဇမ္ဗူသီရိ,
+  ဥပ္ပါတသန္တိစေတီတော်. English labels (capital /
+  administrative capital / third-largest city of
+  Myanmar, Naypyidaw/Nay Pyi Taw/Naypyitaw,
+  Union Territory, Pyinmana, Lewe, Tatkone/Tatkon,
+  thiri townships, Ottara/Dekkhina districts,
+  Uppatasanti/Peace Pagoda, Pyidaungsu Hluttaw)
+  and spellings (နေပြည်တော် မြို့, ပြည်ထောင်စု
+  နယ်မြေ, ပြည်တောင်စုနယ်မြေ) drove round-69 fixes.
+
+- Bago sentences/hard words (added 2026-12-30,
+  round 70) adapted from Burmese Wikipedia
+  "ရွှေမော်ဓောဘုရား(ပဲခူး)" / "တာတိုင်ဘုရားများ" /
+  "နတ်တလင်းခရိုင်" / "တောင်ငူခရိုင်" (CC BY-SA) and
+  English Wikipedia "Bago, Myanmar" / "Bago
+  Region" / "Districts of Myanmar" (CC BY-SA):
+  ပဲခူးမြို့, ပဲခူးတိုင်းဒေသကြီး, ရွှေမော်ဓောစေတီတော်,
+  ရွှေသာလျောင်းရုပ်ပွားတော်, တောင်ငူ, ပြည်,
+  သာယာဝတီ, နတ်တလင်း, ညောင်လေးပင်, ပဲခူးရိုးမ,
+  ဟံသာဝတီ. English labels (capital/largest city
+  of Bago Region, Pegu, Pegu/Bago Division,
+  Shwemawdaw/Shwethalyaung/Kyaikpun pagodas,
+  Kanbawzathadi Palace, Taungoo/Toungoo Dynasty,
+  Tabinshwehti, Thayarwady/Tharrawaddy, Nattalin,
+  Kyauktaga, Thanatpin, Daik-U, Oktwin, Yedashe,
+  Htantabin, Okpho, Zigon, tallest pagoda in
+  Myanmar) and spellings (ပဲခူး မြို့, ပဲခူး
+  တိုင်းဒေသကြီး, ရွှေမောဓော variant) drove
+  round-70 fixes. Bare Waw stays Latin (English
+  interjection) and bare Pyu stays ပျူ (the
+  people); only Waw/Pyu Township map.
+
+- Kengtung/Tachileik sentences/hard words (added 2026-12-30,
+  round 71) adapted from Burmese Wikipedia
+  "ကျိုင်းတုံမြို့" / "တာချီလိတ်မြို့" / "မိုင်းဆတ်မြို့" /
+  "မိုင်းယောင်းမြို့" (CC BY-SA) and English Wikipedia
+  "Kengtung" / "Tachileik" (CC BY-SA): ကျိုင်းတုံမြို့,
+  တာချီလိတ်မြို့, ရွှေတြိဂံ, မယ်ဆိုင်, မိုင်းဆတ်,
+  မိုင်းယောင်း, မိုင်းလား, မိုင်းတုံ, မိုင်းဖြတ်.
+  English labels (Kyaingtong/Kyaing Tong/Kengtong/
+  Chiang Tung, Tungapuri, Kengtung State, Saopha/
+  Sawbwa, Tachileik/Tachilek, Mae Sai, Golden
+  Triangle, Khun Sa, Mong Hsat/Monghsat, Mong Yawng,
+  Tai Khun, Akha, Lahu, capital/largest/most
+  populated city in eastern Shan State) and split
+  spellings (တာချီလိတ် မြို့, ရွှေတြိဂံ ဒေသ) drove
+  round-71 fixes. Bare Wa stays Latin; Naung Tung
+  Lake left unmapped (Burmese spelling unverified).

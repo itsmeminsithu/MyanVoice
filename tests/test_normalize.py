@@ -805,7 +805,7 @@ def test_inle_labels_and_variants():
     assert normalize("Shan State").voice == "ရှမ်းပြည်နယ်"
     assert normalize("Nyaungshwe Township").voice == "ညောင်ရွှေ မြို့နယ်"
     assert normalize("Taunggyi, Heho airport").voice == \
-        "တောင်ကြီး၊ ဟဲဟိုး လေဆိပ်"
+        "တောင်ကြီး၊ ဟဲဟိုးလေဆိပ်"
     assert normalize("Phaung Daw U Pagoda festival").voice == \
         "ဖောင်တော်ဦး စေတီတော် ပွဲတော်"
     assert normalize("leg-rowing").voice == "ခြေထောက်လှော်ခြင်း"
@@ -3210,6 +3210,423 @@ def test_myitkyina_labels_and_variants():
     assert normalize("Mohnyin Sayadaw").voice == \
         "မိုးညှင်းဆရာတော်"
     assert normalize("Mon").voice == "တနင်္လာနေ့"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
+
+def test_hakha_labels_and_variants():
+    # Round 65 (Burmese Wikipedia ဟားခါးမြို့ /
+    # ချင်းပြည်နယ် + English Wikipedia Hakha,
+    # CC BY-SA). Rung Tlang is ရွန်းတောင် in the
+    # Burmese source; bare Chin stays Latin.
+    cases = {
+        "Hakha": "ဟားခါး",
+        "Haka": "ဟားခါး",
+        "Halkha": "ဟားခါး",
+        "capital of Chin State":
+            "ချင်းပြည်နယ်ရဲ့ မြို့တော်",
+        "largest city in Chin State":
+            "ချင်းပြည်နယ်ရဲ့ အကြီးဆုံးမြို့",
+        "Chin State": "ချင်းပြည်နယ်",
+        "Hakha District": "ဟားခါးခရိုင်",
+        "Hakha Township": "ဟားခါးမြို့နယ်",
+        "Hakha University": "ဟားခါးတက္ကသိုလ်",
+        "Hakha Educational College":
+            "ဟားခါးပညာရေးကောလိပ်",
+        "Chin Christian University":
+            "ချင်းခရစ်ယာန်တက္ကသိုလ်",
+        "Government Technical Institute, Hakha":
+            "ဟားခါးအစိုးရစက်မှုလက်မှုသိပ္ပံ",
+        "Rung Tlang": "ရွန်းတောင်",
+        "Mt. Rung": "ရွန်းတောင်",
+        "Chin Hills": "ချင်းတောင်တန်း",
+        "Chin Special Division": "ချင်းဝိသေသတိုင်း",
+        "Chin people": "ချင်းလူမျိုး",
+        "Chin language": "ချင်းဘာသာ",
+        "Hakha Chin": "ဟားခါးချင်းဘာသာ",
+        "Lai ethnic group": "လိုင်မီးလူမျိုး",
+        "Falam": "ဖလမ်း",
+        "Matupi": "မတူပီ",
+        "Thantlang": "ထန်တလန်",
+        "Tedim": "တီးတိန်",
+        "Mindat": "မင်းတပ်",
+        "Kanpetlet": "ကန်ပက်လက်",
+        "Rih Lake": "ရိဒ်ရေကန်",
+        "Kennedy Peak": "ကနေဒီတောင်",
+        "terraced fields": "လှေကားထစ်စိုက်ခင်းများ",
+        "Chin United": "ချင်းယူနိုက်တက်",
+        "Gangaw": "ဂန့်ဂေါ",
+        "Manipur": "မဏိပူရ",
+        "Arakan Hills": "ရခိုင်တောင်တန်း",
+        "ဟားခါး မြို့": "ဟားခါးမြို့",
+        "ဟားခါး ခရိုင်": "ဟားခါးခရိုင်",
+        "ချင်း ပြည်နယ်": "ချင်းပြည်နယ်",
+        "ချင်း လူမျိုး": "ချင်းလူမျိုး",
+        "ရွန်း တောင်": "ရွန်းတောင်",
+        "ဖလမ်း မြို့": "ဖလမ်းမြို့",
+        "ရိဒ် ရေကန်": "ရိဒ်ရေကန်",
+        "ဟားခါးမြိုး": "ဟားခါးမြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: bare Chin and earlier rounds intact.
+    assert normalize("Chin").voice == "Chin"
+    assert normalize("Myitkyina").voice == "မြစ်ကြီးနား"
+    assert normalize("Monywa").voice == "မုံရွာ"
+    assert normalize("Mon").voice == "တနင်္လာနေ့"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
+
+def test_loikaw_labels_and_variants():
+    # Round 66 (Burmese Wikipedia လွိုင်ကော်မြို့နယ်
+    # + English Wikipedia Loikaw / Kayah State,
+    # CC BY-SA). Karenni State is the former name
+    # of ကယားပြည်နယ်; Balu Chaung is ဘီလူးချောင်း.
+    cases = {
+        "Loikaw": "လွိုင်ကော်",
+        "Loi-kaw": "လွိုင်ကော်",
+        "Thiridaw": "သီရိဒေါ",
+        "capital of Kayah State":
+            "ကယားပြည်နယ်ရဲ့ မြို့တော်",
+        "capital of Karenni State":
+            "ကယားပြည်နယ်ရဲ့ မြို့တော်",
+        "Kayah State": "ကယားပြည်နယ်",
+        "Karenni State": "ကယားပြည်နယ်",
+        "Loikaw District": "လွိုင်ကော်ခရိုင်",
+        "Loikaw Township": "လွိုင်ကော်မြို့နယ်",
+        "Shadaw Township": "ရှားတောမြို့နယ်",
+        "Demoso": "ဒီမိုဆို",
+        "Hpruso": "ဖရူဆို",
+        "Bawlakhe": "ဘော်လခဲ",
+        "Hpasawng": "ဖားဆောင်း",
+        "Lawpita Dam": "လောပိတဆည်",
+        "Lawpita Falls": "လောပိတရေတံခွန်",
+        "Loilinlay": "လွိုင်လင်လေး",
+        "Balu Chaung": "ဘီလူးချောင်း",
+        "Baluchaung River": "ဘီလူးချောင်း",
+        "Than Lwin River": "သံလွင်မြစ်",
+        "Kayah people": "ကယားလူမျိုး",
+        "Karenni language": "ကယားဘာသာ",
+        "Kayan people": "ကယန်းလူမျိုး",
+        "Pa-O people": "ပအိုဝ်းလူမျိုး",
+        "Kandarawadi Palace": "ကန္ဒရဝတီဟော်နန်း",
+        "Sawphya": "စော်ဘွား",
+        "Kayah State Cultural Museum":
+            "ကယားပြည်နယ်ယဉ်ကျေးမှုပြတိုက်",
+        "Loikaw General Hospital":
+            "လွိုင်ကော်ပြည်သူ့ဆေးရုံကြီး",
+        "လွိုင်ကော် မြို့": "လွိုင်ကော်မြို့",
+        "လွိုင်ကော် ခရိုင်": "လွိုင်ကော်ခရိုင်",
+        "ကယား ပြည်နယ်": "ကယားပြည်နယ်",
+        "ကယား လူမျိုး": "ကယားလူမျိုး",
+        "လောပိတ ဆည်": "လောပိတဆည်",
+        "ဘီလူး ချောင်း": "ဘီလူးချောင်း",
+        "လွယ်ကော်": "လွိုင်ကော်",
+        "လွိုင်ကော်မြိုး": "လွိုင်ကော်မြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: earlier rounds intact.
+    assert normalize("Hakha").voice == "ဟားခါး"
+    assert normalize("Chin").voice == "Chin"
+    assert normalize("Myitkyina").voice == "မြစ်ကြီးနား"
+    assert normalize("Salween River").voice == "သံလွင်မြစ်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+def test_taunggyi_labels_and_variants():
+    # Round 67 (Burmese Wikipedia တောင်ကြီးမြို့ /
+    # တောင်ကြီးခရိုင် + English Wikipedia Taunggyi /
+    # Shan State, CC BY-SA). Bare Shan stays Latin;
+    # Tonti left unmapped (reading unverified).
+    cases = {
+        "Taunggyi": "တောင်ကြီး",
+        "capital of Shan State":
+            "ရှမ်းပြည်နယ်ရဲ့ မြို့တော်",
+        "largest city of Shan State":
+            "ရှမ်းပြည်နယ်ရဲ့ အကြီးဆုံးမြို့",
+        "Shan State": "ရှမ်းပြည်နယ်",
+        "Southern Shan State": "ရှမ်းပြည်နယ်တောင်ပိုင်း",
+        "Northern Shan State": "ရှမ်းပြည်နယ်မြောက်ပိုင်း",
+        "Eastern Shan State": "ရှမ်းပြည်နယ်အရှေ့ပိုင်း",
+        "Taunggyi District": "တောင်ကြီးခရိုင်",
+        "Taunggyi Township": "တောင်ကြီးမြို့နယ်",
+        "Lawksawk Township": "ရပ်စောက်မြို့နယ်",
+        "Yatsawk": "ရပ်စောက်",
+        "Hopong": "ဟိုပုံး",
+        "Hsi Hseng": "ဆီဆိုင်",
+        "Ayetharyar": "အေးသာယာ",
+        "Kyauktalonegyi": "ကျောက်တလုံးကြီး",
+        "Heho Airport": "ဟဲဟိုးလေဆိပ်",
+        "Shan Plateau": "ရှမ်းကုန်းပြင်မြင့်",
+        "Shan people": "ရှမ်းလူမျိုး",
+        "Shan language": "ရှမ်းဘာသာ",
+        "Intha people": "အင်းသားလူမျိုး",
+        "Danu Self-Administered Zone":
+            "ဓနုကိုယ်ပိုင်အုပ်ချုပ်ခွင့်ရဒေသ",
+        "Kengtung": "ကျိုင်းတုံ",
+        "တောင်ကြီး မြို့": "တောင်ကြီးမြို့",
+        "တောင်ကြီး ခရိုင်": "တောင်ကြီးခရိုင်",
+        "ရှမ်း လူမျိုး": "ရှမ်းလူမျိုး",
+        "ရပ်စောက် မြို့နယ်": "ရပ်စောက်မြို့နယ်",
+        "ဟဲဟိုး လေဆိပ်": "ဟဲဟိုးလေဆိပ်",
+        "တောင်ကြီးမြိုး": "တောင်ကြီးမြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: earlier rounds intact.
+    assert normalize("Loikaw").voice == "လွိုင်ကော်"
+    assert normalize("Hakha").voice == "ဟားခါး"
+    assert normalize("Shan").voice == "Shan"
+    assert normalize("Inle Lake").voice == "အင်းလေးကန်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
+def test_magway_labels_and_variants():
+    # Round 68: Magway / Magwe Region labels spoken in
+    # Burmese, voice only; screen unchanged. Also locks
+    # the round-67 audit fixes: Shan Plateau (generic
+    # plateau ran first) and joined Heho Airport.
+    cases = {
+        "Magway": "မကွေး",
+        "Magwe": "မကွေး",
+        "Magway Region": "မကွေးတိုင်းဒေသကြီး",
+        "Magwe Region": "မကွေးတိုင်းဒေသကြီး",
+        "Magway Division": "မကွေးတိုင်း",
+        "capital city of Magway Region":
+            "မကွေးတိုင်းဒေသကြီးရဲ့ မြို့တော်",
+        "capital of Magway Region":
+            "မကွေးတိုင်းဒေသကြီးရဲ့ မြို့တော်",
+        "second largest city of Magway Region":
+            "မကွေးတိုင်းဒေသကြီးရဲ့ ဒုတိယအကြီးဆုံးမြို့",
+        "largest city of Magway Region":
+            "မကွေးတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့",
+        "Magway District": "မကွေးခရိုင်",
+        "Magway Township": "မကွေးမြို့နယ်",
+        "Magway Airport": "မကွေးလေဆိပ်",
+        "Magway University": "မကွေးတက္ကသိုလ်",
+        "Myathalun Pagoda": "မြသလွန်စေတီ",
+        "Pakokku": "ပခုက္ကူ",
+        "Pakokku District": "ပခုက္ကူခရိုင်",
+        "Pakokku Bridge": "ပခုက္ကူတံတား",
+        "Aunglan": "အောင်လံ",
+        "Yenangyaung": "ရေနံချောင်း",
+        "Chauk": "ချောက်",
+        "Minbu": "မင်းဘူး",
+        "Thayet": "သရက်",
+        "Natmauk": "နတ်မောက်",
+        "Yesagyo": "ရေစကြို",
+        "Salin": "စလင်း",
+        "Minhla": "မင်းလှ",
+        "Seikphyu": "ဆိပ်ဖြူ",
+        "Myaing": "မြိုင်",
+        "Pauk": "ပေါက်",
+        "Pwintbyu": "ပွင့်ဖြူ",
+        "Saw Township": "ဆောမြို့နယ်",
+        "Sidoktaya": "စေတုတ္တရာ",
+        "Mindon": "မင်းတုန်း",
+        "Sinbaungwe": "ဆင်ပေါင်ဝဲ",
+        "Htilin": "ထီးလင်း",
+        "Ngape": "ငဖဲ",
+        "Gangaw District": "ဂန့်ဂေါခရိုင်",
+        "Peikthano-myo": "ဗိဿနိုးမြို့ဟောင်း",
+        "oil pot of Myanmar": "မြန်မာနိုင်ငံရဲ့ ဆီအိုးကြီး",
+        "Phangar fruit": "ဖန်ခါးသီး",
+        "မကွေး မြို့": "မကွေးမြို့",
+        "မကွေး တိုင်းဒေသကြီး": "မကွေးတိုင်းဒေသကြီး",
+        "ပခုက္ကူ မြို့": "ပခုက္ကူမြို့",
+        "မြသလွန် စေတီ": "မြသလွန်စေတီ",
+        "ရေနံချောင်း မြို့": "ရေနံချောင်းမြို့",
+        "မကွေးမြိုး": "မကွေးမြို့",
+        "ဖန်ခါး မြေ": "ဖန်ခါးမြေ",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: bare Saw (English verb) and bare Shan stay
+    # Latin; earlier rounds intact.
+    assert normalize("Saw").voice == "Saw"
+    assert normalize("sesame").voice == "sesame"
+    assert normalize("Shan").voice == "Shan"
+    assert normalize("Shan Plateau").voice == "ရှမ်းကုန်းပြင်မြင့်"
+    assert normalize("Taunggyi, Heho airport").voice == \
+        "တောင်ကြီး၊ ဟဲဟိုးလေဆိပ်"
+    assert normalize("Taunggyi").voice == "တောင်ကြီး"
+    assert normalize("Loikaw").voice == "လွိုင်ကော်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+def test_naypyidaw_labels_and_variants():
+    cases = {
+        "Naypyidaw": "နေပြည်တော်",
+        "Nay Pyi Taw": "နေပြည်တော်",
+        "Naypyitaw": "နေပြည်တော်",
+        "Nay Pyi Daw": "နေပြည်တော်",
+        "capital of Myanmar": "မြန်မာနိုင်ငံရဲ့ မြို့တော်",
+        "capital and third-largest city of Myanmar":
+            "မြန်မာနိုင်ငံရဲ့ မြို့တော်နဲ့ တတိယအကြီးဆုံးမြို့",
+        "administrative capital of Myanmar":
+            "မြန်မာနိုင်ငံရဲ့ အုပ်ချုပ်ရေးမြို့တော်",
+        "Naypyidaw Union Territory":
+            "နေပြည်တော်ပြည်ထောင်စုနယ်မြေ",
+        "Union Territory": "ပြည်ထောင်စုနယ်မြေ",
+        "Pyinmana": "ပျဉ်းမနား",
+        "Pyinmana Township": "ပျဉ်းမနားမြို့နယ်",
+        "Lewe": "လယ်ဝေး",
+        "Tatkone": "တပ်ကုန်း",
+        "Tatkon": "တပ်ကုန်း",
+        "Ottarathiri Township": "ဥတ္တရသီရိမြို့နယ်",
+        "Dekkhinathiri Township": "ဒက္ခိဏသီရိမြို့နယ်",
+        "Pobbathiri Township": "ပုဗ္ဗသီရိမြို့နယ်",
+        "Zabuthiri Township": "ဇမ္ဗူသီရိမြို့နယ်",
+        "Zeyathiri Township": "ဇေယျာသီရိမြို့နယ်",
+        "Ottara District": "ဥတ္တရခရိုင်",
+        "Dekkhina District": "ဒက္ခိဏခရိုင်",
+        "Uppatasanti Pagoda": "ဥပ္ပါတသန္တိစေတီတော်",
+        "Peace Pagoda": "ဥပ္ပါတသန္တိစေတီတော်",
+        "Pyidaungsu Hluttaw": "ပြည်ထောင်စုလွှတ်တော်",
+        "နေပြည်တော် မြို့": "နေပြည်တော်မြို့",
+        "နေပြည်တော် ပြည်ထောင်စုနယ်မြေ":
+            "နေပြည်တော်ပြည်ထောင်စုနယ်မြေ",
+        "ပြည်ထောင်စု နယ်မြေ": "ပြည်ထောင်စုနယ်မြေ",
+        "ပြည်တောင်စုနယ်မြေ": "ပြည်ထောင်စုနယ်မြေ",
+        "ပျဉ်းမနား မြို့နယ်": "ပျဉ်းမနားမြို့နယ်",
+        "ဥပ္ပါတသန္တိ စေတီ": "ဥပ္ပါတသန္တိစေတီ",
+        "နေပြည်တော်မြိုး": "နေပြည်တော်မြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: earlier rounds intact.
+    assert normalize("Magway").voice == "မကွေး"
+    assert normalize("Taunggyi").voice == "တောင်ကြီး"
+    assert normalize("Saw").voice == "Saw"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
+def test_bago_labels_and_variants():
+    cases = {
+        "Bago Region": "ပဲခူးတိုင်းဒေသကြီး",
+        "Pegu": "ပဲခူး",
+        "Pegu Division": "ပဲခူးတိုင်း",
+        "Bago Division": "ပဲခူးတိုင်း",
+        "capital of the Bago Region":
+            "ပဲခူးတိုင်းဒေသကြီးရဲ့ မြို့တော်",
+        "capital city of Bago Region":
+            "ပဲခူးတိုင်းဒေသကြီးရဲ့ မြို့တော်",
+        "largest city in Bago Region":
+            "ပဲခူးတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့",
+        "tallest pagoda in Myanmar":
+            "မြန်မာနိုင်ငံရဲ့ ဉာဏ်တော်အမြင့်ဆုံး စေတီ",
+        "Shwemawdaw Pagoda": "ရွှေမော်ဓောစေတီတော်",
+        "Shwethalyaung Buddha": "ရွှေသာလျောင်းရုပ်ပွားတော်",
+        "Kyaikpun Pagoda": "ကျိုက်ပွန်စေတီ",
+        "Kanbawzathadi Palace": "ကမ္ဘောဇသာဒီနန်းတော်",
+        "Taungoo Dynasty": "တောင်ငူမင်းဆက်",
+        "Toungoo Dynasty": "တောင်ငူမင်းဆက်",
+        "Tabinshwehti": "တပင်ရွှေထီး",
+        "Bago District": "ပဲခူးခရိုင်",
+        "Bago Township": "ပဲခူးမြို့နယ်",
+        "Bago River": "ပဲခူးမြစ်",
+        "Bago Yoma": "ပဲခူးရိုးမ",
+        "Pyay District": "ပြည်ခရိုင်",
+        "Taungoo District": "တောင်ငူခရိုင်",
+        "Thayarwady": "သာယာဝတီ",
+        "Tharrawaddy District": "သာယာဝတီခရိုင်",
+        "Nattalin": "နတ်တလင်း",
+        "Nattalin District": "နတ်တလင်းခရိုင်",
+        "Nyaunglebin District": "ညောင်လေးပင်ခရိုင်",
+        "Kyauktaga": "ကျောက်တံခါး",
+        "Thanatpin Township": "သနပ်ပင်မြို့နယ်",
+        "Kawa Township": "ကဝမြို့နယ်",
+        "Daik-U Township": "ဒိုက်ဦးမြို့နယ်",
+        "Waw Township": "ဝေါမြို့နယ်",
+        "Pyu Township": "ဖြူးမြို့နယ်",
+        "Oktwin": "အုတ်တွင်း",
+        "Yedashe": "ရေတာရှည်",
+        "Htantabin": "ထန်းတပင်",
+        "Okpho": "အုတ်ဖို",
+        "Zigon": "ဇီးကုန်း",
+        "ပဲခူး မြို့": "ပဲခူးမြို့",
+        "ပဲခူး တိုင်းဒေသကြီး": "ပဲခူးတိုင်းဒေသကြီး",
+        "ရွှေမောဓော စေတီ": "ရွှေမော်ဓောစေတီ",
+        "ရွှေမော်ဓော စေတီတော်": "ရွှေမော်ဓောစေတီတော်",
+        "တောင်ငူ မင်းဆက်": "တောင်ငူမင်းဆက်",
+        "နတ်တလင်း မြို့": "နတ်တလင်းမြို့",
+        "ပဲခူးမြိုး": "ပဲခူးမြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: bare Waw (interjection) and bare Pyu
+    # (the people) stay; earlier rounds intact.
+    assert normalize("Waw").voice == "Waw"
+    assert normalize("Pyu").voice == "ပျူ"
+    assert normalize("Naypyidaw").voice == "နေပြည်တော်"
+    assert normalize("Magway").voice == "မကွေး"
+    assert normalize("Saw").voice == "Saw"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+def test_kengtung_tachileik_labels_and_variants():
+    cases = {
+        "Kengtung": "ကျိုင်းတုံ",
+        "Kyaingtong": "ကျိုင်းတုံ",
+        "Kyaing Tong": "ကျိုင်းတုံ",
+        "Kengtong": "ကျိုင်းတုံ",
+        "Chiang Tung": "ကျိုင်းတုံ",
+        "Tungapuri": "တုင်္ဂပူရ",
+        "Kengtung District": "ကျိုင်းတုံခရိုင်",
+        "Kengtung Township": "ကျိုင်းတုံမြို့နယ်",
+        "Kengtung Airport": "ကျိုင်းတုံလေဆိပ်",
+        "Kengtung State": "ကျိုင်းတုံနယ်",
+        "capital of eastern Shan State":
+            "ရှမ်းပြည်နယ်အရှေ့ပိုင်းရဲ့ မြို့တော်",
+        "largest city in eastern Shan State":
+            "ရှမ်းပြည်နယ်အရှေ့ပိုင်းရဲ့ အကြီးဆုံးမြို့",
+        "most populated city in eastern Shan State":
+            "ရှမ်းပြည်နယ်အရှေ့ပိုင်းရဲ့ လူဦးရေအများဆုံးမြို့",
+        "Tachileik": "တာချီလိတ်",
+        "Tachilek": "တာချီလိတ်",
+        "Tachileik District": "တာချီလိတ်ခရိုင်",
+        "Tachileik Township": "တာချီလိတ်မြို့နယ်",
+        "Tachileik Airport": "တာချီလိတ်လေဆိပ်",
+        "Mae Sai": "မယ်ဆိုင်",
+        "Golden Triangle": "ရွှေတြိဂံ",
+        "Khun Sa": "ခွန်ဆာ",
+        "Saopha": "စော်ဘွား",
+        "Sawbwa": "စော်ဘွား",
+        "Mong Hsat": "မိုင်းဆတ်",
+        "Monghsat District": "မိုင်းဆတ်ခရိုင်",
+        "Mong Yawng": "မိုင်းယောင်း",
+        "Mong La": "မိုင်းလား",
+        "Mong Ton": "မိုင်းတုံ",
+        "Mong Hpyak": "မိုင်းဖြတ်",
+        "Tai Khun": "ဂုံရှမ်း",
+        "Akha": "အာခါ",
+        "Lahu": "လာဟူ",
+        "ကျိုင်းတုံ မြို့": "ကျိုင်းတုံမြို့",
+        "တာချီလိတ် မြို့": "တာချီလိတ်မြို့",
+        "တာချီလိတ် ခရိုင်": "တာချီလိတ်ခရိုင်",
+        "ရွှေတြိဂံ ဒေသ": "ရွှေတြိဂံဒေသ",
+        "ရှမ်းပြည်နယ် အရှေ့ပိုင်း": "ရှမ်းပြည်နယ်အရှေ့ပိုင်း",
+        "ကျိုင်းတုံမြိုး": "ကျိုင်းတုံမြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: bare Wa stays Latin; earlier rounds intact.
+    assert normalize("Wa").voice == "Wa"
+    assert normalize("Bago").voice == "ပဲခူး"
+    assert normalize("Waw").voice == "Waw"
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
