@@ -901,3 +901,18 @@
   spellings (တာချီလိတ် မြို့, ရွှေတြိဂံ ဒေသ) drove
   round-71 fixes. Bare Wa stays Latin; Naung Tung
   Lake left unmapped (Burmese spelling unverified).
+
+- Ngapali/Thandwe sentences/hard words (added 2026-12-31,
+  round 72) adapted from Burmese Wikipedia
+  "ငပလီကမ်းခြေ" / "ငပလီမြို့" / "ကျိန္တလီမြို့" /
+  "ဂွမြို့နယ်" / "တောင်ကုတ်မြို့နယ်" (CC BY-SA) and
+  English Wikipedia "Ngapali Beach" / "Thandwe District" /
+  "Taungup" (CC BY-SA): ငပလီကမ်းခြေ, သံတွဲ, လင်းသာ,
+  ဇီးဖြူကုန်း, ဂျိတ္တော, တောင်ကုတ်, ဂွ, ကျိန္တလီ.
+  English labels (Ngapali Beach, Thandwe/Sandoway,
+  Gyeik Taw/Jate Taw/Jettaw, Linthar, Zee Phyu Kone/
+  Ziphyu Kone, Taungup/Toungup/Taunggoke, Kyeintali,
+  Napoli/Naples, premier/most developed beach
+  destination, southern Rakhine State, western Myanmar)
+  and split spellings (ငပလီ ကမ်းခြေ, သံတွဲ မြို့,
+  ဂျိတ္တော ရွာ) drove round-72 fixes.

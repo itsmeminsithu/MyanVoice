@@ -353,3 +353,6 @@
 {"text": "ကျိုင်းတုံမြို့ဟာ ရှမ်းပြည်နယ်အရှေ့ပိုင်းရဲ့ မြို့တော် ဖြစ်ပါတယ်။", "must_say": "ကျိုင်းတုံမြို့", "must_not_say": ["Kengtung", "Kyaingtong"], "note": "Kengtung/Kyaingtong, capital of eastern Shan State"}
 {"text": "တာချီလိတ်မြို့ဟာ ရွှေတြိဂံဒေသမှာ တည်ရှိပါတယ်။", "must_say": "တာချီလိတ်မြို့", "must_not_say": ["Tachileik", "Tachilek"], "note": "Tachileik/Tachilek border town, Golden Triangle"}
 {"text": "မိုင်းဆတ်ခရိုင်ဟာ ရှမ်းပြည်နယ်အရှေ့ပိုင်းမှာ ပါဝင်ပါတယ်။", "must_say": "မိုင်းဆတ်ခရိုင်", "must_not_say": ["Mong Hsat", "Monghsat"], "note": "Mong Hsat District"}
+{"text": "ငပလီကမ်းခြေဟာ သံတွဲမြို့နဲ့ နီးပါတယ်။", "must_say": "ငပလီကမ်းခြေ", "must_not_say": ["Ngapali Beach", "Ngapali"], "note": "Ngapali Beach, Rakhine coast"}
+{"text": "သံတွဲမြို့ဟာ ရခိုင်ပြည်နယ်တောင်ပိုင်းမှာ တည်ရှိပါတယ်။", "must_say": "သံတွဲမြို့", "must_not_say": ["Thandwe", "Sandoway"], "note": "Thandwe/Sandoway town"}
+{"text": "ဂျိတ္တောရွာဟာ ငပလီကမ်းခြေအနီးမှာ တည်ရှိပါတယ်။", "must_say": "ဂျိတ္တော", "must_not_say": ["Gyeik Taw", "Jettaw"], "note": "Gyeik Taw/Jettaw fishing village, stacked တ"}

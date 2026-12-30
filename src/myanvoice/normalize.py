@@ -1148,6 +1148,31 @@ SPELLING_VARIANTS: dict[str, str] = {
     "မယ်ဆိုင် မြို့": "မယ်ဆိုင်မြို့",
     "မယ်ဆိုင် ချောင်း": "မယ်ဆိုင်ချောင်း",
     "ရှမ်းပြည်နယ် အရှေ့ပိုင်း": "ရှမ်းပြည်နယ်အရှေ့ပိုင်း",
+    # Ngapali/Thandwe (round 72): split compounds,
+    # spare visarga.
+    "ငပလီမြိုး": "ငပလီမြို့",
+    "သံတွဲမြိုး": "သံတွဲမြို့",
+    "ငပလီ ကမ်းခြေ": "ငပလီကမ်းခြေ",
+    "ငပလီ မြို့နယ်": "ငပလီမြို့နယ်",
+    "ငပလီ မြို့": "ငပလီမြို့",
+    "သံတွဲ မြို့နယ်": "သံတွဲမြို့နယ်",
+    "သံတွဲ ခရိုင်": "သံတွဲခရိုင်",
+    "သံတွဲ မြို့": "သံတွဲမြို့",
+    "သံတွဲ လေဆိပ်": "သံတွဲလေဆိပ်",
+    "ဂျိတ္တော ရပ်ကွက်": "ဂျိတ္တောရပ်ကွက်",
+    "ဂျိတ္တော ရွာ": "ဂျိတ္တောရွာ",
+    "လင်းသာ ရပ်ကွက်": "လင်းသာရပ်ကွက်",
+    "လင်းသာ ရွာ": "လင်းသာရွာ",
+    "ဇီးဖြူကုန်း ရပ်ကွက်": "ဇီးဖြူကုန်းရပ်ကွက်",
+    "ဇီးဖြူကုန်း ရွာ": "ဇီးဖြူကုန်းရွာ",
+    "မြပြင် ရွာ": "မြပြင်ရွာ",
+    "ဝါးတောင်ကွင်း ရွာ": "ဝါးတောင်ကွင်းရွာ",
+    "တောင်ကုတ် မြို့နယ်": "တောင်ကုတ်မြို့နယ်",
+    "တောင်ကုတ် ခရိုင်": "တောင်ကုတ်ခရိုင်",
+    "တောင်ကုတ် မြို့": "တောင်ကုတ်မြို့",
+    "ဂွ မြို့နယ်": "ဂွမြို့နယ်",
+    "ဂွ မြို့": "ဂွမြို့",
+    "ကျိန္တလီ မြို့": "ကျိန္တလီမြို့",
     # Naypyidaw (round 69): split compounds, spare
     # visarga, ပြည်တောင်စု typo seen in sources.
     "နေပြည်တော်မြိုး": "နေပြည်တော်မြို့",
@@ -1861,6 +1886,52 @@ def _voice_text(text: str) -> str:
             ("Okpho", "အုတ်ဖို"),
             ("Zigon", "ဇီးကုန်း"),
             ("Pegu", "ပဲခူး")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Ngapali/Thandwe labels (round 72, Burmese
+    # Wikipedia "ငပလီကမ်းခြေ" / "ငပလီမြို့" /
+    # "ကျိန္တလီမြို့" / "ဂွမြို့နယ်" /
+    # "တောင်ကုတ်မြို့နယ်" and English Wikipedia
+    # "Ngapali Beach" / "Thandwe District" /
+    # "Taungup", CC BY-SA): spoken Burmese, voice
+    # only. Longer phrases win so premier-beach /
+    # southern-Rakhine are not half converted.
+    for loan, word in [
+            ("Myanmar's premier beach destination",
+             "မြန်မာနိုင်ငံရဲ့ အကောင်းဆုံးကမ်းခြေခရီးစဉ်"),
+            ("premier beach destination",
+             "အကောင်းဆုံးကမ်းခြေခရီးစဉ်"),
+            ("most developed beach destination",
+             "အဖွံ့ဖြိုးဆုံးကမ်းခြေခရီးစဉ်"),
+            ("southern Rakhine State",
+             "ရခိုင်ပြည်နယ်တောင်ပိုင်း"),
+            ("western Myanmar", "မြန်မာနိုင်ငံအနောက်ပိုင်း"),
+            ("Thandwe-Ngapali", "သံတွဲ-ငပလီ"),
+            ("Ngapali Beach", "ငပလီကမ်းခြေ"),
+            ("Thandwe District", "သံတွဲခရိုင်"),
+            ("Thandwe Township", "သံတွဲမြို့နယ်"),
+            ("Thandwe Airport", "သံတွဲလေဆိပ်"),
+            ("Sandoway Airport", "သံတွဲလေဆိပ်"),
+            ("Taungup District", "တောင်ကုတ်ခရိုင်"),
+            ("Taungup Township", "တောင်ကုတ်မြို့နယ်"),
+            ("Gwa Township", "ဂွမြို့နယ်"),
+            ("Kyeintali Subtownship", "ကျိန္တလီမြို့နယ်ခွဲ"),
+            ("Zee Phyu Kone", "ဇီးဖြူကုန်း"),
+            ("Ziphyu Kone", "ဇီးဖြူကုန်း"),
+            ("Gyeik Taw", "ဂျိတ္တော"),
+            ("Jate Taw", "ဂျိတ္တော"),
+            ("Jettaw", "ဂျိတ္တော"),
+            ("Lin Thar", "လင်းသာ"),
+            ("Linthar", "လင်းသာ"),
+            ("Ngapali", "ငပလီ"),
+            ("Thandwe", "သံတွဲ"),
+            ("Sandoway", "သံတွဲ"),
+            ("Taungup", "တောင်ကုတ်"),
+            ("Toungup", "တောင်ကုတ်"),
+            ("Taunggoke", "တောင်ကုတ်"),
+            ("Kyeintali", "ကျိန္တလီ"),
+            ("Napoli", "နာပိုလီ"),
+            ("Naples", "နာပိုလီ"),
+            ("Gwa", "ဂွ")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Kengtung/Tachileik labels (round 71, Burmese
     # Wikipedia "ကျိုင်းတုံမြို့" / "တာချီလိတ်မြို့" /

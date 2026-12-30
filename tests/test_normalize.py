@@ -3630,6 +3630,41 @@ def test_kengtung_tachileik_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_ngapali_thandwe_labels_and_variants():
+    # Round 72: Ngapali/Thandwe labels spoken in Burmese,
+    # voice only; screen keeps the original writing.
+    cases = {
+        "Ngapali Beach": "ငပလီကမ်းခြေ",
+        "Thandwe": "သံတွဲ",
+        "Sandoway": "သံတွဲ",
+        "Thandwe District": "သံတွဲခရိုင်",
+        "Thandwe Airport": "သံတွဲလေဆိပ်",
+        "Gyeik Taw": "ဂျိတ္တော",
+        "Jettaw": "ဂျိတ္တော",
+        "Linthar": "လင်းသာ",
+        "Zee Phyu Kone": "ဇီးဖြူကုန်း",
+        "Ziphyu Kone": "ဇီးဖြူကုန်း",
+        "Taungup": "တောင်ကုတ်",
+        "Toungup": "တောင်ကုတ်",
+        "Gwa Township": "ဂွမြို့နယ်",
+        "Kyeintali": "ကျိန္တလီ",
+        "Napoli": "နာပိုလီ",
+        "Myanmar's premier beach destination":
+            "မြန်မာနိုင်ငံရဲ့ အကောင်းဆုံးကမ်းခြေခရီးစဉ်",
+        "southern Rakhine State": "ရခိုင်ပြည်နယ်တောင်ပိုင်း",
+        "western Myanmar": "မြန်မာနိုင်ငံအနောက်ပိုင်း",
+        "ငပလီ ကမ်းခြေ": "ငပလီကမ်းခြေ",
+        "သံတွဲ မြို့": "သံတွဲမြို့",
+        "ဂျိတ္တော ရွာ": "ဂျိတ္တောရွာ",
+        "ငပလီမြိုး": "ငပလီမြို့",
+        "သံတွဲမြိုး": "သံတွဲမြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
