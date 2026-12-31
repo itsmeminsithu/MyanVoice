@@ -359,3 +359,6 @@
 {"text": "မိတ္ထီလာမြို့ဟာ မိတ္ထီလာကန်ကမ်းဘေးမှာ တည်ရှိပါတယ်။", "must_say": "မိတ္ထီလာမြို့", "must_not_say": ["Meiktila"], "note": "Meiktila, stacked တ္ထ"}
 {"text": "ကျောက်ဆည်ဆင်အကပွဲတော်ကို နှစ်စဉ် ကျင်းပပါတယ်။", "must_say": "ကျောက်ဆည်ဆင်အကပွဲတော်", "must_not_say": ["Kyaukse elephant dance festival"], "note": "Kyaukse elephant dance festival"}
 {"text": "ရွှေသာလျောင်းစေတီတော်ဟာ ကျောက်ဆည်မြို့မှာ တည်ရှိပါတယ်။", "must_say": "ရွှေသာလျောင်းစေတီတော်", "must_not_say": ["Shwethalyaung Pagoda"], "note": "Shwethalyaung Pagoda, Kyaukse"}
+{"text": "သီပေါမြို့ဟာ ဒုဋ္ဌဝတီမြစ်ကမ်းဘေးမှာ တည်ရှိပါတယ်။", "must_say": "သီပေါမြို့", "must_not_say": ["Hsipaw", "Thibaw"], "note": "Hsipaw/Thibaw town, not King Thibaw"}
+{"text": "ဂုတ်ထိပ်တံတားဟာ မြစ်ငယ်မြစ်ကို ဖြတ်ကျော်ထားပါတယ်။", "must_say": "ဂုတ်ထိပ်တံတား", "must_not_say": ["Goteik viaduct", "Gohteik viaduct"], "note": "Goteik/Gohteik viaduct"}
+{"text": "ဒုဋ္ဌဝတီမြစ်ဟာ သီပေါမြို့ကို ကွေ့ဝိုက်စီးဆင်းသွားပါတယ်။", "must_say": "ဒုဋ္ဌဝတီမြစ်", "must_not_say": ["Duthawadi River"], "note": "Duthawadi River, stacked ဋ္ဌ"}

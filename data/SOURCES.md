@@ -936,3 +936,27 @@
   ဇော်ဂျီ မြစ်) drove round-73 fixes. Mondai/Mone-Dai dam
   and Pyetkhaywe/Pyat Kha Yway left unmapped, Burmese
   spelling unverified.
+
+- Hsipaw/Kyaukme/Nawnghkio sentences/hard words
+  (added 2026-12-31, round 74) adapted from Burmese
+  Wikipedia "သီပေါမြို့" / "သီပေါမြို့နယ်" /
+  "ကျောက်မဲမြို့" / "နောင်ချိုမြို့" / "လားရှိုးမြို့" /
+  "ကွတ်ခိုင်မြို့" / "ကွတ်ခိုင်မြို့နယ်" / "မူဆယ်ခရိုင်"
+  (CC BY-SA) and English Wikipedia "Goteik viaduct" /
+  "Mandalay-Lashio Railway" / "Hsipaw" (CC BY-SA):
+  သီပေါ, ကျောက်မဲ, နောင်ချို, ဂုတ်ထိပ်တံတား,
+  ဒုဋ္ဌဝတီမြစ်, မြစ်ငယ်မြစ်, လားရှိုး, နမ္မတူ,
+  သိန္နီ, ကွတ်ခိုင်, မူဆယ်, နမ့်ခမ်း, အုန်းပေါင်.
+  English labels (Hsipaw/Thibaw, Kyaukme/Kyauk Me,
+  Nawnghkio/Naungcho/Nawngcho/Naunghkio/Nawnghiko,
+  Gohteik/Gok Hteik viaduct, Goteik Gorge, Myitnge/
+  Duthawadi River, western Shan State, eastern
+  Myanmar, Mandalay-Muse road, Asian Highway route
+  14, Myanma Railways, Northern Shan State Railway,
+  Ta'ang National Liberation Army, Namtu, Namsam,
+  Hsenwi/Theinni, Kutkai, Namhkam, On Baung) and
+  split spellings (သီပေါ မြို့, ကျောက်မဲ ခရိုင်,
+  နောင်ချို မြို့နယ်, ဂုတ်ထိပ် တံတား) drove round-74
+  fixes. King Thibaw claimed before bare Thibaw;
+  bare Muse stays Latin (English verb); Bowgoy
+  Pagoda left unmapped, Burmese spelling unverified.

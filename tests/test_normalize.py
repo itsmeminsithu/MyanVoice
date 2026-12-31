@@ -3723,6 +3723,67 @@ def test_meiktila_kyaukse_labels_and_variants():
     assert normalize("Ngapali Beach").voice == "ငပလီကမ်းခြေ"
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
+def test_hsipaw_kyaukme_labels_and_variants():
+    # Round 74 (Burmese Wikipedia သီပေါမြို့ /
+    # ကျောက်မဲမြို့ / နောင်ချိုမြို့ / လားရှိုးမြို့ and
+    # English Wikipedia Goteik viaduct / Hsipaw,
+    # CC BY-SA): northern Shan labels spoken, voice
+    # only, screen unchanged.
+    cases = {
+        "Hsipaw": "သီပေါ",
+        "Thibaw": "သီပေါ",
+        "King Thibaw": "သီပေါမင်းကြီး",
+        "Hsipaw Township": "သီပေါမြို့နယ်",
+        "Hsipaw State": "သီပေါစော်ဘွားနယ်",
+        "principal town of Hsipaw Township":
+            "သီပေါမြို့နယ်ရဲ့ အဓိကမြို့",
+        "banks of the Duthawadi River":
+            "ဒုဋ္ဌဝတီမြစ်ကမ်းဘေး",
+        "Kyaukme District": "ကျောက်မဲခရိုင်",
+        "Kyauk Me": "ကျောက်မဲ",
+        "Nawnghkio Township": "နောင်ချိုမြို့နယ်",
+        "Naungcho": "နောင်ချို",
+        "Nawnghiko": "နောင်ချို",
+        "Gohteik viaduct": "ဂုတ်ထိပ်တံတား",
+        "Gok Hteik viaduct": "ဂုတ်ထိပ်တံတား",
+        "Goteik Gorge": "ဂုတ်ထိပ်ချောက်",
+        "Myitnge River": "မြစ်ငယ်မြစ်",
+        "western Shan State": "ရှမ်းပြည်နယ်အနောက်ပိုင်း",
+        "eastern Myanmar": "မြန်မာနိုင်ငံ အရှေ့ပိုင်း",
+        "Muse District": "မူဆယ်ခရိုင်",
+        "Asian Highway route 14":
+            "အာရှအဝေးပြေးလမ်း အမှတ် ဆယ့်လေး",
+        "Myanma Railways": "မြန်မာ့မီးရထား",
+        "Northern Shan State Railway":
+            "ရှမ်းမြောက်မီးရထားလမ်း",
+        "Ta'ang National Liberation Army":
+            "တအာင်းအမျိုးသားလွတ်မြောက်ရေးတပ်မတော်",
+        "Namtu": "နမ္မတူ",
+        "Hsenwi": "သိန္နီ",
+        "Kutkai": "ကွတ်ခိုင်",
+        "Namhkam": "နမ့်ခမ်း",
+        "On Baung": "အုန်းပေါင်",
+        "သီပေါ မြို့": "သီပေါမြို့",
+        "ကျောက်မဲ ခရိုင်": "ကျောက်မဲခရိုင်",
+        "နောင်ချို မြို့နယ်": "နောင်ချိုမြို့နယ်",
+        "ဂုတ်ထိပ် တံတား": "ဂုတ်ထိပ်တံတား",
+        "ဒုဋ္ဌဝတီ မြစ်": "ဒုဋ္ဌဝတီမြစ်",
+        "ရှမ်းပြည်နယ် မြောက်ပိုင်း":
+            "ရှမ်းပြည်နယ်မြောက်ပိုင်း",
+        "သီပေါမြိုး": "သီပေါမြို့",
+        "ကျောက်မဲမြိုး": "ကျောက်မဲမြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: earlier rounds and bare Muse (verb) intact.
+    assert normalize("Meiktila").voice == "မိတ္ထီလာ"
+    assert normalize("Ngapali Beach").voice == "ငပလီကမ်းခြေ"
+    assert "muse" in normalize("a muse").voice
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
