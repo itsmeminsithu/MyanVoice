@@ -1366,6 +1366,33 @@ SPELLING_VARIANTS: dict[str, str] = {
     "သီရိဒေါ ရွာ": "သီရိဒေါရွာ",
     "တောင်ကွဲ တောင်": "တောင်ကွဲတောင်",
     "လွယ်ကော်": "လွိုင်ကော်",
+    # Kalay/Tamu/Falam/Tedim (round 75): split
+    # compounds, spare visarga.
+    "ကလေးမြိုး": "ကလေးမြို့",
+    "ကလေး မြို့နယ်": "ကလေးမြို့နယ်",
+    "ကလေး ခရိုင်": "ကလေးခရိုင်",
+    "ကလေး မြို့": "ကလေးမြို့",
+    "ကလေး တက္ကသိုလ်": "ကလေးတက္ကသိုလ်",
+    "ကလေး ချိုင့်ဝှမ်း": "ကလေးချိုင့်ဝှမ်း",
+    "တမူးမြိုး": "တမူးမြို့",
+    "တမူး မြို့နယ်": "တမူးမြို့နယ်",
+    "တမူး ခရိုင်": "တမူးခရိုင်",
+    "တမူး မြို့": "တမူးမြို့",
+    "ဖလမ်းမြိုး": "ဖလမ်းမြို့",
+    "ဖလမ်း မြို့နယ်": "ဖလမ်းမြို့နယ်",
+    "ဖလမ်း ခရိုင်": "ဖလမ်းခရိုင်",
+    "တီးတိန်မြိုး": "တီးတိန်မြို့",
+    "တီးတိန် မြို့နယ်": "တီးတိန်မြို့နယ်",
+    "တီးတိန် ခရိုင်": "တီးတိန်ခရိုင်",
+    "တွန်းဇံ မြို့နယ်": "တွန်းဇံမြို့နယ်",
+    "မြစ်သာ မြစ်": "မြစ်သာမြစ်",
+    "မဏိပူရ မြစ်": "မဏိပူရမြစ်",
+    "ကဘော် ချိုင့်ဝှမ်း": "ကဘော်ချိုင့်ဝှမ်း",
+    "ဆူရ်ဘုန် လေဆိပ်": "ဆူရ်ဘုန်လေဆိပ်",
+    "ဆူရ်ဘုန် တောင်": "ဆူရ်ဘုန်တောင်",
+    "ကလေးဝ မြို့": "ကလေးဝမြို့",
+    "ခမ်းပါတ် မြို့": "ခမ်းပါတ်မြို့",
+    "အထက် ချင်းတွင်း": "အထက်ချင်းတွင်း",
     # Hakha (round 65): split compounds, spare visarga.
     "ဟားခါးမြိုး": "ဟားခါးမြို့",
     "ဟားခါး မြို့နယ်": "ဟားခါးမြို့နယ်",
@@ -1757,6 +1784,82 @@ def _voice_text(text: str) -> str:
             ("chinthe", "ခြင်္သေ့"),
             ("Sagaing", "စစ်ကိုင်း"),
             ("Mingun", "မင်းကွန်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Kalay/Tamu/Falam/Tedim labels (round 75,
+    # Burmese Wikipedia "ကလေးမြို့" / "တမူးမြို့" /
+    # "တမူးမြို့နယ်" / "ဖလမ်းမြို့" / "တီးတိန်မြို့"
+    # and English Wikipedia "Kalay" / "Tedim
+    # District", CC BY-SA): spoken Burmese, voice
+    # only. Placed before the Hakha/Monywa blocks
+    # so district/township and Tamu-Kalay phrases
+    # win over bare Falam/Tedim/Kalay. Bare Kale
+    # stays Latin (the vegetable / a surname);
+    # only Kale District/Township/Valley map.
+    # Moreh, Laytha Hill, Nayyinzaya, Nunkathe,
+    # Kyansitgon, Kapteel and Zokhawthar Burmese
+    # spellings unverified in the sources read,
+    # left unmapped rather than guessed.
+    for loan, word in [
+            ("India-Myanmar-Thailand Trilateral Highway",
+             "အိန္ဒိယမြန်မာထိုင်း သုံးနိုင်ငံအဝေးပြေးလမ်းမကြီး"),
+            ("India–Myanmar–Thailand Trilateral Highway",
+             "အိန္ဒိယမြန်မာထိုင်း သုံးနိုင်ငံအဝေးပြေးလမ်းမကြီး"),
+            ("Tamu-Kalay section", "တမူးကလေး လမ်းပိုင်း"),
+            ("Tamu–Kalay section", "တမူးကလေး လမ်းပိုင်း"),
+            ("Kalay-Tamu road", "ကလေးတမူး လမ်း"),
+            ("Tamu-Kalay road", "တမူးကလေး လမ်း"),
+            ("one of the largest towns in the Sagaing Region",
+             "စစ်ကိုင်းတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့များထဲမှ တစ်မြို့"),
+            ("one of the largest town in the Sagaing Region",
+             "စစ်ကိုင်းတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့များထဲမှ တစ်မြို့"),
+            ("district headquarters of the Kalay District",
+             "ကလေးခရိုင်ရဲ့ ရုံးစိုက်ရာမြို့"),
+            ("district headquarters of Kalay District",
+             "ကလေးခရိုင်ရဲ့ ရုံးစိုက်ရာမြို့"),
+            ("Technological University, Kalay",
+             "ကလေးနည်းပညာတက္ကသိုလ်"),
+            ("Kalay Technological University",
+             "ကလေးနည်းပညာတက္ကသိုလ်"),
+            ("Kalay University", "ကလေးတက္ကသိုလ်"),
+            ("tributary of the Chindwin River",
+             "ချင်းတွင်းမြစ်ရဲ့ မြစ်လက်တက်"),
+            ("north-western Burma",
+             "မြန်မာနိုင်ငံအနောက်မြောက်ပိုင်း"),
+            ("northwestern Myanmar",
+             "မြန်မာနိုင်ငံအနောက်မြောက်ပိုင်း"),
+            ("north-western Myanmar",
+             "မြန်မာနိုင်ငံအနောက်မြောက်ပိုင်း"),
+            ("upper Chindwin", "အထက်ချင်းတွင်း"),
+            ("Tropic of Cancer", "မြောက်ယဉ်စွန်းတန်း"),
+            ("Surbung Airport", "ဆူရ်ဘုန်လေဆိပ်"),
+            ("Kalay District", "ကလေးခရိုင်"),
+            ("Kale District", "ကလေးခရိုင်"),
+            ("Kalay Township", "ကလေးမြို့နယ်"),
+            ("Kale Township", "ကလေးမြို့နယ်"),
+            ("Kalay Valley", "ကလေးချိုင့်ဝှမ်း"),
+            ("Kale Valley", "ကလေးချိုင့်ဝှမ်း"),
+            ("Tamu District", "တမူးခရိုင်"),
+            ("Tamu Township", "တမူးမြို့နယ်"),
+            ("Falam District", "ဖလမ်းခရိုင်"),
+            ("Falam Township", "ဖလမ်းမြို့နယ်"),
+            ("Tedim District", "တီးတိန်ခရိုင်"),
+            ("Tedim Township", "တီးတိန်မြို့နယ်"),
+            ("Tonzang Township", "တွန်းဇံမြို့နယ်"),
+            ("Kabaw Valley", "ကဘော်ချိုင့်ဝှမ်း"),
+            ("Myittha River", "မြစ်သာမြစ်"),
+            ("Myit Thar River", "မြစ်သာမြစ်"),
+            ("Manipura River", "မဏိပူရမြစ်"),
+            ("Manipur River", "မဏိပူရမြစ်"),
+            ("Karlaymyo", "ကလေးမြို့"),
+            ("Kalaymyo", "ကလေးမြို့"),
+            ("Kalemyo", "ကလေးမြို့"),
+            ("Rihkhawdar", "ရိခေါ်ဒါရ်"),
+            ("Khampat", "ခမ်းပါတ်"),
+            ("Kalewa", "ကလေးဝ"),
+            ("Imphal", "အင်ဖာ"),
+            ("Kabaw", "ကဘော်"),
+            ("Myittha", "မြစ်သာ"),
+            ("Tamu", "တမူး")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Hakha labels (round 65, Burmese Wikipedia
     # "ဟားခါးမြို့" + "ချင်းပြည်နယ်" and English

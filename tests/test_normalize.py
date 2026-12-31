@@ -3784,6 +3784,67 @@ def test_hsipaw_kyaukme_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_kalay_tamu_falam_tedim_labels_and_variants():
+    # Round 75 (Burmese Wikipedia ကလေးမြို့ /
+    # တမူးမြို့ / တမူးမြို့နယ် / ဖလမ်းမြို့ /
+    # တီးတိန်မြို့ and English Wikipedia Kalay /
+    # Tedim District, CC BY-SA): north-west labels
+    # spoken, voice only, screen unchanged.
+    cases = {
+        "Kalay District": "ကလေးခရိုင်",
+        "Kale District": "ကလေးခရိုင်",
+        "Kalay Township": "ကလေးမြို့နယ်",
+        "Kalemyo": "ကလေးမြို့",
+        "Kalaymyo": "ကလေးမြို့",
+        "Karlaymyo": "ကလေးမြို့",
+        "Kalay University": "ကလေးတက္ကသိုလ်",
+        "Technological University, Kalay":
+            "ကလေးနည်းပညာတက္ကသိုလ်",
+        "Tamu": "တမူး",
+        "Tamu District": "တမူးခရိုင်",
+        "Tamu Township": "တမူးမြို့နယ်",
+        "Tamu-Kalay section": "တမူးကလေး လမ်းပိုင်း",
+        "India-Myanmar-Thailand Trilateral Highway":
+            "အိန္ဒိယမြန်မာထိုင်း သုံးနိုင်ငံအဝေးပြေးလမ်းမကြီး",
+        "Falam District": "ဖလမ်းခရိုင်",
+        "Falam Township": "ဖလမ်းမြို့နယ်",
+        "Surbung Airport": "ဆူရ်ဘုန်လေဆိပ်",
+        "Tedim District": "တီးတိန်ခရိုင်",
+        "Tedim Township": "တီးတိန်မြို့နယ်",
+        "Tonzang Township": "တွန်းဇံမြို့နယ်",
+        "Myittha River": "မြစ်သာမြစ်",
+        "Manipura River": "မဏိပူရမြစ်",
+        "Manipur River": "မဏိပူရမြစ်",
+        "tributary of the Chindwin River":
+            "ချင်းတွင်းမြစ်ရဲ့ မြစ်လက်တက်",
+        "Tropic of Cancer": "မြောက်ယဉ်စွန်းတန်း",
+        "upper Chindwin": "အထက်ချင်းတွင်း",
+        "Kabaw Valley": "ကဘော်ချိုင့်ဝှမ်း",
+        "Khampat": "ခမ်းပါတ်",
+        "Kalewa": "ကလေးဝ",
+        "Imphal": "အင်ဖာ",
+        "northwestern Myanmar":
+            "မြန်မာနိုင်ငံအနောက်မြောက်ပိုင်း",
+        "ကလေး မြို့": "ကလေးမြို့",
+        "ကလေးမြိုး": "ကလေးမြို့",
+        "တမူး မြို့နယ်": "တမူးမြို့နယ်",
+        "ဖလမ်း ခရိုင်": "ဖလမ်းခရိုင်",
+        "တီးတိန် မြို့နယ်": "တီးတိန်မြို့နယ်",
+        "မြစ်သာ မြစ်": "မြစ်သာမြစ်",
+        "မဏိပူရ မြစ်": "မဏိပူရမြစ်",
+        "ဆူရ်ဘုန် လေဆိပ်": "ဆူရ်ဘုန်လေဆိပ်",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: bare kale (vegetable), earlier rounds.
+    assert "kale" in normalize("kale salad").voice
+    assert normalize("Hsipaw").voice == "သီပေါ"
+    assert normalize("Hakha").voice == "ဟားခါး"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

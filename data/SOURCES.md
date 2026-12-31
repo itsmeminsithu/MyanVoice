@@ -960,3 +960,26 @@
   fixes. King Thibaw claimed before bare Thibaw;
   bare Muse stays Latin (English verb); Bowgoy
   Pagoda left unmapped, Burmese spelling unverified.
+
+- Kalay/Tamu/Falam/Tedim sentences/hard words
+  (added 2026-12-31, round 75) adapted from Burmese
+  Wikipedia "ကလေးမြို့" / "တမူးမြို့" / "တမူးမြို့နယ်" /
+  "ဖလမ်းမြို့" / "ဖလမ်းမြို့နယ်" / "တီးတိန်မြို့" /
+  "တီးတိန်မြို့နယ်" / "ချင်းတွင်းမြစ်" (CC BY-SA) and
+  English Wikipedia "Kalay" / "Tedim District"
+  (CC BY-SA): ကလေး, မြစ်သာမြစ်, တမူး, ကဘော်,
+  ခမ်းပါတ်, ကလေးဝ, ဖလမ်း, တီးတိန်, တွန်းဇံ,
+  ဆူရ်ဘုန်, ရိဒ်ရေကန်, မဏိပူရမြစ်, အင်ဖာ.
+  English labels (Kale/Kalemyo/Kalaymyo/Karlaymyo,
+  Tamu, Tamu-Kalay section, India-Myanmar-Thailand
+  Trilateral Highway, Falam/Tedim District and
+  Township, Surbung Airport, Myittha/Manipura/
+  Manipur River, Tropic of Cancer, upper Chindwin,
+  Kabaw Valley, Khampat, Kalewa, Imphal,
+  northwestern Myanmar) and split spellings
+  (ကလေး မြို့, တမူး မြို့နယ်, ဖလမ်း ခရိုင်,
+  မြစ်သာ မြစ်) drove round-75 fixes. Bare kale
+  stays Latin (vegetable); Moreh, Laytha Hill,
+  Nayyinzaya, Nunkathe, Kyansitgon, Kapteel and
+  Zokhawthar left unmapped, Burmese spelling
+  unverified in the sources read.

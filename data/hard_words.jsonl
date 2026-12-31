@@ -362,3 +362,6 @@
 {"text": "သီပေါမြို့ဟာ ဒုဋ္ဌဝတီမြစ်ကမ်းဘေးမှာ တည်ရှိပါတယ်။", "must_say": "သီပေါမြို့", "must_not_say": ["Hsipaw", "Thibaw"], "note": "Hsipaw/Thibaw town, not King Thibaw"}
 {"text": "ဂုတ်ထိပ်တံတားဟာ မြစ်ငယ်မြစ်ကို ဖြတ်ကျော်ထားပါတယ်။", "must_say": "ဂုတ်ထိပ်တံတား", "must_not_say": ["Goteik viaduct", "Gohteik viaduct"], "note": "Goteik/Gohteik viaduct"}
 {"text": "ဒုဋ္ဌဝတီမြစ်ဟာ သီပေါမြို့ကို ကွေ့ဝိုက်စီးဆင်းသွားပါတယ်။", "must_say": "ဒုဋ္ဌဝတီမြစ်", "must_not_say": ["Duthawadi River"], "note": "Duthawadi River, stacked ဋ္ဌ"}
+{"text": "ကလေးမြို့ဟာ မြစ်သာမြစ်ကမ်းဘေးမှာ တည်ရှိပါတယ်။", "must_say": "မြစ်သာမြစ်", "must_not_say": ["Myittha River"], "note": "Myittha River, Kalay"}
+{"text": "တမူးမြို့ဟာ ကဘော်ချိုင့်ဝှမ်းမှာ တည်ရှိပါတယ်။", "must_say": "ကဘော်ချိုင့်ဝှမ်း", "must_not_say": ["Kabaw Valley"], "note": "Kabaw Valley, Tamu"}
+{"text": "ဆူရ်ဘုန်လေဆိပ်ဟာ ဖလမ်းမြို့အနီးမှာ ရှိပါတယ်။", "must_say": "ဆူရ်ဘုန်လေဆိပ်", "must_not_say": ["Surbung Airport"], "note": "Surbung Airport, stacked ရ်"}
