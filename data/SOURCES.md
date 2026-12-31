@@ -983,3 +983,33 @@
   Nayyinzaya, Nunkathe, Kyansitgon, Kapteel and
   Zokhawthar left unmapped, Burmese spelling
   unverified in the sources read.
+
+- Bhamo/Katha/Shwebo sentences/hard words
+  (added 2027-01-01, round 76) adapted from Burmese
+  Wikipedia "ဗန်းမော်မြို့" / "ကသာခရိုင်" /
+  "ရွှေဘိုမြို့" / "ရွှေဘိုမြို့နယ်" /
+  "ဧရာဝတီတံတား (စင်းခန်း)" / "ဧရာဝတီမြစ်"
+  (CC BY-SA) and English Wikipedia
+  "Katha, Myanmar" / "Shwebo" / "Bhamo District" /
+  "Bhamo Township" / "Townships of Myanmar"
+  (CC BY-SA): ဗန်းမော်, တာပိန်မြစ်, လိုင်ဇာ,
+  ရွှေကူ, စင်းခန်း, ကသာ, ထီးချိုင့်, အင်းတော်,
+  ဗန်းမောက်, ရွှေဘို, ရတနာသိင်္ဃ, မုဆိုးဘို,
+  မူးမြစ်, ကျောက်မြောင်း, ခင်ဦး, ဝက်လက်,
+  ဒီပဲယင်း, ဟန်လင်း, စမ္ပါနဂိုရ်.
+  English labels (Banmaw/Bamo/Bhanmo, Katha/
+  Kathar, Bhamo/Katha/Shwebo District and
+  Township, Shwebo University/Palace, Taping/Mu
+  River, Ayeyarwady Bridge (Sinkhan),
+  Katha-Bhamo line, west side/banks of the
+  Irrawaddy, second city of Kachin State,
+  northern Myanmar, Upper Burma, British Club,
+  Ratanasingha, Sampenago/Sampanago, Moksobo,
+  Alaungpaya, Hanlin, Kyaukmyaung, Khin-U,
+  Tabayin/Depayin, Banmauk, Indaw, Tigyaing,
+  Shwegu) and split spellings (ဗန်းမော်မြိုး,
+  ကသာ ခရိုင်, ရွှေဘို မြို့နယ်, မူး မြစ်,
+  ကုန်းဘောင် မင်းဆက်) drove round-76 fixes.
+  Kyauktada, Manmaw, Mansi, Momauk, Naba and
+  Burmese Days left unmapped, Burmese spelling
+  unverified in the sources read.

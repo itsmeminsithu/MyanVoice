@@ -3845,6 +3845,78 @@ def test_kalay_tamu_falam_tedim_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_bhamo_katha_shwebo_labels_and_variants():
+    # Round 76 (Burmese Wikipedia ဗန်းမော်မြို့ /
+    # ကသာခရိုင် / ရွှေဘိုမြို့ / ရွှေဘိုမြို့နယ် /
+    # ဧရာဝတီတံတား (စင်းခန်း) and English
+    # Wikipedia Katha, Myanmar / Shwebo / Bhamo
+    # District, CC BY-SA): upper-river labels
+    # spoken, voice only, screen unchanged.
+    cases = {
+        "Bhamo District": "ဗန်းမော်ခရိုင်",
+        "Bhamo Township": "ဗန်းမော်မြို့နယ်",
+        "Bhamo Airport": "ဗန်းမော်လေဆိပ်",
+        "Banmaw": "ဗန်းမော်",
+        "Bamo": "ဗန်းမော်",
+        "Bhanmo": "ဗန်းမော်",
+        "Katha": "ကသာ",
+        "Kathar": "ကသာ",
+        "Katha District": "ကသာခရိုင်",
+        "Katha Township": "ကသာမြို့နယ်",
+        "Shwebo District": "ရွှေဘိုခရိုင်",
+        "Shwebo Township": "ရွှေဘိုမြို့နယ်",
+        "Shwebo University": "ရွှေဘိုတက္ကသိုလ်",
+        "Shwebo Palace": "ရွှေဘိုနန်းတော်",
+        "Ayeyarwady Bridge (Sinkhan)":
+            "ဧရာဝတီတံတား စင်းခန်း",
+        "Katha-Bhamo line":
+            "ကသာဗန်းမော် မီးရထားလမ်း",
+        "principal town of Bhamo Township":
+            "ဗန်းမော်မြို့နယ်ရဲ့ ရုံးစိုက်ရာမြို့",
+        "administrative seat of Katha District":
+            "ကသာခရိုင်ရဲ့ ရုံးစိုက်ရာမြို့",
+        "west side of the Irrawaddy River":
+            "ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်ကမ်း",
+        "banks of the Irrawaddy River":
+            "ဧရာဝတီမြစ်ကမ်း",
+        "banks of the Irrawaddy": "ဧရာဝတီမြစ်ကမ်း",
+        "second city of Kachin State":
+            "ကချင်ပြည်နယ်ရဲ့ ဒုတိယမြို့တော်",
+        "northern Myanmar": "မြန်မာနိုင်ငံမြောက်ပိုင်း",
+        "Upper Burma": "အထက်မြန်မာပြည်",
+        "Taping River": "တာပိန်မြစ်",
+        "Mu River": "မူးမြစ်",
+        "British Club": "ဗြိတိသျှကလပ်",
+        "Ratanasingha": "ရတနာသိင်္ဃ",
+        "Sampenago": "စမ္ပါနဂိုရ်",
+        "Moksobo": "မုဆိုးဘို",
+        "Alaungpaya": "အလောင်းဘုရား",
+        "Hanlin": "ဟန်လင်း",
+        "Kyaukmyaung": "ကျောက်မြောင်း",
+        "Khin-U": "ခင်ဦး",
+        "Tabayin": "ဒီပဲယင်း",
+        "Banmauk": "ဗန်းမောက်",
+        "Indaw": "အင်းတော်",
+        "Tigyaing": "ထီးချိုင့်",
+        "Shwegu": "ရွှေကူ",
+        "ဗန်းမော်မြိုး": "ဗန်းမော်မြို့",
+        "ကသာ ခရိုင်": "ကသာခရိုင်",
+        "ရွှေဘို မြို့နယ်": "ရွှေဘိုမြို့နယ်",
+        "မူး မြစ်": "မူးမြစ်",
+        "ကုန်းဘောင် မင်းဆက်": "ကုန်းဘောင်မင်းဆက်",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: unverified names stay Latin, earlier
+    # rounds intact.
+    assert "Kyauktada" in normalize("Kyauktada").voice
+    assert normalize("Kalay District").voice == "ကလေးခရိုင်"
+    assert normalize("Hsipaw").voice == "သီပေါ"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
