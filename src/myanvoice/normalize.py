@@ -1173,6 +1173,44 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ဂွ မြို့နယ်": "ဂွမြို့နယ်",
     "ဂွ မြို့": "ဂွမြို့",
     "ကျိန္တလီ မြို့": "ကျိန္တလီမြို့",
+    # Meiktila/Kyaukse (round 73): split compounds,
+    # spare visarga, historical lake/town names.
+    "မိတ္ထီလာမြိုး": "မိတ္ထီလာမြို့",
+    "ကျောက်ဆည်မြိုး": "ကျောက်ဆည်မြို့",
+    "ဝမ်းတွင်းမြိုး": "ဝမ်းတွင်းမြို့",
+    "မိတ္ထီလာ မြို့နယ်": "မိတ္ထီလာမြို့နယ်",
+    "မိတ္ထီလာ ခရိုင်": "မိတ္ထီလာခရိုင်",
+    "မိတ္ထီလာ မြို့": "မိတ္ထီလာမြို့",
+    "မိတ္ထီလာ ကန်": "မိတ္ထီလာကန်",
+    "မိတ္ထီလာ လေတပ်စခန်း": "မိတ္ထီလာလေတပ်စခန်း",
+    "သျှိသျှား ကန်": "သျှိသျှားကန်",
+    "သျှိသျှား မြို့": "သျှိသျှားမြို့",
+    "မထိလာ ကန်": "မထိလာကန်",
+    "မထိလာ မြို့": "မထိလာမြို့",
+    "ဝမ်းတွင်း မြို့နယ်": "ဝမ်းတွင်းမြို့နယ်",
+    "ဝမ်းတွင်း မြို့": "ဝမ်းတွင်းမြို့",
+    "မလှိုင် မြို့နယ်": "မလှိုင်မြို့နယ်",
+    "မလှိုင် မြို့": "မလှိုင်မြို့",
+    "သာစည် မြို့နယ်": "သာစည်မြို့နယ်",
+    "သာစည် မြို့": "သာစည်မြို့",
+    "ရမည်းသင်း မြို့နယ်": "ရမည်းသင်းမြို့နယ်",
+    "ရမည်းသင်း မြို့": "ရမည်းသင်းမြို့",
+    "ကျောက်ဆည် မြို့နယ်": "ကျောက်ဆည်မြို့နယ်",
+    "ကျောက်ဆည် ခရိုင်": "ကျောက်ဆည်ခရိုင်",
+    "ကျောက်ဆည် မြို့": "ကျောက်ဆည်မြို့",
+    "ကျောက်ဆည် တောင်": "ကျောက်ဆည်တောင်",
+    "ကျောက်ဆည် ဆင်အကပွဲတော်": "ကျောက်ဆည်ဆင်အကပွဲတော်",
+    "ရွှေသာလျောင်း စေတီ": "ရွှေသာလျောင်းစေတီ",
+    "ရွှေသာလျောင်း တောင်": "ရွှေသာလျောင်းတောင်",
+    "ရွှေသာလျောင်း စေတီတော်": "ရွှေသာလျောင်းစေတီတော်",
+    # English label claimed here: the round-70 Bago
+    # block converts bare Shwethalyaung first, which
+    # would strand "Hill" in Latin (round 73).
+    "Shwethalyaung Hill": "ရွှေသာလျောင်းတောင်",
+    "Shwethalyaung Pagoda": "ရွှေသာလျောင်းစေတီတော်",
+    "ဇော်ဂျီ မြစ်": "ဇော်ဂျီမြစ်",
+    "ပန်းလောင် မြစ်": "ပန်းလောင်မြစ်",
+    "ဆင်အက ပွဲတော်": "ဆင်အကပွဲတော်",
     # Naypyidaw (round 69): split compounds, spare
     # visarga, ပြည်တောင်စု typo seen in sources.
     "နေပြည်တော်မြိုး": "နေပြည်တော်မြို့",
@@ -1886,6 +1924,86 @@ def _voice_text(text: str) -> str:
             ("Okpho", "အုတ်ဖို"),
             ("Zigon", "ဇီးကုန်း"),
             ("Pegu", "ပဲခူး")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Meiktila/Kyaukse labels (round 73, Burmese
+    # Wikipedia "မိတ္ထီလာမြို့" / "မိတ္ထီလာမြို့နယ်" /
+    # "ဝမ်းတွင်းမြို့" / "ဝမ်းတွင်းမြို့နယ်" /
+    # "သာစည်မြို့နယ်" and English Wikipedia
+    # "Meiktila" / "Kyaukse" / "Shwethalyaung Hill",
+    # CC BY-SA): spoken Burmese, voice only. Longer
+    # phrases win so central-Burma / south-of-
+    # Mandalay / elephant-dance are not half
+    # converted. Mondai/Mone-Dai dam and Pyetkhaywe/
+    # Pyat Kha Yway left unmapped: Burmese spelling
+    # unverified in sources read this round.
+    for loan, word in [
+            ("Battle of Meiktila and Mandalay",
+             "မိတ္ထီလာနှင့် မန္တလေး တိုက်ပွဲ"),
+            ("Myanmar Aerospace Engineering University",
+             "မြန်မာအာကာသအင်ဂျင်နီယာတက္ကသိုလ်"),
+            ("Meiktila Institute of Economics",
+             "စီးပွားရေးတက္ကသိုလ် မိတ္ထီလာ"),
+            ("Kyaukse elephant dance festival",
+             "ကျောက်ဆည်ဆင်အကပွဲတော်"),
+            ("Eleven Agricultural Districts",
+             "စိုက်ပျိုးရေးခရိုင်ဆယ့်တစ်ခု"),
+            ("Senior General Than Shwe",
+             "ဗိုလ်ချုပ်မှူးကြီး သန်းရွှေ"),
+            ("banks of Meiktila Lake",
+             "မိတ္ထီလာကန်ကမ်းဘေး"),
+            ("bank of Meiktila Lake",
+             "မိတ္ထီလာကန်ကမ်းဘေး"),
+            ("Meiktila Air Force Base",
+             "မိတ္ထီလာလေတပ်စခန်း"),
+            ("Myanmar Air Force", "မြန်မာလေတပ်"),
+            ("Meiktila University", "မိတ္ထီလာတက္ကသိုလ်"),
+            ("Shwethalyaung Pagoda",
+             "ရွှေသာလျောင်းစေတီတော်"),
+            ("Shwe Thar Lyaung Pagoda",
+             "ရွှေသာလျောင်းစေတီတော်"),
+            ("Shwethalyaung Hill", "ရွှေသာလျောင်းတောင်"),
+            ("Kyaukse Hill", "ကျောက်ဆည်တောင်"),
+            ("Meiktila District", "မိတ္ထီလာခရိုင်"),
+            ("Meiktila Township", "မိတ္ထီလာမြို့နယ်"),
+            ("Wundwin Township", "ဝမ်းတွင်းမြို့နယ်"),
+            ("Mahlaing Township", "မလှိုင်မြို့နယ်"),
+            ("Thazi Township", "သာစည်မြို့နယ်"),
+            ("Yamethin Township", "ရမည်းသင်းမြို့နယ်"),
+            ("Kyaukse District", "ကျောက်ဆည်ခရိုင်"),
+            ("Kyaukse Township", "ကျောက်ဆည်မြို့နယ်"),
+            ("Meiktila Lake", "မိတ္ထီလာကန်"),
+            ("Lake Meiktila", "မိတ္ထီလာကန်"),
+            ("Zawgyi River", "ဇော်ဂျီမြစ်"),
+            ("Panlaung River", "ပန်းလောင်မြစ်"),
+            ("King Anawrahta", "အနော်ရထာမင်း"),
+            ("south of Mandalay",
+             "မန္တလေးမြို့ရဲ့ တောင်ဘက်"),
+            ("central dry zone",
+             "မြန်မာနိုင်ငံအလယ်ပိုင်း အပူပိုင်းခြောက်သွေ့ဇုန်"),
+            ("central Burma", "မြန်မာနိုင်ငံအလယ်ပိုင်း"),
+            ("central Myanmar", "မြန်မာနိုင်ငံအလယ်ပိုင်း"),
+            ("Buddhist pagodas", "ဗုဒ္ဓစေတီတော်များ"),
+            ("artificial lake", "လူလုပ်ကန်"),
+            ("water reservoir", "ရေလှောင်ကန်"),
+            ("irrigation canal", "ရေသွင်းမြောင်း"),
+            ("Allied forces", "မဟာမိတ်တပ်များ"),
+            ("Than Shwe", "သန်းရွှေ"),
+            ("Meiktila", "မိတ္ထီလာ"),
+            ("Wundwin", "ဝမ်းတွင်း"),
+            ("Mahlaing", "မလှိုင်"),
+            ("Yamethin", "ရမည်းသင်း"),
+            ("Kyaukse", "ကျောက်ဆည်"),
+            ("Kyauksē", "ကျောက်ဆည်"),
+            ("Shwethalyaung", "ရွှေသာလျောင်း"),
+            ("Zawgyi", "ဇော်ဂျီ"),
+            ("Panlaung", "ပန်းလောင်"),
+            # Claimed before bare onions so the later
+            # tofu crisp-fried-onions phrase still wins.
+            ("crisp-fried onions", "ကြက်သွန်နီကြော်"),
+            ("crisp fried onions", "ကြက်သွန်နီကြော်"),
+            ("crispy fried onions", "ကြက်သွန်နီကြော်"),
+            ("spring onions", "ကြက်သွန်မြိတ်"),
+            ("onions", "ကြက်သွန်နီ")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Ngapali/Thandwe labels (round 72, Burmese
     # Wikipedia "ငပလီကမ်းခြေ" / "ငပလီမြို့" /

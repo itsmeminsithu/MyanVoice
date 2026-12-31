@@ -916,3 +916,23 @@
   destination, southern Rakhine State, western Myanmar)
   and split spellings (ငပလီ ကမ်းခြေ, သံတွဲ မြို့,
   ဂျိတ္တော ရွာ) drove round-72 fixes.
+
+- Meiktila/Kyaukse sentences/hard words (added 2026-12-31,
+  round 73) adapted from Burmese Wikipedia
+  "မိတ္ထီလာမြို့" / "မိတ္ထီလာမြို့နယ်" / "ဝမ်းတွင်းမြို့" /
+  "ဝမ်းတွင်းမြို့နယ်" / "သာစည်မြို့နယ်" (CC BY-SA) and
+  English Wikipedia "Meiktila" / "Kyaukse" /
+  "Shwethalyaung Hill" (CC BY-SA): မိတ္ထီလာ,
+  မိတ္ထီလာကန်, ဝမ်းတွင်း, မလှိုင်, သာစည်, ရမည်းသင်း,
+  ကျောက်ဆည်, ရွှေသာလျောင်း, ဇော်ဂျီ, ပန်းလောင်,
+  ဆင်အကပွဲတော်, သျှိသျှား, မထိလာ. English labels
+  (Meiktila/Lake Meiktila, Wundwin, Mahlaing, Yamethin,
+  Kyaukse/Kyauksē, Zawgyi/Panlaung River, Shwethalyaung
+  Pagoda/Hill, Kyaukse elephant dance festival, Eleven
+  Agricultural Districts, Senior General Than Shwe,
+  Battle of Meiktila and Mandalay, Myanmar Air Force,
+  central Burma/dry zone, south of Mandalay) and split
+  spellings (မိတ္ထီလာ မြို့/ကန်, ကျောက်ဆည် မြို့,
+  ဇော်ဂျီ မြစ်) drove round-73 fixes. Mondai/Mone-Dai dam
+  and Pyetkhaywe/Pyat Kha Yway left unmapped, Burmese
+  spelling unverified.

@@ -356,3 +356,6 @@
 {"text": "ငပလီကမ်းခြေဟာ သံတွဲမြို့နဲ့ နီးပါတယ်။", "must_say": "ငပလီကမ်းခြေ", "must_not_say": ["Ngapali Beach", "Ngapali"], "note": "Ngapali Beach, Rakhine coast"}
 {"text": "သံတွဲမြို့ဟာ ရခိုင်ပြည်နယ်တောင်ပိုင်းမှာ တည်ရှိပါတယ်။", "must_say": "သံတွဲမြို့", "must_not_say": ["Thandwe", "Sandoway"], "note": "Thandwe/Sandoway town"}
 {"text": "ဂျိတ္တောရွာဟာ ငပလီကမ်းခြေအနီးမှာ တည်ရှိပါတယ်။", "must_say": "ဂျိတ္တော", "must_not_say": ["Gyeik Taw", "Jettaw"], "note": "Gyeik Taw/Jettaw fishing village, stacked တ"}
+{"text": "မိတ္ထီလာမြို့ဟာ မိတ္ထီလာကန်ကမ်းဘေးမှာ တည်ရှိပါတယ်။", "must_say": "မိတ္ထီလာမြို့", "must_not_say": ["Meiktila"], "note": "Meiktila, stacked တ္ထ"}
+{"text": "ကျောက်ဆည်ဆင်အကပွဲတော်ကို နှစ်စဉ် ကျင်းပပါတယ်။", "must_say": "ကျောက်ဆည်ဆင်အကပွဲတော်", "must_not_say": ["Kyaukse elephant dance festival"], "note": "Kyaukse elephant dance festival"}
+{"text": "ရွှေသာလျောင်းစေတီတော်ဟာ ကျောက်ဆည်မြို့မှာ တည်ရှိပါတယ်။", "must_say": "ရွှေသာလျောင်းစေတီတော်", "must_not_say": ["Shwethalyaung Pagoda"], "note": "Shwethalyaung Pagoda, Kyaukse"}

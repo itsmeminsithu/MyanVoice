@@ -3665,6 +3665,64 @@ def test_ngapali_thandwe_labels_and_variants():
         assert result.screen == given, (given, result.screen)
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
+def test_meiktila_kyaukse_labels_and_variants():
+    # Round 73: Meiktila/Kyaukse labels spoken in Burmese,
+    # voice only; screen keeps the original writing.
+    cases = {
+        "Meiktila": "မိတ္ထီလာ",
+        "Meiktila Lake": "မိတ္ထီလာကန်",
+        "Lake Meiktila": "မိတ္ထီလာကန်",
+        "Meiktila District": "မိတ္ထီလာခရိုင်",
+        "Meiktila Township": "မိတ္ထီလာမြို့နယ်",
+        "Wundwin": "ဝမ်းတွင်း",
+        "Wundwin Township": "ဝမ်းတွင်းမြို့နယ်",
+        "Mahlaing": "မလှိုင်",
+        "Yamethin": "ရမည်းသင်း",
+        "Kyaukse": "ကျောက်ဆည်",
+        "Kyauksē": "ကျောက်ဆည်",
+        "Kyaukse District": "ကျောက်ဆည်ခရိုင်",
+        "Zawgyi River": "ဇော်ဂျီမြစ်",
+        "Panlaung River": "ပန်းလောင်မြစ်",
+        "Shwethalyaung Pagoda": "ရွှေသာလျောင်းစေတီတော်",
+        "Shwe Thar Lyaung Pagoda": "ရွှေသာလျောင်းစေတီတော်",
+        "Shwethalyaung Hill": "ရွှေသာလျောင်းတောင်",
+        "Kyaukse elephant dance festival":
+            "ကျောက်ဆည်ဆင်အကပွဲတော်",
+        "Eleven Agricultural Districts":
+            "စိုက်ပျိုးရေးခရိုင်ဆယ့်တစ်ခု",
+        "Senior General Than Shwe":
+            "ဗိုလ်ချုပ်မှူးကြီး သန်းရွှေ",
+        "Battle of Meiktila and Mandalay":
+            "မိတ္ထီလာနှင့် မန္တလေး တိုက်ပွဲ",
+        "Myanmar Air Force": "မြန်မာလေတပ်",
+        "Meiktila Air Force Base": "မိတ္ထီလာလေတပ်စခန်း",
+        "King Anawrahta": "အနော်ရထာ၊ မင်း",
+        "central Burma": "မြန်မာနိုင်ငံအလယ်ပိုင်း",
+        "central dry zone":
+            "မြန်မာနိုင်ငံအလယ်ပိုင်း အပူပိုင်းခြောက်သွေ့ဇုန်",
+        "south of Mandalay": "မန္တလေးမြို့ရဲ့ တောင်ဘက်",
+        "banks of Meiktila Lake": "မိတ္ထီလာကန်ကမ်းဘေး",
+        "မိတ္ထီလာ မြို့": "မိတ္ထီလာမြို့",
+        "မိတ္ထီလာ ကန်": "မိတ္ထီလာကန်",
+        "ဝမ်းတွင်း မြို့နယ်": "ဝမ်းတွင်းမြို့နယ်",
+        "ကျောက်ဆည် မြို့": "ကျောက်ဆည်မြို့",
+        "ကျောက်ဆည် ဆင်အကပွဲတော်":
+            "ကျောက်ဆည်ဆင်အကပွဲတော်",
+        "ရွှေသာလျောင်း တောင်": "ရွှေသာလျောင်းတောင်",
+        "ဇော်ဂျီ မြစ်": "ဇော်ဂျီမြစ်",
+        "မိတ္ထီလာမြိုး": "မိတ္ထီလာမြို့",
+        "ကျောက်ဆည်မြိုး": "ကျောက်ဆည်မြို့",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: Bago reclining Buddha and earlier rounds intact.
+    assert normalize("Shwethalyaung Buddha").voice == \
+        "ရွှေသာလျောင်းရုပ်ပွားတော်"
+    assert normalize("Ngapali Beach").voice == "ငပလီကမ်းခြေ"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
