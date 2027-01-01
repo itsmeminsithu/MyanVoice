@@ -4001,6 +4001,73 @@ def test_kyaukphyu_ramree_maday_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+
+def test_myingyan_pakokku_chauk_labels_and_variants():
+    # Round 79 (Burmese Wikipedia မြင်းခြံမြို့ /
+    # ပခုက္ကူမြို့ / ချောက်မြို့နယ်, English
+    # Wikipedia Pakokku / Pakokku Bridge /
+    # Yenangyaung): district/township joins,
+    # bridge/bank/oil-field phrases and spelling
+    # variants spoken, voice only.
+    cases = {
+        "Myingyan District": "မြင်းခြံခရိုင်",
+        "Myingyan Township": "မြင်းခြံမြို့နယ်",
+        "principal town of Myingyan Township":
+            "မြင်းခြံမြို့နယ်ရဲ့ ရုံးစိုက်ရာမြို့",
+        "Natogyi Township": "နွားထိုးကြီးမြို့နယ်",
+        "Taungtha Township": "တောင်သာမြို့နယ်",
+        "Thaungtha Township": "တောင်သာမြို့နယ်",
+        "Simeekhon": "ဆီမီးခုံ",
+        "Myingyin": "မြင်းခြံ",
+        "Myingan": "မြင်းခြံ",
+        "principal town and administrative seat is Pakokku":
+            "ရုံးစိုက်ရာမြို့က ပခုက္ကူမြို့",
+        "largest city in the Magway Region":
+            "မကွေးတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့",
+        "longest bridge in Myanmar":
+            "မြန်မာနိုင်ငံရဲ့ အရှည်ဆုံးတံတား",
+        "Ayeyarwady Bridge (Pakokku)":
+            "ဧရာဝတီတံတား ပခုက္ကူ",
+        "Irrawaddy Bridge (Pakokku)":
+            "ဧရာဝတီတံတား ပခုက္ကူ",
+        "western bank of the Irrawaddy River":
+            "ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်ကမ်း",
+        "west bank of the Irrawaddy":
+            "ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်ကမ်း",
+        "eastern bank of the Irrawaddy":
+            "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း",
+        "Pakokku University": "ပခုက္ကူတက္ကသိုလ်",
+        "Pakkoku": "ပခုက္ကူ",
+        "Pagukku": "ပခုက္ကူ",
+        "Chauk oil field": "ချောက်ရေနံမြေ",
+        "oil fields at Chauk and Yenangyaung":
+            "ချောက်နဲ့ ရေနံချောင်း ရေနံမြေများ",
+        "Yenanchaung": "ရေနံချောင်း",
+        "Chauck Township": "ချောက်မြို့နယ်",
+        "Nyaung-U Township": "ညောင်ဦးမြို့နယ်",
+        "Nyoungoo": "ညောင်ဦး",
+        "Nganzun Township": "ငါန်းဇွန်မြို့နယ်",
+        "twinzayo": "တွင်းစားရိုး",
+        "မြင်းခြံ ခရိုင်": "မြင်းခြံခရိုင်",
+        "ပခုက္ကူမြိုး": "ပခုက္ကူမြို့",
+        "စွန်းလွန်း ချောင်း": "စွန်းလွန်းချောင်း",
+        "ငဇွန်": "ငါန်းဇွန်",
+        "3.4 km": "သုံးဒသမလေး ကီလိုမီတာ",
+        "115 miles": "တစ်ရာဆယ့်ငါး မိုင်",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: unverified names stay Latin,
+    # earlier rounds intact.
+    assert normalize("Sunlun").voice == "Sunlun"
+    assert normalize("Yaw River").voice == "Yaw River"
+    assert normalize("Kyaukphyu District").voice == \
+        "ကျောက်ဖြူခရိုင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

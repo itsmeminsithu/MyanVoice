@@ -1393,6 +1393,33 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ကလေးဝ မြို့": "ကလေးဝမြို့",
     "ခမ်းပါတ် မြို့": "ခမ်းပါတ်မြို့",
     "အထက် ချင်းတွင်း": "အထက်ချင်းတွင်း",
+    # Myingyan/Pakokku/Chauk (round 79): split
+    # compounds, spare visarga, ငဇွန် variant
+    # spelling seen in the district article.
+    "မြင်းခြံမြိုး": "မြင်းခြံမြို့",
+    "မြင်းခြံ ခရိုင်": "မြင်းခြံခရိုင်",
+    "မြင်းခြံ မြို့နယ်": "မြင်းခြံမြို့နယ်",
+    "မြင်းခြံ မြို့": "မြင်းခြံမြို့",
+    "ပခုက္ကူမြိုး": "ပခုက္ကူမြို့",
+    "ပခုက္ကူ တံတား": "ပခုက္ကူတံတား",
+    "ပခုက္ကူ တက္ကသိုလ်": "ပခုက္ကူတက္ကသိုလ်",
+    "ဧရာ အနောက်": "ဧရာအနောက်",
+    "ချောက်မြိုး": "ချောက်မြို့",
+    "ချောက် မြို့နယ်": "ချောက်မြို့နယ်",
+    "ရေနံချောင်းမြိုး": "ရေနံချောင်းမြို့",
+    "စွန်းလွန်း ချောင်း": "စွန်းလွန်းချောင်း",
+    "ပြောင်းပြာ ချောင်း": "ပြောင်းပြာချောင်း",
+    "ဆီမီးခုံ မြို့": "ဆီမီးခုံမြို့",
+    "နွားထိုး ကြီး": "နွားထိုးကြီး",
+    "တောင် သာ": "တောင်သာ",
+    "ရေစ ကြို": "ရေစကြို",
+    "ဆိပ် ဖြူ": "ဆိပ်ဖြူ",
+    "စလင်း မြို့နယ်": "စလင်းမြို့နယ်",
+    "ညောင်ဦး ခရိုင်": "ညောင်ဦးခရိုင်",
+    "ညောင်ဦး မြို့နယ်": "ညောင်ဦးမြို့နယ်",
+    "ကျောက်ပန်းတောင်း မြို့နယ်": "ကျောက်ပန်းတောင်းမြို့နယ်",
+    "မိုးပါး ရေရှား": "မိုးပါးရေရှား",
+    "ငဇွန်": "ငါန်းဇွန်",
     # Kyaukphyu/Ramree/Maday (round 78): split
     # compounds, spare visarga.
     "ကျောက်ဖြူမြိုး": "ကျောက်ဖြူမြို့",
@@ -1817,6 +1844,22 @@ def _voice_text(text: str) -> str:
              "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
             ("east bank of the Irrawaddy River",
              "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            # Round 79: western-bank and no-River
+            # bank phrases beside the east-bank
+            # rules so they win over bare river /
+            # bare west bank below.
+            ("western bank of the Ayeyarwady River",
+             "ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်ကမ်း"),
+            ("western bank of the Irrawaddy River",
+             "ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်ကမ်း"),
+            ("western bank of the Irrawaddy",
+             "ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်ကမ်း"),
+            ("west bank of the Irrawaddy",
+             "ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်ကမ်း"),
+            ("eastern bank of the Irrawaddy",
+             "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            ("east bank of the Irrawaddy",
+             "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
             ("trade center for the Ayeyarwady Delta",
              "ဧရာဝတီမြစ်ဝကျွန်းပေါ်အတွက် ကုန်သွယ်ရေးဗဟိုဌာန"),
             ("trade centre for the Ayeyarwady Delta",
@@ -1867,6 +1910,73 @@ def _voice_text(text: str) -> str:
             ("chinthe", "ခြင်္သေ့"),
             ("Sagaing", "စစ်ကိုင်း"),
             ("Mingun", "မင်းကွန်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Myingyan/Pakokku/Chauk labels (round 79,
+    # Burmese Wikipedia "မြင်းခြံမြို့" /
+    # "မြင်းခြံခရိုင်" / "ပခုက္ကူမြို့" /
+    # "ချောက်မြို့နယ်" and English Wikipedia
+    # "Pakokku" / "Pakokku Bridge" /
+    # "Yenangyaung" / "Townships of Myanmar",
+    # CC BY-SA): spoken Burmese, voice only.
+    # Placed before the Kyaukphyu block so
+    # bank/bridge/principal-town phrases win
+    # over bare names. Sunlun, Pyaungpya,
+    # Yaw River, Twingon, Beme, Letpanchepaw
+    # and Kokkohla Burmese spellings unverified
+    # in sources read, left unmapped.
+    text = _sub(
+        r"\b(?:Ayeyarwady|Irrawaddy) Bridge \(Pakokku\)",
+        "ဧရာဝတီတံတား ပခုက္ကူ", text, flags=re.I)
+    for loan, word in [
+            ("principal town and administrative seat is Pakokku",
+             "ရုံးစိုက်ရာမြို့က ပခုက္ကူမြို့"),
+            ("principal town of Myingyan Township",
+             "မြင်းခြံမြို့နယ်ရဲ့ ရုံးစိုက်ရာမြို့"),
+            ("principal town is Myingyan",
+             "ရုံးစိုက်ရာမြို့က မြင်းခြံမြို့"),
+            ("largest city in the Magway Region",
+             "မကွေးတိုင်းဒေသကြီးရဲ့ အကြီးဆုံးမြို့"),
+            ("longest bridge in Myanmar",
+             "မြန်မာနိုင်ငံရဲ့ အရှည်ဆုံးတံတား"),
+            ("oil fields at Chauk and Yenangyaung",
+             "ချောက်နဲ့ ရေနံချောင်း ရေနံမြေများ"),
+            ("Chauk oil field", "ချောက်ရေနံမြေ"),
+            ("Yenangyaung oil field", "ရေနံချောင်းရေနံမြေ"),
+            ("Yenanchaung oil field", "ရေနံချောင်းရေနံမြေ"),
+            ("oil fields", "ရေနံမြေများ"),
+            ("oil field", "ရေနံမြေ"),
+            ("Pakokku University", "ပခုက္ကူတက္ကသိုလ်"),
+            ("Pakokku Education College",
+             "ပခုက္ကူပညာရေးကောလိပ်"),
+            ("Myingyan District", "မြင်းခြံခရိုင်"),
+            ("Myingyan Township", "မြင်းခြံမြို့နယ်"),
+            ("Natogyi Township", "နွားထိုးကြီးမြို့နယ်"),
+            ("Taungtha Township", "တောင်သာမြို့နယ်"),
+            ("Thaungtha Township", "တောင်သာမြို့နယ်"),
+            ("Nyaung-U District", "ညောင်ဦးခရိုင်"),
+            ("Nyaung-U Township", "ညောင်ဦးမြို့နယ်"),
+            ("Kyaukpadaung Township",
+             "ကျောက်ပန်းတောင်းမြို့နယ်"),
+            ("Nganzun Township", "ငါန်းဇွန်မြို့နယ်"),
+            ("Tada-U Township", "တံတားဦးမြို့နယ်"),
+            ("Chauck Township", "ချောက်မြို့နယ်"),
+            ("Myingyin", "မြင်းခြံ"),
+            ("Myingan", "မြင်းခြံ"),
+            ("Pakkoku", "ပခုက္ကူ"),
+            ("Pagukku", "ပခုက္ကူ"),
+            ("Yenanchaung", "ရေနံချောင်း"),
+            ("Natogyi", "နွားထိုးကြီး"),
+            ("Taungtha", "တောင်သာ"),
+            ("Thaungtha", "တောင်သာ"),
+            ("Simeekhon", "ဆီမီးခုံ"),
+            ("Nyaung-U", "ညောင်ဦး"),
+            ("Nyaung U", "ညောင်ဦး"),
+            ("Nyaungu", "ညောင်ဦး"),
+            ("Nyoungoo", "ညောင်ဦး"),
+            ("Nyaungoo", "ညောင်ဦး"),
+            ("Nganzun", "ငါန်းဇွန်"),
+            ("Tada-U", "တံတားဦး"),
+            ("twinzayo", "တွင်းစားရိုး")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Kyaukphyu/Ramree/Maday labels (round 78,
     # Burmese Wikipedia "ရမ်းဗြဲကျွန်း" /

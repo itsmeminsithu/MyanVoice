@@ -1057,3 +1057,31 @@
   Sagu Kyun, Magyi Kyun and Shwe Gas Project
   left unmapped, Burmese spelling unverified
   in the sources read.
+
+- Myingyan/Pakokku/Chauk sentences/hard words
+  (added 2027-01-01, round 79) adapted from
+  Burmese Wikipedia "မြင်းခြံမြို့" /
+  "မြင်းခြံခရိုင်" / "ပခုက္ကူမြို့" /
+  "ချောက်မြို့နယ်" (CC BY-SA) and English
+  Wikipedia "Pakokku" / "Pakokku Bridge" /
+  "Yenangyaung" / "Townships of Myanmar"
+  (CC BY-SA): မြင်းခြံ, စွန်းလွန်းချောင်း,
+  ပြောင်းပြာချောင်း, ပခုက္ကူ,
+  ဧရာအနောက်မြို့တော်, ချောက်,
+  ရေနံချောင်း, ညောင်ဦး. English labels
+  (Myingyan/Myingyin/Myingan District and
+  Township, Natogyi, Taungtha/Thaungtha,
+  Simeekhon, Pakkoku/Pagukku, Pakokku
+  University/Education College, longest
+  bridge in Myanmar, largest city in the
+  Magway Region, Irrawaddy Bridge (Pakokku),
+  western bank of the Irrawaddy, Chauk/
+  Yenangyaung/Yenanchaung oil field,
+  Nyaung-U/Nyaungu/Nyoungoo, Nganzun,
+  Tada-U, Chauck Township, twinzayo) and
+  split spellings (မြင်းခြံ ခရိုင်,
+  ပခုက္ကူမြိုး, စွန်းလွန်း ချောင်း, ငဇွန်)
+  drove round-79 fixes. Sunlun, Pyaungpya,
+  Yaw River, Twingon, Beme, Letpanchepaw
+  and Kokkohla left unmapped, Burmese
+  spelling unverified in the sources read.
