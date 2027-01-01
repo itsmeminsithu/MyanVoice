@@ -377,3 +377,6 @@
 {"text": "ပခုက္ကူမြို့ဟာ ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်ကမ်းမှာ ရှိပါတယ်။", "must_say": "ပခုက္ကူ", "must_not_say": ["Pakkoku"], "note": "Pakokku/Pakkoku/Pagukku, stacked က္က, Myingyan/Pakokku/Chauk"}
 {"text": "မြင်းခြံခရိုင်ဟာ မန္တလေးတိုင်းဒေသကြီးမှာ ရှိပါတယ်။", "must_say": "မြင်းခြံခရိုင်", "must_not_say": ["Myingyin"], "note": "Myingyan/Myingyin/Myingan district join"}
 {"text": "ရေနံချောင်းရေနံမြေဟာ ချောက်ရေနံမြေနဲ့ နီးပါတယ်။", "must_say": "ရေနံချောင်းရေနံမြေ", "must_not_say": ["Yenanchaung"], "note": "Yenangyaung/Yenanchaung oil field"}
+{"text": "သံဖြူဇရပ်မြို့နယ်ဟာ မွန်ပြည်နယ်မှာ ရှိပါတယ်။", "must_say": "သံဖြူဇရပ်မြို့နယ်", "must_not_say": ["Thanbyuzayat"], "note": "Thanbyuzayat/Thanbyuxayat/Thanbyuzat, Death Railway terminus"}
+{"text": "ကျိုက်ထီးရိုးစေတီတော်ဟာ ပေါင်းလောင်းတောင်ပေါ်မှာ ရှိပါတယ်။", "must_say": "ကျိုက်ထီးရိုးစေတီ", "must_not_say": ["Kyaikhtiyoe"], "note": "Kyaiktiyo/Kyaikhtiyoe/Kyaikhtiyo Golden Rock, Kyaikto"}
+{"text": "ကျိုက္ခမီမြို့ဟာ မွန်ပြည်နယ်မှာ ရှိပါတယ်။", "must_say": "ကျိုက္ခမီ", "must_not_say": ["Kyaikkami"], "note": "Kyaikkami/Kyaikkhami/Kyaik-kami stacked က္က, Mudon/Thaton"}

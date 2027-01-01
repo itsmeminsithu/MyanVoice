@@ -4068,6 +4068,64 @@ def test_myingyan_pakokku_chauk_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+
+def test_thanbyuzayat_mudon_kyaikto_thaton_labels_and_variants():
+    # Round 80: Mon State towns, Death Railway,
+    # Kyaiktiyo spellings; voice only, screen kept.
+    cases = {
+        "Thanbyuzayat Township": "သံဖြူဇရပ်မြို့နယ်",
+        "Thanbyuxayat": "သံဖြူဇရပ်",
+        "Thanbyuzat": "သံဖြူဇရပ်",
+        "administrative center for Thanbyuzayat Township":
+            "သံဖြူဇရပ်မြို့နယ်ရဲ့ ရုံးစိုက်ရာမြို့",
+        "Death Railway Museum":
+            "သေမင်းတမန်မီးရထားလမ်းပြတိုက်",
+        "Thanbyuzayat War Cemetery":
+            "သံဖြူဇရပ်စစ်သင်္ချိုင်း",
+        "western terminus of the Death Railway":
+            "သေမင်းတမန်မီးရထားလမ်းရဲ့ အနောက်ဘက် အဆုံးမှတ်",
+        "Burma Railway": "မြန်မာမီးရထားလမ်း",
+        "Siam-Burma Railway":
+            "ယိုးဒယား မြန်မာ မီးရထားလမ်း",
+        "Mudon Township": "မုဒုံမြို့နယ်",
+        "Win Sein Taw Ya": "ဝင်းစိန်တောရ",
+        "Kangyi Pagoda": "ကန်ကြီးစေတီ",
+        "Kyaikto Township": "ကျိုက်ထိုမြို့နယ်",
+        "Kyaikhto": "ကျိုက်ထို",
+        "Kyaikhtiyoe Pagoda": "ကျိုက်ထီးရိုး စေတီတော်",
+        "Kyaikhtiyo": "ကျိုက်ထီးရိုး",
+        "Mt. Kyaiktiyo": "ကျိုက်ထီးရိုးတောင်",
+        "Kinpun base camp": "ကင်မွန်းစခန်း",
+        "Thaton District": "သထုံခရိုင်",
+        "Thaton Kingdom": "သထုံပြည်",
+        "Thanton": "သထုံ",
+        "Suwarnabhumi": "သုဝဏ္ဏဘူမိ",
+        "Shwesaryan": "ရွှေစာရံ",
+        "Paung Township": "ပေါင်မြို့နယ်",
+        "Belin Township": "ဘီးလင်းမြို့နယ်",
+        "Kyaik-kami": "ကျိုက္ခမီ",
+        "old-Moulmein pagoda": "မော်လမြိုင်ဘုရားဟောင်း",
+        "သံဖြူဇရပ်မြိုး": "သံဖြူဇရပ်မြို့",
+        "သထုံ ခရိုင်": "သထုံခရိုင်",
+        "ကျိုက်ထီးရိုး စေတီ": "ကျိုက်ထီးရိုးစေတီ",
+        "ကင်ပွန်း စခန်း": "ကင်မွန်းစခန်း",
+        "415 km": "လေးရာဆယ့်ငါး ကီလိုမီတာ",
+        "၁၇၀,၄၈၀":
+            "တစ်သိန်းခုနစ်သောင်းလေးရာရှစ်ဆယ်",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: unverified names stay Latin,
+    # earlier rounds intact.
+    assert normalize("Setse").voice == "Setse"
+    assert normalize("Kyauktalon Taung").voice == \
+        "Kyauktalon Taung"
+    assert normalize("Myingyan District").voice == \
+        "မြင်းခြံခရိုင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.

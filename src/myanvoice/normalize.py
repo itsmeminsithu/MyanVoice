@@ -1393,6 +1393,38 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ကလေးဝ မြို့": "ကလေးဝမြို့",
     "ခမ်းပါတ် မြို့": "ခမ်းပါတ်မြို့",
     "အထက် ချင်းတွင်း": "အထက်ချင်းတွင်း",
+    # Thanbyuzayat/Mudon/Kyaikto/Thaton
+    # (round 80): split compounds, spare
+    # visarga, ကင်ပွန်း variant spelling.
+    "သံဖြူဇရပ်မြိုး": "သံဖြူဇရပ်မြို့",
+    "သံဖြူဇရပ် မြို့နယ်": "သံဖြူဇရပ်မြို့နယ်",
+    "သံဖြူဇရပ် မြို့": "သံဖြူဇရပ်မြို့",
+    "မုဒုံမြိုး": "မုဒုံမြို့",
+    "မုဒုံ မြို့နယ်": "မုဒုံမြို့နယ်",
+    "ကျိုက်ထိုမြိုး": "ကျိုက်ထိုမြို့",
+    "ကျိုက်ထို မြို့နယ်": "ကျိုက်ထိုမြို့နယ်",
+    "ကျိုက်ထို ခရိုင်": "ကျိုက်ထိုခရိုင်",
+    "သထုံမြိုး": "သထုံမြို့",
+    "သထုံ ခရိုင်": "သထုံခရိုင်",
+    "သထုံ မြို့နယ်": "သထုံမြို့နယ်",
+    "ပေါင်မြိုး": "ပေါင်မြို့",
+    "ပေါင် မြို့နယ်": "ပေါင်မြို့နယ်",
+    "ဘီးလင်းမြိုး": "ဘီးလင်းမြို့",
+    "ဘီးလင်း မြို့နယ်": "ဘီးလင်းမြို့နယ်",
+    "ကျိုက္ခမီမြိုး": "ကျိုက္ခမီမြို့",
+    "ကျိုက္ခမီ မြို့နယ်": "ကျိုက္ခမီမြို့နယ်",
+    "ကျိုက်ထီးရိုး စေတီ": "ကျိုက်ထီးရိုးစေတီ",
+    "ကျိုက်ထီးရိုး ဘုရား": "ကျိုက်ထီးရိုးဘုရား",
+    "ဆံတော်ရှင် ကျိုက်ထီးရိုး": "ဆံတော်ရှင်ကျိုက်ထီးရိုး",
+    "ပေါင်းလောင်း တောင်": "ပေါင်းလောင်းတောင်",
+    "ကင်မွန်း စခန်း": "ကင်မွန်းစခန်း",
+    "ကင်ပွန်း စခန်း": "ကင်ပွန်းစခန်း",
+    "သေမင်း တမန်": "သေမင်းတမန်",
+    "ရွှေစာရံ စေတီ": "ရွှေစာရံစေတီ",
+    "မြ သပိတ်": "မြသပိတ်",
+    "ကန်ကြီး စေတီ": "ကန်ကြီးစေတီ",
+    "ဝင်းစိန် တောရ": "ဝင်းစိန်တောရ",
+    "သထုံ ပြည်": "သထုံပြည်",
     # Myingyan/Pakokku/Chauk (round 79): split
     # compounds, spare visarga, ငဇွန် variant
     # spelling seen in the district article.
@@ -1910,6 +1942,94 @@ def _voice_text(text: str) -> str:
             ("chinthe", "ခြင်္သေ့"),
             ("Sagaing", "စစ်ကိုင်း"),
             ("Mingun", "မင်းကွန်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Thanbyuzayat/Mudon/Kyaikto/Thaton labels
+    # (round 80, Burmese Wikipedia
+    # "သံဖြူဇရပ်မြို့" / "သထုံခရိုင်" /
+    # "မုဒုံမြို့နယ်" / "ကျိုက်ထီးရိုးဘုရား" /
+    # "ပေါင်းလောင်းတောင်" / "ကန်ကြီးစေတီတော်"
+    # / "ရွှေစာရံ စေတီတော် (သထုံ)" and English
+    # Wikipedia "Thanbyuzayat" / "Burma Railway"
+    # / "Kyaiktiyo Pagoda" / "Mudon", CC BY-SA):
+    # spoken Burmese, voice only. Placed before
+    # the Myingyan block so railway/pagoda/
+    # township phrases win over bare names and
+    # the generic Burma/Pagoda rules. Setse,
+    # Jon Jon Ja, Kyauktalon Taung and Yadana
+    # Taung Burmese spellings unverified in
+    # sources read, left unmapped.
+    for loan, word in [
+            ("administrative center for Thanbyuzayat Township",
+             "သံဖြူဇရပ်မြို့နယ်ရဲ့ ရုံးစိုက်ရာမြို့"),
+            ("administrative centre for Thanbyuzayat Township",
+             "သံဖြူဇရပ်မြို့နယ်ရဲ့ ရုံးစိုက်ရာမြို့"),
+            ("principal town is Thaton",
+             "ရုံးစိုက်ရာမြို့က သထုံမြို့"),
+            ("capital of the Thaton Kingdom",
+             "သထုံပြည်ရဲ့ မြို့တော်"),
+            ("seat of Thaton Kingdom",
+             "သထုံပြည်ရဲ့ မြို့တော်"),
+            ("Thaton Kingdom", "သထုံပြည်"),
+            ("western terminus of the Death Railway",
+             "သေမင်းတမန်မီးရထားလမ်းရဲ့ အနောက်ဘက် အဆုံးမှတ်"),
+            ("Death Railway Museum",
+             "သေမင်းတမန်မီးရထားလမ်းပြတိုက်"),
+            ("Thanbyuzayat War Cemetery",
+             "သံဖြူဇရပ်စစ်သင်္ချိုင်း"),
+            ("Siam-Burma Railway",
+             "ယိုးဒယား မြန်မာ မီးရထားလမ်း"),
+            ("Thai-Burma Railway",
+             "ထိုင်း မြန်မာ မီးရထားလမ်း"),
+            ("Burma Railway", "မြန်မာမီးရထားလမ်း"),
+            ("Death Railway", "သေမင်းတမန်မီးရထားလမ်း"),
+            ("third most important Buddhist pilgrimage site in Myanmar",
+             "မြန်မာနိုင်ငံရဲ့ တတိယအရေးအကြီးဆုံး ဘုရားဖူးနေရာ"),
+            ("Kyaikhtiyoe Pagoda", "ကျိုက်ထီးရိုး စေတီတော်"),
+            ("Kyaikhtiyo Pagoda", "ကျိုက်ထီးရိုး စေတီတော်"),
+            ("Kyaiktiyo Pagoda", "ကျိုက်ထီးရိုး စေတီတော်"),
+            ("Mt. Kyaiktiyo", "ကျိုက်ထီးရိုးတောင်"),
+            ("Mount Kyaiktiyo", "ကျိုက်ထီးရိုးတောင်"),
+            ("Kinpun base camp", "ကင်မွန်းစခန်း"),
+            ("world's largest reclining Buddha",
+             "ကမ္ဘာ့အကြီးဆုံး လျောင်းတော်မူဘုရား"),
+            ("Win Sein Taw Ya", "ဝင်းစိန်တောရ"),
+            ("Win Sein reclining Buddha",
+             "ဝင်းစိန်လျောင်းတော်မူဘုရား"),
+            ("Mudon Kangyi Pagoda", "မုဒုံကန်ကြီးစေတီ"),
+            ("Kangyi Pagoda", "ကန်ကြီးစေတီ"),
+            ("Kangyi Lake", "ကန်ကြီးကန်"),
+            ("old-Moulmein pagoda", "မော်လမြိုင်ဘုရားဟောင်း"),
+            ("Thanbyuzayat Township",
+             "သံဖြူဇရပ်မြို့နယ်"),
+            ("Mudon Township", "မုဒုံမြို့နယ်"),
+            ("Kyaikto Township", "ကျိုက်ထိုမြို့နယ်"),
+            ("Kyaikhto Township", "ကျိုက်ထိုမြို့နယ်"),
+            ("Kyaikto District", "ကျိုက်ထိုခရိုင်"),
+            ("Thaton District", "သထုံခရိုင်"),
+            ("Thaton Township", "သထုံမြို့နယ်"),
+            ("Paung Township", "ပေါင်မြို့နယ်"),
+            ("Bilin Township", "ဘီးလင်းမြို့နယ်"),
+            ("Belin Township", "ဘီးလင်းမြို့နယ်"),
+            ("Kyaikkami Township", "ကျိုက္ခမီမြို့နယ်"),
+            ("Thanbyuxayat", "သံဖြူဇရပ်"),
+            ("Thanbyuzat", "သံဖြူဇရပ်"),
+            ("Thanbyuzayat", "သံဖြူဇရပ်"),
+            ("Kyaikhtiyoe", "ကျိုက်ထီးရိုး"),
+            ("Kyaikhtiyo", "ကျိုက်ထီးရိုး"),
+            ("Kyaikhto", "ကျိုက်ထို"),
+            ("Kyaikto", "ကျိုက်ထို"),
+            ("Thanton", "သထုံ"),
+            ("Suwarnabhumi", "သုဝဏ္ဏဘူမိ"),
+            ("Shwesaryan", "ရွှေစာရံ"),
+            ("Myathabeik", "မြသပိတ်"),
+            ("Kyaikkhami", "ကျိုက္ခမီ"),
+            ("Kyaikkami", "ကျိုက္ခမီ"),
+            ("Kyaik-kami", "ကျိုက္ခမီ"),
+            ("Kinpun", "ကင်မွန်း"),
+            ("Mudon", "မုဒုံ"),
+            ("Paung", "ပေါင်"),
+            ("Bilin", "ဘီးလင်း"),
+            ("Belin", "ဘီးလင်း")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Myingyan/Pakokku/Chauk labels (round 79,
     # Burmese Wikipedia "မြင်းခြံမြို့" /

@@ -1085,3 +1085,30 @@
   Yaw River, Twingon, Beme, Letpanchepaw
   and Kokkohla left unmapped, Burmese
   spelling unverified in the sources read.
+
+- Thanbyuzayat/Mudon/Kyaikto/Thaton sentences/hard words
+  (added 2027-01-02, round 80) adapted from
+  Burmese Wikipedia "သံဖြူဇရပ်မြို့" / "သထုံခရိုင်" /
+  "မုဒုံမြို့နယ်" / "ကျိုက်ထီးရိုးဘုရား" /
+  "ပေါင်းလောင်းတောင်" / "ကန်ကြီးစေတီတော်" /
+  "ရွှေစာရံ စေတီတော် (သထုံ)" (CC BY-SA) and English
+  Wikipedia "Thanbyuzayat" / "Burma Railway" /
+  "Kyaiktiyo Pagoda" / "Mudon" (CC BY-SA):
+  သံဖြူဇရပ်, သေမင်းတမန်မီးရထားလမ်း, မုဒုံ,
+  ဝင်းစိန်တောရ, ကန်ကြီးစေတီ, ကျိုက်ထို,
+  ကျိုက်ထီးရိုးစေတီ, ပေါင်းလောင်းတောင်, သထုံ,
+  ရွှေစာရံ, ပေါင်, ဘီးလင်း, ကျိုက္ခမီ.
+  English labels (Thanbyuxayat/Thanbyuzat,
+  Death Railway Museum/War Cemetery, Burma/
+  Siam-Burma/Thai-Burma Railway, western
+  terminus, Mudon/Kyaikto/Kyaikhto/Paung/
+  Bilin/Belin Township, Kyaikhtiyoe/Kyaikhtiyo,
+  Kinpun, Thaton District/Kingdom, Thanton,
+  Suwarnabhumi, Shwesaryan/Myathabeik,
+  Kyaikkami/Kyaikkhami/Kyaik-kami,
+  old-Moulmein pagoda) and split spellings
+  (သံဖြူဇရပ်မြိုး, သထုံ ခရိုင်, ကျိုက်ထီးရိုး စေတီ,
+  ကင်ပွန်း စခန်း) drove round-80 fixes. Setse,
+  Jon Jon Ja, Kyauktalon Taung and Yadana Taung
+  left unmapped, Burmese spelling unverified
+  in the sources read.
