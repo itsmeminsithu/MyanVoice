@@ -1393,6 +1393,23 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ကလေးဝ မြို့": "ကလေးဝမြို့",
     "ခမ်းပါတ် မြို့": "ခမ်းပါတ်မြို့",
     "အထက် ချင်းတွင်း": "အထက်ချင်းတွင်း",
+    # Kyaukphyu/Ramree/Maday (round 78): split
+    # compounds, spare visarga.
+    "ကျောက်ဖြူမြိုး": "ကျောက်ဖြူမြို့",
+    "ကျောက်ဖြူ မြို့နယ်": "ကျောက်ဖြူမြို့နယ်",
+    "ကျောက်ဖြူ ခရိုင်": "ကျောက်ဖြူခရိုင်",
+    "ကျောက်ဖြူ မြို့": "ကျောက်ဖြူမြို့",
+    "ရမ်းဗြဲမြိုး": "ရမ်းဗြဲမြို့",
+    "ရမ်းဗြဲ ကျွန်း": "ရမ်းဗြဲကျွန်း",
+    "ရမ်းဗြဲ မြို့": "ရမ်းဗြဲမြို့",
+    "မဒေး ကျွန်း": "မဒေးကျွန်း",
+    "မာန်အောင် ကျွန်း": "မာန်အောင်ကျွန်း",
+    "မာန်အောင် မြို့နယ်": "မာန်အောင်မြို့နယ်",
+    "မြေပုံ မြို့နယ်": "မြေပုံမြို့နယ်",
+    "မြေပုံမြိုး": "မြေပုံမြို့",
+    "ရခိုင် ကမ်းရိုးတန်း": "ရခိုင်ကမ်းရိုးတန်း",
+    "အထူး စီးပွားရေးဇုန်": "အထူးစီးပွားရေးဇုန်",
+    "ရေနက် ဆိပ်ကမ်း": "ရေနက်ဆိပ်ကမ်း",
     # Pyay/Sri Ksetra (round 77): split compounds,
     # spare visarga.
     "ပြည်မြိုး": "ပြည်မြို့",
@@ -1850,6 +1867,82 @@ def _voice_text(text: str) -> str:
             ("chinthe", "ခြင်္သေ့"),
             ("Sagaing", "စစ်ကိုင်း"),
             ("Mingun", "မင်းကွန်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Kyaukphyu/Ramree/Maday labels (round 78,
+    # Burmese Wikipedia "ရမ်းဗြဲကျွန်း" /
+    # "မဒေးကျွန်း" / "ကျောက်ဖြူခရိုင်" and
+    # English Wikipedia "Ramree Island" /
+    # "Maday Island" / "Kyaukphyu Township" /
+    # "Kyaukpyu Special Economic Zone" /
+    # "Cheduba Island" / "Myebon", CC BY-SA):
+    # spoken Burmese, voice only. Placed before
+    # the Pyay block so district/township/SEZ/
+    # port phrases win over bare Kyaukphyu.
+    # Bare Made/Ann stay Latin (English verb /
+    # given name); Zikha Taung, Sagu Kyun,
+    # Magyi Kyun and Shwe Gas Project Burmese
+    # spellings unverified in sources read,
+    # left unmapped rather than guessed.
+    for loan, word in [
+            ("principal town is Kyaukphyu",
+             "ရုံးစိုက်ရာမြို့က ကျောက်ဖြူမြို့"),
+            ("principal town is Kyaukpyu",
+             "ရုံးစိုက်ရာမြို့က ကျောက်ဖြူမြို့"),
+            ("largest island in Myanmar",
+             "မြန်မာနိုင်ငံရဲ့ အကြီးဆုံးကျွန်း"),
+            ("largest island on the Arakan coast",
+             "ရခိုင်ကမ်းရိုးတန်းရဲ့ အကြီးဆုံးကျွန်း"),
+            ("largest island on the Rakhine coast",
+             "ရခိုင်ကမ်းရိုးတန်းရဲ့ အကြီးဆုံးကျွန်း"),
+            ("second capital of Rakhine State",
+             "ရခိုင်ပြည်နယ်ရဲ့ ဒုတိယမြို့တော်"),
+            ("Kyaukphyu Special Economic Zone",
+             "ကျောက်ဖြူအထူးစီးပွားရေးဇုန်"),
+            ("Kyaukpyu Special Economic Zone",
+             "ကျောက်ဖြူအထူးစီးပွားရေးဇုန်"),
+            ("Kyaukphyu SEZ", "ကျောက်ဖြူအထူးစီးပွားရေးဇုန်"),
+            ("Kyaukpyu SEZ", "ကျောက်ဖြူအထူးစီးပွားရေးဇုန်"),
+            ("Kyaukphyu Deep Sea Port",
+             "ကျောက်ဖြူရေနက်ဆိပ်ကမ်း"),
+            ("Kyaukphyu deep-sea port",
+             "ကျောက်ဖြူရေနက်ဆိပ်ကမ်း"),
+            ("Kyaukpyu Deep Sea Port",
+             "ကျောက်ဖြူရေနက်ဆိပ်ကမ်း"),
+            ("deep-water port on Kyaukphyu",
+             "ကျောက်ဖြူရေနက်ဆိပ်ကမ်း"),
+            ("deep-sea port on Maday Island",
+             "မဒေးကျွန်းရေနက်ဆိပ်ကမ်း"),
+            ("Myanmar-China oil and gas pipelines",
+             "မြန်မာ တရုတ် ရေနံနဲ့ သဘာဝဓာတ်ငွေ့ ပိုက်လိုင်းများ"),
+            ("Myanmar–China oil and gas pipelines",
+             "မြန်မာ တရုတ် ရေနံနဲ့ သဘာဝဓာတ်ငွေ့ ပိုက်လိုင်းများ"),
+            ("Kyaukphyu District", "ကျောက်ဖြူခရိုင်"),
+            ("Kyaukpyu District", "ကျောက်ဖြူခရိုင်"),
+            ("Kyaukphyu Township", "ကျောက်ဖြူမြို့နယ်"),
+            ("Kyaukpyu Township", "ကျောက်ဖြူမြို့နယ်"),
+            ("Manaung Township", "မာန်အောင်မြို့နယ်"),
+            ("Myebon Township", "မြေပုံမြို့နယ်"),
+            ("Ann Township", "အမ်းမြို့နယ်"),
+            ("Ramree Island", "ရမ်းဗြဲကျွန်း"),
+            ("Yanbye Island", "ရမ်းဗြဲကျွန်း"),
+            ("Made Island", "မဒေးကျွန်း"),
+            ("Maday Island", "မဒေးကျွန်း"),
+            ("Ma Day Island", "မဒေးကျွန်း"),
+            ("Ma De Island", "မဒေးကျွန်း"),
+            ("Cheduba Island", "မာန်အောင်ကျွန်း"),
+            ("Manaung Island", "မာန်အောင်ကျွန်း"),
+            ("Rakhine coast", "ရခိုင်ကမ်းရိုးတန်း"),
+            ("Arakan coast", "ရခိုင်ကမ်းရိုးတန်း"),
+            ("Ann pass", "အမ်းတောင်ကြား"),
+            ("An pass", "အမ်းတောင်ကြား"),
+            ("Kyaukphyu", "ကျောက်ဖြူ"),
+            ("Kyaukpyu", "ကျောက်ဖြူ"),
+            ("Kyauk Phyu", "ကျောက်ဖြူ"),
+            ("Ramree", "ရမ်းဗြဲ"),
+            ("Yanbye", "ရမ်းဗြဲ"),
+            ("Maday", "မဒေး"),
+            ("Cheduba", "မာန်အောင်"),
+            ("Myebon", "မြေပုံ")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Pyay/Sri Ksetra labels (round 77,
     # Burmese Wikipedia "သရေခေတ္တရာ" /
@@ -6578,6 +6671,16 @@ def _voice_text(text: str) -> str:
     # Currency first (it owns its decimal): $50 / $3.50 / €100 / ฿1000.
     # A leading minus is အနုတ် (-$50), never a leftover hyphen; a
     # minus glued to a previous digit is a range, not a sign.
+    # US$1.3 billion / USD 1.3 billion (round 78):
+    # the US prefix must not survive as Latin, and
+    # a decimal after USD must not strand the code.
+    text = _sub(r"\bUS\$", "$", text)
+    text = _sub(
+        r"\bUSD\s*(\d+(?:\.\d+)?)",
+        lambda m: "ဒေါ်လာ " + (_decimal_words(m.group(1))
+                               if "." in m.group(1)
+                               else number_to_burmese(int(m.group(1)))),
+        text, flags=re.I)
     for symbol, word in [("$", "ဒေါ်လာ"), ("€", "ယူရို"), ("£", "ပေါင်"),
                          ("¥", "ယန်း"), ("฿", "ဘတ်")]:
         text = _sub(
@@ -6842,7 +6945,7 @@ def _voice_text(text: str) -> str:
                        ("metre", "မီတာ"), ("meter", "မီတာ"),
                        ("miles", "မိုင်"), ("mile", "မိုင်"),
                        ("kilograms", "ကီလိုဂရမ်"), ("grams", "ဂရမ်")]:
-        text = _sub(rf"(?<=\d|[\u1000-\u109f])\s*{unit}\b",
+        text = _sub(rf"(?<=\d|[\u1000-\u109f])[\s-]*{unit}\b",
                       " " + word, text, flags=re.I)
     # Voice-only punctuation cleanup: dashes/ellipsis are pauses,
     # quotation marks are not spoken. Screen keeps the writer's marks.

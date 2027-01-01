@@ -1033,3 +1033,27 @@
   round-77 fixes. Shwebontha Muni, Nawin and
   Thani left unmapped, Burmese spelling
   unverified in the sources read.
+
+- Kyaukphyu/Ramree/Maday sentences/hard words
+  (added 2027-01-01, round 78) adapted from
+  Burmese Wikipedia "ရမ်းဗြဲကျွန်း" / "မဒေးကျွန်း" /
+  "ကျောက်ဖြူခရိုင်" (CC BY-SA) and English
+  Wikipedia "Ramree Island" / "Maday Island" /
+  "Kyaukphyu Township" / "Kyaukpyu Special
+  Economic Zone" / "Cheduba Island" / "Myebon" /
+  "Manaung Township" (CC BY-SA): ကျောက်ဖြူ,
+  ရမ်းဗြဲကျွန်း, မဒေးကျွန်း, မာန်အောင်ကျွန်း,
+  မြေပုံ, အမ်း, ရခိုင်ကမ်းရိုးတန်း.
+  English labels (Kyaukpyu/Kyauk Phyu, Ramree/
+  Yanbye Island, Made/Maday/Ma Day/Ma De Island,
+  Cheduba/Manaung Island, Kyaukphyu District/
+  Township/SEZ/deep-sea port, largest island in
+  Myanmar, second capital of Rakhine State,
+  principal town is Kyaukphyu, Ann/Myebon/
+  Manaung Township, Ann pass) and split
+  spellings (ကျောက်ဖြူမြိုး, ကျောက်ဖြူ ခရိုင်,
+  ရမ်းဗြဲ ကျွန်း, မဒေး ကျွန်း) drove round-78
+  fixes. Bare Made/Ann stay Latin; Zikha Taung,
+  Sagu Kyun, Magyi Kyun and Shwe Gas Project
+  left unmapped, Burmese spelling unverified
+  in the sources read.

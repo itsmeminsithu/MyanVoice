@@ -371,3 +371,6 @@
 {"text": "သရေခေတ္တရာဟာ ပျူမြို့တော် ဖြစ်ခဲ့ပါတယ်။", "must_say": "သရေခေတ္တရာ", "must_not_say": ["Sri Ksetra"], "note": "Sri Ksetra, stacked တ္တ, Pyay"}
 {"text": "ဒွတ္တဘောင်မင်းကြီးဟာ ဘောဘောကြီးစေတီကို တည်ခဲ့ပါတယ်။", "must_say": "ဒွတ္တဘောင်", "must_not_say": ["Duttabaung"], "note": "Duttabaung, stacked တ္တ, Pyay"}
 {"text": "နဝဒေးတံတားဟာ ဧရာဝတီမြစ်ကို ဖြတ်ထားပါတယ်။", "must_say": "နဝဒေးတံတား", "must_not_say": ["Nawaday Bridge"], "note": "Nawaday Bridge, Pyay"}
+{"text": "ရမ်းဗြဲကျွန်းဟာ မြန်မာနိုင်ငံရဲ့ အကြီးဆုံးကျွန်း ဖြစ်ပါတယ်။", "must_say": "ရမ်းဗြဲကျွန်း", "must_not_say": ["Ramree Island"], "note": "Ramree/Yanbye Island, medial ဗြဲ, Kyaukphyu"}
+{"text": "မဒေးကျွန်းမှာ ရေနက်ဆိပ်ကမ်း ရှိပါတယ်။", "must_say": "မဒေးကျွန်း", "must_not_say": ["Made Island"], "note": "Made/Maday Island, Kyaukphyu"}
+{"text": "ကျောက်ဖြူမြို့ဟာ ရခိုင်ပြည်နယ်မှာ ရှိပါတယ်။", "must_say": "ကျောက်ဖြူ", "must_not_say": ["Kyaukpyu"], "note": "Kyaukphyu/Kyaukpyu spelling variant"}

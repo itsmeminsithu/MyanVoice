@@ -3949,6 +3949,58 @@ def test_pyay_sri_ksetra_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_kyaukphyu_ramree_maday_labels_and_variants():
+    # Round 78 (Burmese Wikipedia ရမ်းဗြဲကျွန်း /
+    # မဒေးကျွန်း / ကျောက်ဖြူခရိုင် and English
+    # Wikipedia Ramree Island / Maday Island /
+    # Kyaukphyu Township / Cheduba Island /
+    # Myebon, CC BY-SA): voice only.
+    cases = {
+        "principal town is Kyaukphyu":
+            "ရုံးစိုက်ရာမြို့က ကျောက်ဖြူမြို့",
+        "largest island in Myanmar":
+            "မြန်မာနိုင်ငံရဲ့ အကြီးဆုံးကျွန်း",
+        "second capital of Rakhine State":
+            "ရခိုင်ပြည်နယ်ရဲ့ ဒုတိယမြို့တော်",
+        "Kyaukpyu Special Economic Zone":
+            "ကျောက်ဖြူအထူးစီးပွားရေးဇုန်",
+        "deep-water port on Kyaukphyu":
+            "ကျောက်ဖြူရေနက်ဆိပ်ကမ်း",
+        "Kyaukphyu District": "ကျောက်ဖြူခရိုင်",
+        "Kyaukpyu Township": "ကျောက်ဖြူမြို့နယ်",
+        "Ramree Island": "ရမ်းဗြဲကျွန်း",
+        "Yanbye Island": "ရမ်းဗြဲကျွန်း",
+        "Made Island": "မဒေးကျွန်း",
+        "Maday Island": "မဒေးကျွန်း",
+        "Ma Day Island": "မဒေးကျွန်း",
+        "Cheduba Island": "မာန်အောင်ကျွန်း",
+        "Manaung Island": "မာန်အောင်ကျွန်း",
+        "Myebon Township": "မြေပုံမြို့နယ်",
+        "Ann Township": "အမ်းမြို့နယ်",
+        "Kyaukpyu": "ကျောက်ဖြူ",
+        "US$1.3 billion": "ဒေါ်လာ တစ်ဒသမသုံး ဘီလီယံ",
+        "USD 1.3 billion": "ဒေါ်လာ တစ်ဒသမသုံး ဘီလီယံ",
+        "1,600-hectare": "တစ်ထောင့်ခြောက်ရာ ဟက်တာ",
+        "4,000-acre": "လေးထောင် ဧက",
+        "ကျောက်ဖြူမြိုး": "ကျောက်ဖြူမြို့",
+        "ကျောက်ဖြူ ခရိုင်": "ကျောက်ဖြူခရိုင်",
+        "ရမ်းဗြဲ ကျွန်း": "ရမ်းဗြဲကျွန်း",
+        "မဒေး ကျွန်း": "မဒေးကျွန်း",
+        "မာန်အောင် ကျွန်း": "မာန်အောင်ကျွန်း",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: bare Made/Ann and unverified names
+    # stay Latin, earlier rounds intact.
+    assert normalize("Made").voice == "Made"
+    assert normalize("Ann").voice == "Ann"
+    assert "Shwe Gas" in normalize("Shwe Gas Project").voice
+    assert normalize("Pyay District").voice == "ပြည်ခရိုင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
