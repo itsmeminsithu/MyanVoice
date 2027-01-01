@@ -1013,3 +1013,23 @@
   Kyauktada, Manmaw, Mansi, Momauk, Naba and
   Burmese Days left unmapped, Burmese spelling
   unverified in the sources read.
+
+- Pyay/Sri Ksetra sentences/hard words
+  (added 2027-01-01, round 77) adapted from
+  Burmese Wikipedia "သရေခေတ္တရာ" /
+  "နဝဒေးတံတား" / "ဆယ်ထပ်ကြီးဘုရား(ပြည်မြို့)"
+  (CC BY-SA) and English Wikipedia "Pyay"
+  (CC BY-SA): ပြည်, ရွှေဆံတော်စေတီ,
+  သရေခေတ္တရာ, ဘောဘောကြီး, ဒွတ္တဘောင်,
+  မှော်ဇာ, နဝဒေးတံတား, ဆယ်ထပ်ကြီးဘုရား,
+  အကောက်တောင်. English labels (Shwe Sandaw/
+  Shwesandaw Paya, Sriketra/Sriksetra,
+  Nawaday Bridge, Sehtatgyi, Akauk Taung,
+  eastern bank of the Ayeyarwady River,
+  principal town of Pyay Township, trade
+  center for the Ayeyarwady Delta) and split
+  spellings (သရေ ခေတ္တရာ, ဘောဘော ကြီး,
+  ဒွတ္တ ဘောင်, မှော် ဇာ, ပြည်မြိုး) drove
+  round-77 fixes. Shwebontha Muni, Nawin and
+  Thani left unmapped, Burmese spelling
+  unverified in the sources read.

@@ -368,3 +368,6 @@
 {"text": "စမ္ပါနဂိုရ်ဟာ ဗန်းမော်မြို့ရဲ့ ရှေးဟောင်းအမည် ဖြစ်ပါတယ်။", "must_say": "စမ္ပါနဂိုရ်", "must_not_say": ["Sampenago"], "note": "Sampenago, stacked မ္ပာ, Bhamo"}
 {"text": "ရတနာသိင်္ဃဟာ ရွှေဘိုမြို့ရဲ့ ဘွဲ့အမည် ဖြစ်ပါတယ်။", "must_say": "ရတနာသိင်္ဃ", "must_not_say": ["Ratanasingha"], "note": "Ratanasingha, kinzi သိင်္ဃ, Shwebo"}
 {"text": "ကသာမြို့ဟာ ဧရာဝတီမြစ်ရဲ့ အနောက်ဘက်ကမ်းမှာ ရှိပါတယ်။", "must_say": "အနောက်ဘက်ကမ်း", "must_not_say": ["west side"], "note": "west side of the Irrawaddy River, Katha"}
+{"text": "သရေခေတ္တရာဟာ ပျူမြို့တော် ဖြစ်ခဲ့ပါတယ်။", "must_say": "သရေခေတ္တရာ", "must_not_say": ["Sri Ksetra"], "note": "Sri Ksetra, stacked တ္တ, Pyay"}
+{"text": "ဒွတ္တဘောင်မင်းကြီးဟာ ဘောဘောကြီးစေတီကို တည်ခဲ့ပါတယ်။", "must_say": "ဒွတ္တဘောင်", "must_not_say": ["Duttabaung"], "note": "Duttabaung, stacked တ္တ, Pyay"}
+{"text": "နဝဒေးတံတားဟာ ဧရာဝတီမြစ်ကို ဖြတ်ထားပါတယ်။", "must_say": "နဝဒေးတံတား", "must_not_say": ["Nawaday Bridge"], "note": "Nawaday Bridge, Pyay"}

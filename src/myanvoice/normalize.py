@@ -1393,6 +1393,22 @@ SPELLING_VARIANTS: dict[str, str] = {
     "ကလေးဝ မြို့": "ကလေးဝမြို့",
     "ခမ်းပါတ် မြို့": "ခမ်းပါတ်မြို့",
     "အထက် ချင်းတွင်း": "အထက်ချင်းတွင်း",
+    # Pyay/Sri Ksetra (round 77): split compounds,
+    # spare visarga.
+    "ပြည်မြိုး": "ပြည်မြို့",
+    "ပြည် မြို့နယ်": "ပြည်မြို့နယ်",
+    "ပြည် ခရိုင်": "ပြည်ခရိုင်",
+    "ရွှေဆံတော် စေတီ": "ရွှေဆံတော်စေတီ",
+    "ရွှေဆံတော် ဘုရား": "ရွှေဆံတော်ဘုရား",
+    "သရေ ခေတ္တရာ": "သရေခေတ္တရာ",
+    "သီရိ ခေတ္တရာ": "သီရိခေတ္တရာ",
+    "ဘောဘော ကြီး": "ဘောဘောကြီး",
+    "ဒွတ္တ ဘောင်": "ဒွတ္တဘောင်",
+    "မှော် ဇာ": "မှော်ဇာ",
+    "နဝဒေး တံတား": "နဝဒေးတံတား",
+    "ဆယ်ထပ် ကြီး": "ဆယ်ထပ်ကြီး",
+    "အကောက် တောင်": "အကောက်တောင်",
+    "ပျူ မြို့ဟောင်း": "ပျူမြို့ဟောင်း",
     # Bhamo/Katha/Shwebo (round 76): split
     # compounds, spare visarga.
     "ဗန်းမော်မြိုး": "ဗန်းမော်မြို့",
@@ -1774,6 +1790,20 @@ def _voice_text(text: str) -> str:
              "ဧရာဝတီမြစ် အနောက်ဘက်ကမ်း"),
             ("west bank of the Irrawaddy River",
              "ဧရာဝတီမြစ် အနောက်ဘက်ကမ်း"),
+            # Round 77: east-bank phrases beside
+            # west-bank so they win over bare river.
+            ("eastern bank of the Ayeyarwady River",
+             "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            ("eastern bank of the Irrawaddy River",
+             "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            ("east bank of the Ayeyarwady River",
+             "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            ("east bank of the Irrawaddy River",
+             "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            ("trade center for the Ayeyarwady Delta",
+             "ဧရာဝတီမြစ်ဝကျွန်းပေါ်အတွက် ကုန်သွယ်ရေးဗဟိုဌာန"),
+            ("trade centre for the Ayeyarwady Delta",
+             "ဧရာဝတီမြစ်ဝကျွန်းပေါ်အတွက် ကုန်သွယ်ရေးဗဟိုဌာန"),
             ("Myanmar's largest ringing bell",
              "မြန်မာနိုင်ငံ၏ အကြီးဆုံး တီးခတ်နိုင်သော ခေါင်းလောင်း"),
             ("world's largest ringing bell",
@@ -1820,6 +1850,43 @@ def _voice_text(text: str) -> str:
             ("chinthe", "ခြင်္သေ့"),
             ("Sagaing", "စစ်ကိုင်း"),
             ("Mingun", "မင်းကွန်း")]:
+        text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
+    # Pyay/Sri Ksetra labels (round 77,
+    # Burmese Wikipedia "သရေခေတ္တရာ" /
+    # "နဝဒေးတံတား" / "ဆယ်ထပ်ကြီးဘုရား(ပြည်မြို့)"
+    # and English Wikipedia "Pyay", CC BY-SA):
+    # spoken Burmese, voice only. Placed before
+    # the Bhamo block so bank/principal-town
+    # phrases win over bare Pyay/Irrawaddy.
+    # Shwebontha Muni, Nawin and Thani Burmese
+    # spellings unverified in sources read,
+    # left unmapped rather than guessed.
+    for loan, word in [
+            ("principal town of Pyay Township",
+             "ပြည်မြို့နယ်ရဲ့ ရုံးစိုက်ရာမြို့"),
+            ("administrative seat of Pyay District",
+             "ပြည်ခရိုင်ရဲ့ ရုံးစိုက်ရာမြို့"),
+            ("eastern bank of the Ayeyarwady River",
+             "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            ("eastern bank of the Irrawaddy River",
+             "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            ("east bank of the Ayeyarwady River",
+             "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း"),
+            ("trade center for the Ayeyarwady Delta",
+             "ဧရာဝတီမြစ်ဝကျွန်းပေါ်အတွက် ကုန်သွယ်ရေးဗဟိုဌာန"),
+            ("trade centre for the Ayeyarwady Delta",
+             "ဧရာဝတီမြစ်ဝကျွန်းပေါ်အတွက် ကုန်သွယ်ရေးဗဟိုဌာန"),
+            ("Shwe Sandaw Pagoda", "ရွှေဆံတော်စေတီ"),
+            ("Shwesandaw Paya", "ရွှေဆံတော်စေတီ"),
+            ("Swesandaw Paya", "ရွှေဆံတော်စေတီ"),
+            ("Nawaday Bridge", "နဝဒေးတံတား"),
+            ("Sehtatgyi Pagoda", "ဆယ်ထပ်ကြီးဘုရား"),
+            ("Sehtatgyi Paya", "ဆယ်ထပ်ကြီးဘုရား"),
+            ("Akauk Taung", "အကောက်တောင်"),
+            ("Sriketra", "သရေခေတ္တရာ"),
+            ("Sriksetra", "သရေခေတ္တရာ"),
+            ("Sehtatgyi", "ဆယ်ထပ်ကြီး"),
+            ("Nawaday", "နဝဒေး")]:
         text = _sub(rf"\b{re.escape(loan)}\b", word, text, flags=re.I)
     # Bhamo/Katha/Shwebo labels (round 76,
     # Burmese Wikipedia "ဗန်းမော်မြို့" / "ကသာခရိုင်"

@@ -3917,6 +3917,38 @@ def test_bhamo_katha_shwebo_labels_and_variants():
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
 
+def test_pyay_sri_ksetra_labels_and_variants():
+    # Round 77 (Burmese Wikipedia သရေခေတ္တရာ /
+    # နဝဒေးတံတား / ဆယ်ထပ်ကြီးဘုရား and English
+    # Wikipedia Pyay, CC BY-SA): voice only.
+    cases = {
+        "principal town of Pyay Township":
+            "ပြည်မြို့နယ်ရဲ့ ရုံးစိုက်ရာမြို့",
+        "eastern bank of the Ayeyarwady River":
+            "ဧရာဝတီမြစ်ရဲ့ အရှေ့ဘက်ကမ်း",
+        "trade center for the Ayeyarwady Delta":
+            "ဧရာဝတီမြစ်ဝကျွန်းပေါ်အတွက် ကုန်သွယ်ရေးဗဟိုဌာန",
+        "Shwe Sandaw Pagoda": "ရွှေဆံတော်စေတီ",
+        "Nawaday Bridge": "နဝဒေးတံတား",
+        "Sehtatgyi": "ဆယ်ထပ်ကြီး",
+        "Akauk Taung": "အကောက်တောင်",
+        "Sriketra": "သရေခေတ္တရာ",
+        "ပြည်မြိုး": "ပြည်မြို့",
+        "သရေ ခေတ္တရာ": "သရေခေတ္တရာ",
+        "ဘောဘော ကြီး": "ဘောဘောကြီး",
+        "ဒွတ္တ ဘောင်": "ဒွတ္တဘောင်",
+        "မှော် ဇာ": "မှော်ဇာ",
+        "နဝဒေး တံတား": "နဝဒေးတံတား",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    assert "Shwebontha" in normalize("Shwebontha Muni Pagoda").voice
+    assert normalize("Pyay District").voice == "ပြည်ခရိုင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
