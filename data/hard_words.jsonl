@@ -383,3 +383,6 @@
 {"text": "လောက်ကိုင်ခရိုင်ဟာ ရှမ်းပြည်နယ်မှာ ရှိပါတယ်။", "must_say": "လောက်ကိုင်ခရိုင်", "must_not_say": ["Laukkai"], "note": "Laukkai/Laukkaing Kokang capital"}
 {"text": "ချင်းရွှေဟော်မြို့ဟာ လောက်ကိုင်မြို့နယ်မှာ ရှိပါတယ်။", "must_say": "ချင်းရွှေဟော်", "must_not_say": ["Chinshwehaw"], "note": "Chin Shwe Haw/Chinshwehaw border trade town"}
 {"text": "နမ့်ခမ်းမြို့နယ်ဟာ မူဆယ်ခရိုင်မှာ ရှိပါတယ်။", "must_say": "နမ့်ခမ်းမြို့နယ်", "must_not_say": ["Namkham"], "note": "Namkham/Namhkan/Nam Kham township join"}
+{"text": "မြဝတီခရိုင်ဟာ ကရင်ပြည်နယ်မှာ ရှိပါတယ်။", "must_say": "မြဝတီခရိုင်", "must_not_say": ["Myawaddy"], "note": "Myawaddy/Myawaddi/Myawadi district join"}
+{"text": "ကော့ကရိတ်မြို့နယ်ဟာ ကော့ကရိတ်ခရိုင်မှာ ပါဝင်ပါတယ်။", "must_say": "ကော့ကရိတ်မြို့နယ်", "must_not_say": ["Kawkareik"], "note": "Kawkareik/Kawkarike/Kawkaraik township join"}
+{"text": "သောင်ရင်းမြစ်ဟာ မြဝတီမြို့နဲ့ မဲဆောက်မြို့ကြားမှာ စီးဆင်းပါတယ်။", "must_say": "သောင်ရင်းမြစ်", "must_not_say": ["Moei"], "note": "Moei/Thaungyin River"}

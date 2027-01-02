@@ -1139,3 +1139,24 @@
   unmapped, Burmese spelling unverified in
   the sources read (bare Muse is also an
   English verb).
+
+- Myawaddy/Kawkareik sentences/hard words
+  (round 82, 2027-01-02): Burmese Wikipedia
+  "မြဝတီမြို့" / "မြဝတီမြို့နယ်" /
+  "မြဝတီခရိုင်" / "ကော့ကရိတ်မြို့" (CC BY-SA)
+  and English Wikipedia "Myawaddy" /
+  "Kawkareik" / "Moei River" (CC BY-SA):
+  မြဝတီ, မဲဆောက်, သောင်ရင်းမြစ်, ဒေါနတောင်တန်း,
+  သင်္ကန်းညီနောင်, စုကလိ, ဝေါလေမြိုင်, ကော့ကရိတ်,
+  ကြာအင်းဆိပ်ကြီး, လှိုင်းဘွဲ့, ကျုံဒိုး, ဂျိုင်းမြစ်,
+  ဟောင်သရောမြစ်, တက်ခ်ပြည်နယ်. English labels
+  (Myawaddi/Myawadi/Myawady, Kawkarike/
+  Kawkaraik, Mae Sot, Moei/Thaungyin River,
+  Thai-Myanmar Friendship Bridge, Dawna Range,
+  Kyain Seikgyi, Asian Highway 1, East-West
+  Economic Corridor, Tak Province) and split
+  spellings (မြဝတီ ခရိုင်, ကော့ကရိတ် မြို့နယ်,
+  သောင်ရင်း မြစ်) drove round-82 fixes. Sukali,
+  Waw Lay, Lay Kay Kaw and Shwe Myin Won left
+  unmapped, Burmese spelling unverified in
+  the sources read.

@@ -4189,3 +4189,85 @@ if __name__ == "__main__":
         print("PASS", _fn.__name__)
     print(f"{len(_fns)} test groups pass")
     sys.exit(0)
+
+
+
+def test_myawaddy_kawkareik_labels_and_variants():
+    # Round 82 (Burmese Wikipedia မြဝတီမြို့ /
+    # မြဝတီမြို့နယ် / မြဝတီခရိုင် / ကော့ကရိတ်မြို့,
+    # English Wikipedia Myawaddy / Kawkareik /
+    # Moei River): district/township joins,
+    # bridge/river/range phrases and spelling
+    # variants spoken, voice only.
+    cases = {
+        "Myawaddy District": "မြဝတီခရိုင်",
+        "Myawaddi Township": "မြဝတီမြို့နယ်",
+        "Myawadi": "မြဝတီ",
+        "Myawady": "မြဝတီ",
+        "administrative seat is the town of Myawaddy":
+            "ရုံးစိုက်ရာမြို့က မြဝတီမြို့",
+        "only township in Myawaddy District":
+            "မြဝတီခရိုင်ရဲ့ တစ်ခုတည်းသော မြို့နယ်",
+        "Kawkareik District": "ကော့ကရိတ်ခရိုင်",
+        "Kawkarike": "ကော့ကရိတ်",
+        "Kawkaraik Township": "ကော့ကရိတ်မြို့နယ်",
+        "capital of Kawkaraik District and Kawkaraik Township":
+            "ကော့ကရိတ်ခရိုင်နဲ့ ကော့ကရိတ်မြို့နယ်ရဲ့ ရုံးစိုက်ရာမြို့",
+        "Kyain Seikgyi Township":
+            "ကြာအင်းဆိပ်ကြီးမြို့နယ်",
+        "Hlaingbwe Township": "လှိုင်းဘွဲ့မြို့နယ်",
+        "Mae Sot": "မဲဆောက်",
+        "Moei River": "သောင်ရင်းမြစ်",
+        "Thaungyin River": "သောင်ရင်းမြစ်",
+        "Thai-Myanmar Friendship Bridge":
+            "ထိုင်း မြန်မာ ချစ်ကြည်ရေးတံတား",
+        "Thai–Myanmar Friendship Bridge":
+            "ထိုင်း မြန်မာ ချစ်ကြည်ရေးတံတား",
+        "second Thai-Myanmar Friendship Bridge":
+            "ဒုတိယ ထိုင်း မြန်မာ ချစ်ကြည်ရေးတံတား",
+        "Myawaddy-Mae Sot Friendship Bridge":
+            "မြဝတီ မဲဆောက် ချစ်ကြည်ရေးတံတား",
+        "Dawna Range": "ဒေါနတောင်တန်း",
+        "Dawna Mountains": "ဒေါနတောင်တန်း",
+        "border town in Kayin State":
+            "ကရင်ပြည်နယ်က နယ်စပ်မြို့",
+        "most important trading point between Myanmar and Thailand":
+            "မြန်မာနဲ့ ထိုင်းကြား အရေးအကြီးဆုံး ကုန်သွယ်ရေးနေရာ",
+        "Myawaddy District Hospital":
+            "မြဝတီခရိုင်ဆေးရုံကြီး",
+        "Asian Highway 1": "အာရှအဝေးပြေးလမ်း တစ်",
+        "East-West Economic Corridor":
+            "အရှေ့အနောက်စီးပွားရေးစင်္ကြံ",
+        "Tak Province": "တက်ခ်ပြည်နယ်",
+        "170 km east of Mawlamyine":
+            "တစ်ရာခုနစ်ဆယ် ကီလိုမီတာ မော်လမြိုင်ရဲ့ အရှေ့ဘက်",
+        "426 km northwest of Bangkok":
+            "လေးရာနှစ်ဆယ့်ခြောက် ကီလိုမီတာ ဘန်ကောက်ရဲ့ အနောက်မြောက်ဘက်",
+        "မြဝတီ ခရိုင်": "မြဝတီခရိုင်",
+        "မြဝတီမြိုး": "မြဝတီမြို့",
+        "ကော့ကရိတ် မြို့နယ်": "ကော့ကရိတ်မြို့နယ်",
+        "ကော့ကရိတ်မြိုး": "ကော့ကရိတ်မြို့",
+        "ကြာအင်း ဆိပ်ကြီး": "ကြာအင်းဆိပ်ကြီး",
+        "စုကလိ မြို့": "စုကလိမြို့",
+        "ဝေါလေ မြိုင်": "ဝေါလေမြိုင်",
+        "သောင်ရင်း မြစ်": "သောင်ရင်းမြစ်",
+        "ဒေါန တောင်စဉ်": "ဒေါနတောင်စဉ်",
+        "သင်္ကန်း ညီနောင်": "သင်္ကန်းညီနောင်",
+        "ထိုင်း-မြန်မာ ချစ်ကြည်ရေး တံတား":
+            "ထိုင်း မြန်မာ ချစ်ကြည်ရေးတံတား",
+        "မဲဆောက် မြို့": "မဲဆောက်မြို့",
+        "39 miles": "သုံးဆယ့်ကိုး မိုင်",
+        "3,717 feet": "သုံးထောင့်ခုနစ်ရာဆယ့်ခုနစ် ပေ",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: unverified names stay Latin,
+    # earlier rounds intact.
+    assert normalize("Sukali").voice == "Sukali"
+    assert normalize("Waw Lay").voice == "Waw Lay"
+    assert normalize("Lay Kay Kaw").voice == "Lay Kay Kaw"
+    assert normalize("Laukkai District").voice == \
+        "လောက်ကိုင်ခရိုင်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
