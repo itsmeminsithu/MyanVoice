@@ -1112,3 +1112,30 @@
   Jon Jon Ja, Kyauktalon Taung and Yadana Taung
   left unmapped, Burmese spelling unverified
   in the sources read.
+
+- Lashio/Muse/Namkham/Laukkai sentences/hard words
+  (added 2027-01-02, round 81) adapted from
+  Burmese Wikipedia "လားရှိုးမြို့" / "မူဆယ်မြို့" /
+  "မူဆယ်ခရိုင်" / "နမ့်ခမ်းမြို့နယ်" /
+  "ကွတ်ခိုင်မြို့" / "လောက်ကိုင်ခရိုင်" /
+  "ချင်းရွှေဟော်မြို့" /
+  "ကိုးကန့်ကိုယ်ပိုင်အုပ်ချုပ်ခွင့်ရဒေသ" /
+  "ကုန်းကြမ်းမြို့နယ်" (CC BY-SA) and English
+  Wikipedia "Lashio" / "Muse, Myanmar"
+  (CC BY-SA): လားရှိုး, မန်ဆူဈေးကြီး, မူဆယ်,
+  ရွှေလီမြစ်, နမ့်ခမ်း, ကွတ်ခိုင်, သိန္နီ,
+  လောက်ကိုင်, ချင်းရွှေဟော်, ကုန်းကြမ်း,
+  ကိုးကန့်, ကွမ်းလုံ, မုန်းကိုး, ပန်ဆိုင်း.
+  English labels (Mu Se, Namkham/Namhkan,
+  Laukkai/Laukkaing, Chin Shwe Haw/
+  Chinshwehaw, Kokang Self-Administered Zone,
+  Konkyan/Kongyan, Kunlong, Hseni, Monekoe,
+  Pansai, Ruili, 105th mile Trade Zone,
+  National Highway 3, Burma Road, Lashio
+  University/Airport, Manshu Market) and split
+  spellings (လောက်ကိုင် ခရိုင်, ချင်းရွှေဟော် မြို့,
+  ရွှေလီ မြစ်) drove round-81 fixes. Bare Muse,
+  Mong Yu, Loi Hkam and Yaw River left
+  unmapped, Burmese spelling unverified in
+  the sources read (bare Muse is also an
+  English verb).

@@ -4126,6 +4126,58 @@ def test_thanbyuzayat_mudon_kyaikto_thaton_labels_and_variants():
         "မြင်းခြံခရိုင်"
     assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
 
+
+def test_lashio_muse_namkham_laukkai_labels_and_variants():
+    # Round 81: northern Shan labels left in
+    # Latin / half-converted, split compounds.
+    cases = {
+        "Mu Se": "မူဆယ်",
+        "Muse, Myanmar": "မူဆယ်မြို့",
+        "Mu Se District": "မူဆယ်ခရိုင်",
+        "Namkham": "နမ့်ခမ်း",
+        "Namhkan Township": "နမ့်ခမ်းမြို့နယ်",
+        "Laukkai": "လောက်ကိုင်",
+        "Laukkaing District": "လောက်ကိုင်ခရိုင်",
+        "Chin Shwe Haw": "ချင်းရွှေဟော်",
+        "Chinshwehaw": "ချင်းရွှေဟော်",
+        "Kokang Self-Administered Zone":
+            "ကိုးကန့်ကိုယ်ပိုင်အုပ်ချုပ်ခွင့်ရဒေသ",
+        "Konkyan Township": "ကုန်းကြမ်းမြို့နယ်",
+        "Kunlong": "ကွမ်းလုံ",
+        "Hseni": "သိန္နီ",
+        "Monekoe": "မုန်းကိုး",
+        "Pansai": "ပန်ဆိုင်း",
+        "Ruili": "ရွှေလီ",
+        "105th mile Trade Zone":
+            "တစ်ရာ့ငါးမိုင် ကုန်သွယ်ရေးဇုန်",
+        "National Highway 3":
+            "အမျိုးသားအဝေးပြေးလမ်း သုံး",
+        "Burma Road": "မြန်မာလမ်းမကြီး",
+        "Lashio University": "လားရှိုးတက္ကသိုလ်",
+        "Manshu Market": "မန်ဆူဈေးကြီး",
+        "capital of northern Shan State":
+            "ရှမ်းပြည်နယ်မြောက်ပိုင်းရဲ့ မြို့တော်",
+        "လောက်ကိုင် ခရိုင်": "လောက်ကိုင်ခရိုင်",
+        "ချင်းရွှေဟော် မြို့": "ချင်းရွှေဟော်မြို့",
+        "ကိုးကန့် ကိုယ်ပိုင်အုပ်ချုပ်ခွင့်ရဒေသ":
+            "ကိုးကန့်ကိုယ်ပိုင်အုပ်ချုပ်ခွင့်ရဒေသ",
+        "ရွှေလီ မြစ်": "ရွှေလီမြစ်",
+        "450 km": "လေးရာငါးဆယ် ကီလိုမီတာ",
+        "၁၅၄,၇၄၈":
+            "တစ်သိန်းငါးသောင်းလေးထောင့်ခုနစ်ရာလေးဆယ့်ရှစ်",
+    }
+    for given, spoken in cases.items():
+        result = normalize(given)
+        assert result.voice == spoken, (given, result.voice)
+        assert result.screen == given, (given, result.screen)
+    # Guards: bare Muse (verb) and unverified
+    # names stay Latin, earlier rounds intact.
+    assert normalize("Muse").voice == "Muse"
+    assert normalize("Mong Yu").voice == "Mong Yu"
+    assert normalize("Yaw River").voice == "Yaw River"
+    assert normalize("Thanbyuzayat").voice == "သံဖြူဇရပ်"
+    assert normalize("ပထမဆုံး").voice == "ပထမဆုံး"
+
 if __name__ == "__main__":
     # No pytest on the box: run every test group directly so a bare
     # `python3 tests/test_normalize.py` can never silently pass.
